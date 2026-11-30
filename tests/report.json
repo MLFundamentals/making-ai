@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-11-23",
-  "checked_at_iso": "2026-11-23T14:34:17+09:00",
+  "checked_at": "2026-11-30",
+  "checked_at_iso": "2026-11-30T14:57:50+09:00",
   "state": "ok",
   "check_result": "전체 정상",
-  "elapsed_sec": 1.3,
+  "elapsed_sec": 0.9,
   "counts": {
     "OK": 37,
     "WARN": 0,
@@ -22,7 +22,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 18,274 bytes",
-      "elapsed_ms": 304,
+      "elapsed_ms": 176,
       "extra": {
         "final_url": "https://mlfundamentals.github.io/making-ai/",
         "content_length": "18274"
@@ -39,7 +39,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 1,922 bytes",
-      "elapsed_ms": 356,
+      "elapsed_ms": 184,
       "extra": {
         "final_url": "https://mlfundamentals.github.io/",
         "content_length": "1922"
@@ -56,7 +56,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 접근 가능(HTML 추정) · GDRIVE_API_KEY 설정 시 정확도 향상",
-      "elapsed_ms": 493,
+      "elapsed_ms": 409,
       "extra": {
         "mode": "html"
       }
@@ -72,7 +72,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 접근 가능(HTML 추정) · GDRIVE_API_KEY 설정 시 정확도 향상",
-      "elapsed_ms": 513,
+      "elapsed_ms": 411,
       "extra": {
         "mode": "html"
       }
@@ -88,7 +88,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 접근 가능(HTML 추정) · GDRIVE_API_KEY 설정 시 정확도 향상",
-      "elapsed_ms": 516,
+      "elapsed_ms": 470,
       "extra": {
         "mode": "html"
       }
@@ -104,7 +104,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "100행 × 9열 · 헤더: Age, Gender, BMI",
-      "elapsed_ms": 719,
+      "elapsed_ms": 715,
       "extra": {
         "columns": 9,
         "data_rows": 100,
@@ -132,7 +132,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "10행 × 4열 · 헤더: BMI, Exercise_per_week, Diet",
-      "elapsed_ms": 542,
+      "elapsed_ms": 502,
       "extra": {
         "columns": 4,
         "data_rows": 10,
@@ -155,7 +155,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "2,000행 × 7열 · 헤더: Age, Gender, Pages_Viewed",
-      "elapsed_ms": 701,
+      "elapsed_ms": 567,
       "extra": {
         "columns": 7,
         "data_rows": 2000,
@@ -181,7 +181,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "1,200행 × 26열 · 헤더: match_id, fit_b, fit_r",
-      "elapsed_ms": 679,
+      "elapsed_ms": 693,
       "extra": {
         "columns": 26,
         "data_rows": 1200,
@@ -212,7 +212,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 14,628,807 bytes",
-      "elapsed_ms": 399,
+      "elapsed_ms": 478,
       "extra": {
         "final_url": "https://raw.githubusercontent.com/e9t/nsmc/master/ratings_train.txt",
         "content_length": "14628807"
@@ -229,7 +229,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 4,893,335 bytes",
-      "elapsed_ms": 178,
+      "elapsed_ms": 283,
       "extra": {
         "final_url": "https://raw.githubusercontent.com/e9t/nsmc/master/ratings_test.txt",
         "content_length": "4893335"
@@ -245,10 +245,10 @@
       "url": "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.6B.zip",
       "status": "OK",
       "http_status": 200,
-      "detail": "HTTP 200 · 리다이렉트 → https://us.aws.cdn.hf.co/xet-bridge-us/621ffdc136468d709f18095d/ded22944ac944002f423d1cdb83de044851330e1a7fe19d74dc59ffa632ad294?user_id=public&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27glove.6B.zip%3B+filename%3D%22glove.6B.zip%22%3B&xip=5K-yYEhot0I&response-content-type=application%2Fzip&Expires=1795415656&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkYzEzNjQ2OGQ3MDlmMTgwOTVkL2RlZDIyOTQ0YWM5NDQwMDJmNDIzZDFjZGI4M2RlMDQ0ODUxMzMwZTFhN2ZlMTlkNzRkYzU5ZmZhNjMyYWQyOTRcXD91c2VyX2lkPXB1YmxpYyZYLVhldC1DYXMtVWlkPXB1YmxpYyZyZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWlubGluZSUzQitmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3Z2xvdmUuNkIuemlwJTNCK2ZpbGVuYW1lJTNEJTIyZ2xvdmUuNkIuemlwJTIyJTNCJnhpcD01Sy15WUVob3QwSSZyZXNwb25zZS1jb250ZW50LXR5cGU9YXBwbGljYXRpb24lMkZ6aXAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkVwb2NoVGltZSI6MTc5NTQxNTY1Nn19fV19&Signature=MEUCIDLqMO58gmB50lefR1Np7f1JZUe%7EqUZi1v4KB3JPut77AiEAqtDlN418rJTDOzugXLMVce617sB6N-eoZpfMBFVe9EY_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256",
-      "elapsed_ms": 137,
+      "detail": "HTTP 200 · 리다이렉트 → https://us.aws.cdn.hf.co/xet-bridge-us/621ffdc136468d709f18095d/ded22944ac944002f423d1cdb83de044851330e1a7fe19d74dc59ffa632ad294?X-Xet-Cas-Uid=public&user_id=public&response-content-type=application%2Fzip&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27glove.6B.zip%3B+filename%3D%22glove.6B.zip%22%3B&xip=UfSflzv59VY&Expires=1796021870&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkYzEzNjQ2OGQ3MDlmMTgwOTVkL2RlZDIyOTQ0YWM5NDQwMDJmNDIzZDFjZGI4M2RlMDQ0ODUxMzMwZTFhN2ZlMTlkNzRkYzU5ZmZhNjMyYWQyOTRcXD9YLVhldC1DYXMtVWlkPXB1YmxpYyZ1c2VyX2lkPXB1YmxpYyZyZXNwb25zZS1jb250ZW50LXR5cGU9YXBwbGljYXRpb24lMkZ6aXAmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj1pbmxpbmUlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN2dsb3ZlLjZCLnppcCUzQitmaWxlbmFtZSUzRCUyMmdsb3ZlLjZCLnppcCUyMiUzQiZ4aXA9VWZTZmx6djU5VlkiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkVwb2NoVGltZSI6MTc5NjAyMTg3MH19fV19&Signature=MEYCIQDf9V5tkd0hVN35wrkT6B4w0f5Q2cS2DF-AIUOzn6CUDQIhAMSZt32-H2nlNRWqyNmeXrsMp8w1VX5cnlqUQfCt53QB&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256",
+      "elapsed_ms": 247,
       "extra": {
-        "final_url": "https://us.aws.cdn.hf.co/xet-bridge-us/621ffdc136468d709f18095d/ded22944ac944002f423d1cdb83de044851330e1a7fe19d74dc59ffa632ad294?user_id=public&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27glove.6B.zip%3B+filename%3D%22glove.6B.zip%22%3B&xip=5K-yYEhot0I&response-content-type=application%2Fzip&Expires=1795415656&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkYzEzNjQ2OGQ3MDlmMTgwOTVkL2RlZDIyOTQ0YWM5NDQwMDJmNDIzZDFjZGI4M2RlMDQ0ODUxMzMwZTFhN2ZlMTlkNzRkYzU5ZmZhNjMyYWQyOTRcXD91c2VyX2lkPXB1YmxpYyZYLVhldC1DYXMtVWlkPXB1YmxpYyZyZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWlubGluZSUzQitmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3Z2xvdmUuNkIuemlwJTNCK2ZpbGVuYW1lJTNEJTIyZ2xvdmUuNkIuemlwJTIyJTNCJnhpcD01Sy15WUVob3QwSSZyZXNwb25zZS1jb250ZW50LXR5cGU9YXBwbGljYXRpb24lMkZ6aXAiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkVwb2NoVGltZSI6MTc5NTQxNTY1Nn19fV19&Signature=MEUCIDLqMO58gmB50lefR1Np7f1JZUe%7EqUZi1v4KB3JPut77AiEAqtDlN418rJTDOzugXLMVce617sB6N-eoZpfMBFVe9EY_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256"
+        "final_url": "https://us.aws.cdn.hf.co/xet-bridge-us/621ffdc136468d709f18095d/ded22944ac944002f423d1cdb83de044851330e1a7fe19d74dc59ffa632ad294?X-Xet-Cas-Uid=public&user_id=public&response-content-type=application%2Fzip&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27glove.6B.zip%3B+filename%3D%22glove.6B.zip%22%3B&xip=UfSflzv59VY&Expires=1796021870&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkYzEzNjQ2OGQ3MDlmMTgwOTVkL2RlZDIyOTQ0YWM5NDQwMDJmNDIzZDFjZGI4M2RlMDQ0ODUxMzMwZTFhN2ZlMTlkNzRkYzU5ZmZhNjMyYWQyOTRcXD9YLVhldC1DYXMtVWlkPXB1YmxpYyZ1c2VyX2lkPXB1YmxpYyZyZXNwb25zZS1jb250ZW50LXR5cGU9YXBwbGljYXRpb24lMkZ6aXAmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj1pbmxpbmUlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN2dsb3ZlLjZCLnppcCUzQitmaWxlbmFtZSUzRCUyMmdsb3ZlLjZCLnppcCUyMiUzQiZ4aXA9VWZTZmx6djU5VlkiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkVwb2NoVGltZSI6MTc5NjAyMTg3MH19fV19&Signature=MEYCIQDf9V5tkd0hVN35wrkT6B4w0f5Q2cS2DF-AIUOzn6CUDQIhAMSZt32-H2nlNRWqyNmeXrsMp8w1VX5cnlqUQfCt53QB&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256"
       }
     },
     {
@@ -262,7 +262,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 824,887,076 bytes",
-      "elapsed_ms": 823,
+      "elapsed_ms": 310,
       "extra": {
         "final_url": "https://download.microsoft.com/download/3/E/1/3E1C3F21-ECDB-4869-8368-6DEBA77B919F/kagglecatsanddogs_5340.zip",
         "content_length": "824887076"
@@ -278,10 +278,10 @@
       "url": "https://huggingface.co/datasets/stanfordnlp/imdb/resolve/main/plain_text/train-00000-of-00001.parquet",
       "status": "OK",
       "http_status": 200,
-      "detail": "HTTP 200 · 리다이렉트 → https://us.aws.cdn.hf.co/xet-bridge-us/621ffdd236468d709f181e77/7d30bb6e634c350424a4db373a4f40e0ce910f2c78809b7d6bb968ede8249396?response-content-disposition=inline%3B+filename*%3DUTF-8%27%27train-00000-of-00001.parquet%3B+filename%3D%22train-00000-of-00001.parquet%22%3B&user_id=public&xip=5K-yYEhot0I&X-Xet-Cas-Uid=public&Expires=1795415656&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgxZTc3LzdkMzBiYjZlNjM0YzM1MDQyNGE0ZGIzNzNhNGY0MGUwY2U5MTBmMmM3ODgwOWI3ZDZiYjk2OGVkZTgyNDkzOTZcXD9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWlubGluZSUzQitmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3dHJhaW4tMDAwMDAtb2YtMDAwMDEucGFycXVldCUzQitmaWxlbmFtZSUzRCUyMnRyYWluLTAwMDAwLW9mLTAwMDAxLnBhcnF1ZXQlMjIlM0ImdXNlcl9pZD1wdWJsaWMmeGlwPTVLLXlZRWhvdDBJJlgtWGV0LUNhcy1VaWQ9cHVibGljIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTU0MTU2NTZ9fX1dfQ__&Signature=MEUCIBnXfrCKF8du3LWhcn-XipQ1CERhAj7IPIICHVTZUjx7AiEAkOMtpYDa-ejBjQf02%7E7%7EKqQgvtIWbal03huRohlxLrk_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256",
-      "elapsed_ms": 135,
+      "detail": "HTTP 200 · 리다이렉트 → https://us.aws.cdn.hf.co/xet-bridge-us/621ffdd236468d709f181e77/7d30bb6e634c350424a4db373a4f40e0ce910f2c78809b7d6bb968ede8249396?xip=UfSflzv59VY&user_id=public&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27train-00000-of-00001.parquet%3B+filename%3D%22train-00000-of-00001.parquet%22%3B&Expires=1796021870&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgxZTc3LzdkMzBiYjZlNjM0YzM1MDQyNGE0ZGIzNzNhNGY0MGUwY2U5MTBmMmM3ODgwOWI3ZDZiYjk2OGVkZTgyNDkzOTZcXD94aXA9VWZTZmx6djU5VlkmdXNlcl9pZD1wdWJsaWMmWC1YZXQtQ2FzLVVpZD1wdWJsaWMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj1pbmxpbmUlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN3RyYWluLTAwMDAwLW9mLTAwMDAxLnBhcnF1ZXQlM0IrZmlsZW5hbWUlM0QlMjJ0cmFpbi0wMDAwMC1vZi0wMDAwMS5wYXJxdWV0JTIyJTNCIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTYwMjE4NzB9fX1dfQ__&Signature=MEYCIQDfmy56q1mvdDX7-lBXq65Qw5yjuVSuoPLGzURPuipj5QIhAO-mEwW4eQdqVnEqnAtRnwQ-LlFwjlXxzbuojTThxtZh&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256",
+      "elapsed_ms": 227,
       "extra": {
-        "final_url": "https://us.aws.cdn.hf.co/xet-bridge-us/621ffdd236468d709f181e77/7d30bb6e634c350424a4db373a4f40e0ce910f2c78809b7d6bb968ede8249396?response-content-disposition=inline%3B+filename*%3DUTF-8%27%27train-00000-of-00001.parquet%3B+filename%3D%22train-00000-of-00001.parquet%22%3B&user_id=public&xip=5K-yYEhot0I&X-Xet-Cas-Uid=public&Expires=1795415656&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgxZTc3LzdkMzBiYjZlNjM0YzM1MDQyNGE0ZGIzNzNhNGY0MGUwY2U5MTBmMmM3ODgwOWI3ZDZiYjk2OGVkZTgyNDkzOTZcXD9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWlubGluZSUzQitmaWxlbmFtZSUyQSUzRFVURi04JTI3JTI3dHJhaW4tMDAwMDAtb2YtMDAwMDEucGFycXVldCUzQitmaWxlbmFtZSUzRCUyMnRyYWluLTAwMDAwLW9mLTAwMDAxLnBhcnF1ZXQlMjIlM0ImdXNlcl9pZD1wdWJsaWMmeGlwPTVLLXlZRWhvdDBJJlgtWGV0LUNhcy1VaWQ9cHVibGljIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTU0MTU2NTZ9fX1dfQ__&Signature=MEUCIBnXfrCKF8du3LWhcn-XipQ1CERhAj7IPIICHVTZUjx7AiEAkOMtpYDa-ejBjQf02%7E7%7EKqQgvtIWbal03huRohlxLrk_&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256"
+        "final_url": "https://us.aws.cdn.hf.co/xet-bridge-us/621ffdd236468d709f181e77/7d30bb6e634c350424a4db373a4f40e0ce910f2c78809b7d6bb968ede8249396?xip=UfSflzv59VY&user_id=public&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27train-00000-of-00001.parquet%3B+filename%3D%22train-00000-of-00001.parquet%22%3B&Expires=1796021870&Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly91cy5hd3MuY2RuLmhmLmNvL3hldC1icmlkZ2UtdXMvNjIxZmZkZDIzNjQ2OGQ3MDlmMTgxZTc3LzdkMzBiYjZlNjM0YzM1MDQyNGE0ZGIzNzNhNGY0MGUwY2U5MTBmMmM3ODgwOWI3ZDZiYjk2OGVkZTgyNDkzOTZcXD94aXA9VWZTZmx6djU5VlkmdXNlcl9pZD1wdWJsaWMmWC1YZXQtQ2FzLVVpZD1wdWJsaWMmcmVzcG9uc2UtY29udGVudC1kaXNwb3NpdGlvbj1pbmxpbmUlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN3RyYWluLTAwMDAwLW9mLTAwMDAxLnBhcnF1ZXQlM0IrZmlsZW5hbWUlM0QlMjJ0cmFpbi0wMDAwMC1vZi0wMDAwMS5wYXJxdWV0JTIyJTNCIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJFcG9jaFRpbWUiOjE3OTYwMjE4NzB9fX1dfQ__&Signature=MEYCIQDfmy56q1mvdDX7-lBXq65Qw5yjuVSuoPLGzURPuipj5QIhAO-mEwW4eQdqVnEqnAtRnwQ-LlFwjlXxzbuojTThxtZh&Key-Pair-Id=01KXEF4KZ1B6FV465MAWR4M21F&Hash-Algorithm=SHA256"
       }
     },
     {
@@ -295,10 +295,10 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 · 최종수정 2024-09-26",
-      "elapsed_ms": 102,
+      "elapsed_ms": 74,
       "extra": {
         "model_id": "deepset/xlm-roberta-base-squad2",
-        "downloads": 48952,
+        "downloads": 59295,
         "last_modified": "2024-09-26T09:33:03.000Z"
       }
     },
@@ -313,10 +313,10 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 · 최종수정 2022-03-01",
-      "elapsed_ms": 94,
+      "elapsed_ms": 64,
       "extra": {
         "model_id": "digit82/kobart-summarization",
-        "downloads": 66317,
+        "downloads": 68746,
         "last_modified": "2022-03-01T13:48:13.000Z"
       }
     },
@@ -331,10 +331,10 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 · 최종수정 2024-02-14",
-      "elapsed_ms": 102,
+      "elapsed_ms": 62,
       "extra": {
         "model_id": "facebook/nllb-200-distilled-600M",
-        "downloads": 709407,
+        "downloads": 627297,
         "last_modified": "2024-02-14T17:18:36.000Z"
       }
     },
@@ -349,10 +349,10 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 · 최종수정 2023-09-28",
-      "elapsed_ms": 103,
+      "elapsed_ms": 74,
       "extra": {
         "model_id": "facebook/mbart-large-50-many-to-many-mmt",
-        "downloads": 156009,
+        "downloads": 241535,
         "last_modified": "2023-09-28T16:42:59.000Z"
       }
     },
@@ -367,10 +367,10 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 · 최종수정 2023-06-12",
-      "elapsed_ms": 104,
+      "elapsed_ms": 64,
       "extra": {
         "model_id": "klue/bert-base",
-        "downloads": 57281,
+        "downloads": 59052,
         "last_modified": "2023-06-12T12:30:04.000Z"
       }
     },
@@ -385,10 +385,10 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 · 최종수정 2021-09-23",
-      "elapsed_ms": 107,
+      "elapsed_ms": 62,
       "extra": {
         "model_id": "skt/kogpt2-base-v2",
-        "downloads": 23713,
+        "downloads": 24501,
         "last_modified": "2021-09-23T16:29:28.000Z"
       }
     },
@@ -403,10 +403,10 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 · 최종수정 2025-02-03",
-      "elapsed_ms": 112,
+      "elapsed_ms": 72,
       "extra": {
         "model_id": "Salesforce/blip-image-captioning-base",
-        "downloads": 1176649,
+        "downloads": 1076007,
         "last_modified": "2025-02-03T06:45:16.000Z"
       }
     },
@@ -421,10 +421,10 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 · 최종수정 2024-02-29",
-      "elapsed_ms": 101,
+      "elapsed_ms": 99,
       "extra": {
         "model_id": "openai/whisper-small",
-        "downloads": 4281819,
+        "downloads": 4229941,
         "last_modified": "2024-02-29T10:57:38.000Z"
       }
     },
@@ -439,10 +439,10 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 · 최종수정 2024-07-10",
-      "elapsed_ms": 100,
+      "elapsed_ms": 68,
       "extra": {
         "model_id": "stabilityai/sd-turbo",
-        "downloads": 341459,
+        "downloads": 338081,
         "last_modified": "2024-07-10T11:38:51.000Z"
       }
     },
@@ -457,10 +457,10 @@
       "status": "OK",
       "http_status": 200,
       "detail": "공개 · 최종수정 2023-11-17",
-      "elapsed_ms": 101,
+      "elapsed_ms": 84,
       "extra": {
         "model_id": "facebook/musicgen-small",
-        "downloads": 188128,
+        "downloads": 184535,
         "last_modified": "2023-11-17T13:56:10.000Z"
       }
     },
@@ -618,7 +618,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 32,598 bytes",
-      "elapsed_ms": 32,
+      "elapsed_ms": 96,
       "extra": {
         "final_url": "https://pypi.org/pypi/transformers/5.15.0/json",
         "content_length": "32598"
@@ -635,7 +635,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 19,211 bytes",
-      "elapsed_ms": 97,
+      "elapsed_ms": 72,
       "extra": {
         "final_url": "https://pypi.org/pypi/gradio/6.24.0/json",
         "content_length": "19211"
@@ -652,7 +652,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 84,571 bytes",
-      "elapsed_ms": 26,
+      "elapsed_ms": 79,
       "extra": {
         "final_url": "https://pypi.org/pypi/sentencepiece/0.2.2/json",
         "content_length": "84571"
@@ -669,7 +669,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 22,027 bytes",
-      "elapsed_ms": 239,
+      "elapsed_ms": 72,
       "extra": {
         "final_url": "https://pypi.org/pypi/bertviz/1.4.1/json",
         "content_length": "22027"
@@ -686,7 +686,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 20,891 bytes",
-      "elapsed_ms": 93,
+      "elapsed_ms": 80,
       "extra": {
         "final_url": "https://pypi.org/pypi/sentence-transformers/5.7.0/json",
         "content_length": "20891"
@@ -703,7 +703,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 22,379 bytes",
-      "elapsed_ms": 26,
+      "elapsed_ms": 48,
       "extra": {
         "final_url": "https://pypi.org/pypi/accelerate/1.14.0/json",
         "content_length": "22379"
@@ -720,7 +720,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 22,104 bytes",
-      "elapsed_ms": 86,
+      "elapsed_ms": 35,
       "extra": {
         "final_url": "https://pypi.org/pypi/diffusers/0.39.0/json",
         "content_length": "22104"
@@ -737,7 +737,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 6,021 bytes",
-      "elapsed_ms": 94,
+      "elapsed_ms": 88,
       "extra": {
         "final_url": "https://pypi.org/pypi/gTTS/2.5.4/json",
         "content_length": "6021"
@@ -754,7 +754,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 10,476 bytes",
-      "elapsed_ms": 214,
+      "elapsed_ms": 92,
       "extra": {
         "final_url": "https://pypi.org/pypi/librosa/0.11.0/json",
         "content_length": "10476"
@@ -771,7 +771,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 3,857 bytes",
-      "elapsed_ms": 92,
+      "elapsed_ms": 85,
       "extra": {
         "final_url": "https://pypi.org/pypi/ffmpeg-python/0.2.0/json",
         "content_length": "3857"
@@ -788,7 +788,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 11,413 bytes",
-      "elapsed_ms": 95,
+      "elapsed_ms": 50,
       "extra": {
         "final_url": "https://pypi.org/pypi/tensorflow-datasets/4.9.10/json",
         "content_length": "11413"
@@ -805,7 +805,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 3,889 bytes",
-      "elapsed_ms": 93,
+      "elapsed_ms": 80,
       "extra": {
         "final_url": "https://pypi.org/pypi/tensorflow-metadata/1.17.3/json",
         "content_length": "3889"
@@ -822,7 +822,7 @@
       "status": "OK",
       "http_status": 200,
       "detail": "HTTP 200 · 6,084 bytes",
-      "elapsed_ms": 87,
+      "elapsed_ms": 41,
       "extra": {
         "final_url": "https://pypi.org/pypi/importlib_resources/7.1.0/json",
         "content_length": "6084"
