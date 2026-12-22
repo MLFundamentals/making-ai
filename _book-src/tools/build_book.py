@@ -126,22 +126,23 @@ def _bhtml(t, fl):
     return out + (f'<b>{e(cur)}</b>' if on else e(cur))
 
 XLSX_SRC = os.path.join(ROOT, 'book', 'ch2', 'II-2-6 모델 적용하기.xlsx')
-def xlsx_fig(kind, cap):
+def xlsx_fig(kind, cap, title=None):
     import openpyxl
     ws = openpyxl.load_workbook(XLSX_SRC).active
     v = lambda c: (ws[c].value or '').strip()
     fc = f'<figcaption>{e(cap)}</figcaption>' if cap else ''
+    ft = f'<p class="figtitle">{e(title)}</p>' if title else ''
     if kind == 'table':
         rows = [[v(f'{c}{r}') for c in 'CDEF'] for r in range(5, 9)]
         t = '<div class="tw"><table class="cmp"><thead><tr>' + ''.join(f'<th scope="col">{e(x)}</th>' for x in rows[0]) + '</tr></thead><tbody>'
         for r in rows[1:]:
             t += f'<tr><th scope="row">{e(r[0])}</th>' + ''.join(f'<td>{e(x)}</td>' for x in r[1:]) + '</tr>'
-        return f'<figure class="fig xl">{t}</tbody></table></div>{fc}</figure>'
+        return f'<figure class="fig xl">{ft}{t}</tbody></table></div>{fc}</figure>'
     steps = ''.join(f'<li><b>{e(v(f"I{r}"))}</b><span>{e(v(f"J{r}"))}</span></li>' for r in range(15, 27, 2))
     io = (f'<div class="io"><div><b>{e(v("F28"))}</b><span>{"<br>".join(e(x.strip()) for x in v("F29").split(chr(10)))}</span></div>'
           f'<i aria-hidden="true">{e(v("H29"))}</i><div class="m"><b>{e(v("I29"))}</b></div>'
           f'<i aria-hidden="true">{e(v("K29"))}</i><div><b>{e(v("L28"))}</b><span>{e(v("L29"))}</span></div></div>')
-    return f'<figure class="fig xl"><ol class="steps">{steps}</ol><p class="down" aria-hidden="true">↓</p>{io}{fc}</figure>'
+    return f'<figure class="fig xl">{ft}<ol class="steps">{steps}</ol><p class="down" aria-hidden="true">↓</p>{io}{fc}</figure>'
 
 def linkify(t):
     t = e(t)
@@ -269,7 +270,7 @@ def parse_blocks(L, where='?'):
             f, d = _fields(l[4:])
             blocks.append(('fig', None if f == '준비 중' else [x.strip() for x in f.split(', ')], d)); i += 1; continue
         if l.startswith('@엑셀 '):
-            f, d = _fields(l[4:]); blocks.append(('xlsx', f, d.get('설명'))); i += 1; continue
+            f, d = _fields(l[4:]); blocks.append(('xlsx', f, d.get('설명'), d.get('제목'))); i += 1; continue
         if l.startswith('@코드셀 '): blocks.append(('celllabel', l[5:])); i += 1; continue
         if l.startswith('@여는인용 '): blocks.append(('epi', l[6:])); i += 1; continue
         if l.startswith('@이어서 '): blocks.append(('p', l[5:], True)); i += 1; continue
@@ -336,14 +337,16 @@ SLOT = '<div class="slot" role="img" aria-label="그림 준비 중">그림 준�
 def fig_html(files, d, state):
     cap, src = d.get('설명'), d.get('출처')
     fid = f' id="{d["아이디"]}"' if d.get('아이디') else ''
-    fc = ('<figcaption>' + (e(cap) if cap else '') + (f'<span class="srcline">{linkify(src)}</span>' if src else '') + '</figcaption>') if (cap or src) else ''
+    fcl = ' class="al"' if d.get('정렬') == '왼쪽' else ''
+    fc = (f'<figcaption{fcl}>' + (e(cap) if cap else '') + (f'<span class="srcline">{linkify(src)}</span>' if src else '') + '</figcaption>') if (cap or src) else ''
+    ft = f'<p class="figtitle">{e(d["제목"])}</p>' if d.get('제목') else ''   # 제목: 그림 위 / 설명: 그림 아래
     if files is None:
-        return f'<figure{fid} class="fig">{SLOT}{fc}</figure>'
+        return f'<figure{fid} class="fig">{ft}{SLOT}{fc}</figure>'
     if '모양' in d:                       # 모양을 정해 둔 그림: 첫 그림 강조, 크기 자동 조절 없음
         cls = 'fig shot' if d['모양'] == '화면' else 'fig'
         style = f' style="max-width:{d["최대폭"]}px;margin-left:auto;margin-right:auto"' if d.get('최대폭') else ''
         state['first_fig'] = False
-        return f'<figure{fid} class="{cls}"{style}>{"".join(img_tag(f) for f in files)}{fc}</figure>'
+        return f'<figure{fid} class="{cls}"{style}>{ft}{"".join(img_tag(f) for f in files)}{fc}</figure>'
     shot = all(f.lower().endswith(('.bmp',)) or 'plot' in f or 'Logo' in f or 'Source' in f for f in files)
     opener = state['first_fig']; state['first_fig'] = False
     cls = ['fig'] + (['opener'] if opener else []) + (['shot'] if shot and 'plot' not in files[0] else []) + (['pair'] if len(files) > 1 else [])
@@ -356,7 +359,7 @@ def fig_html(files, d, state):
         if files[0] in ('I-1-2.png', 'I-6-3.png'): style = ' style="max-width:480px;margin-left:auto;margin-right:auto"'
         if files[0] == 'I-3 Source Folder.jpg': style = ' style="max-width:220px;margin-left:auto;margin-right:auto"'
     if d.get('최대폭'): style = f' style="max-width:{d["최대폭"]}px;margin-left:auto;margin-right:auto"'
-    return f'<figure{fid} class="{" ".join(cls)}"{style}>{imgs}{fc}</figure>'
+    return f'<figure{fid} class="{" ".join(cls)}"{style}>{ft}{imgs}{fc}</figure>'
 
 def render_blocks(blocks, page, state):
     out = []
@@ -440,7 +443,7 @@ def render_blocks(blocks, page, state):
                 else: rows.append(f'<p>{e(x.strip())}</p>')
             out.append('<div class="ai">' + ''.join(rows) + '</div>')
         elif k == 'xlsx':
-            out.append(xlsx_fig('table' if b[1] == '표' else 'flow', b[2]))
+            out.append(xlsx_fig('table' if b[1] == '표' else 'flow', b[2], b[3]))
         elif k == 'fig':
             out.append(fig_html(b[1], b[2], state))
         elif k == 'call':
