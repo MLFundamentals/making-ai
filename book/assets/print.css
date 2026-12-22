@@ -1,0 +1,66 @@
+/* 손으로 배우는 인공지능 — PDF(A4) 인쇄 스타일. book.css 위에 덮어씀 */
+@page{size:A4;margin:22mm 20mm 22mm 22mm;
+  @top-left{content:"손으로 배우는 인공지능";font-family:'Noto Sans KR';font-size:7.5pt;color:#75684F}
+  @top-right{content:string(sec);font-family:'Noto Sans KR';font-size:7.5pt;color:#75684F}
+  @bottom-center{content:counter(page);font-family:'Noto Sans KR';font-size:8pt;color:#5E5648}}
+@page cover{margin:0;@top-left{content:none}@top-right{content:none}@bottom-center{content:none}}
+@page front{@top-left{content:none}@top-right{content:none}@bottom-center{content:none}}
+@page opener{@top-right{content:none}}
+html,body{background:#fff}
+body{font-size:10pt;line-height:1.78;color:#24211C}
+.coverpage{page:cover;width:210mm;height:297mm;overflow:hidden;break-after:page;background:#F4EFE4}
+.coverpage>div{transform:scale(1.3229);transform-origin:0 0}
+.front{page:front;break-after:page}
+.front.colophon{padding-top:150mm;font-size:8.5pt;line-height:1.7;color:#5E5648}
+.front.colophon p{margin:0 0 4px}
+.front.colophon .t{font-family:var(--serif);font-size:13pt;font-weight:700;color:#24211C;margin-bottom:2px}
+.front h2{font-family:var(--serif);font-size:18pt;margin:0 0 8mm;padding-bottom:3mm;border-bottom:1.5pt solid #24211C}
+.ptoc{list-style:none;margin:0;padding:0;font-size:10pt}
+.ptoc li{display:flex;align-items:baseline;gap:6px;padding:2.2mm 0;border-bottom:.5pt solid #DED5C2}
+.ptoc li.sub{padding-left:8mm}
+.ptoc.vol li{padding:1.4mm 0}
+.ptoc.vol li.ch{font-weight:700;font-size:11pt;color:#24211C;padding-top:5mm}
+.ptoc li.grp{font-weight:700;color:#5E5648}
+.ptoc a{text-decoration:none;flex:1}
+.ptoc a::after{content:target-counter(attr(href),page);float:right;color:#5E5648}
+.chopen{page:opener;break-before:page}
+.chopen .kicker{font-size:9pt;color:#5E5648;margin:30mm 0 2mm}
+.chopen h1{font-family:var(--serif);font-size:26pt;line-height:1.3;margin:0 0 8mm;string-set:sec content()}
+.chopen .lead{font-size:10.5pt;color:#5E5648}
+section.sec{break-before:page}
+section.sec>h2{font-family:var(--serif);font-size:18pt;line-height:1.35;margin:0 0 7mm;string-set:sec content();bookmark-level:2}
+section.sec>.kicker{font-size:8.5pt;color:#75684F;margin:0 0 1mm}
+main p{margin:0 0 3.2mm;orphans:2;widows:2}
+h3.sub{font-size:13pt;margin:8mm 0 3mm;break-after:avoid;bookmark-level:3}
+.lab{margin-top:6mm;break-after:avoid}
+.files{margin:0 0 6mm;padding:3mm 4mm;break-inside:avoid}
+.files .btn{display:none}
+.files .n{font-size:9pt}
+.fig{break-inside:avoid;margin:5mm 0}
+.fig img{max-height:110mm;width:auto;max-width:100%;margin:0 auto;display:block}
+.fig.opener img{max-height:85mm}
+figcaption{font-size:8.5pt}
+.code{break-inside:auto;margin:3mm 0}
+.code .hd{display:none}
+.code pre{font-size:8.2pt;line-height:1.6;white-space:pre-wrap}
+.code .l{break-inside:avoid}
+.out{font-size:8.2pt;line-height:1.55;break-inside:auto}
+.out pre,pre.sample{white-space:pre-wrap}
+.call,.box,.ai,table{break-inside:avoid}
+.ai{break-inside:auto}
+table{font-size:8.5pt}
+.slot{break-inside:avoid}
+.pn,.crumb,.rail,.toc,.top,.foot,.skip{display:none !important}
+a[href^="http"]{text-decoration:none}
+figure.pair .imgs{display:flex !important;gap:4mm;align-items:center}
+figure.pair .imgs img{width:48%;max-height:80mm;object-fit:contain}
+
+img.inl{height:1.4em;width:auto!important;vertical-align:middle}
+.out .outimg img{max-width:50mm}
+pre.sample.tall{max-height:none}
+pre.sample.tall .more{display:none}
+
+/* 표 제목과 표가 다른 쪽으로 갈라지지 않게 */
+.tw{break-inside:avoid}
+tr{break-inside:avoid}
+thead{display:table-header-group}

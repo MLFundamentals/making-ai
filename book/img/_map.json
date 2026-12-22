@@ -1,0 +1,2444 @@
+{
+ "1960_NEAC 2203.jpg": {
+  "file": "1960_NEAC-2203.webp",
+  "w": 800,
+  "h": 524,
+  "kb": 61,
+  "dw": 360,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p17"
+ },
+ "ENIAC.png": {
+  "file": "ENIAC.webp",
+  "w": 900,
+  "h": 575,
+  "kb": 123,
+  "dw": 361,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p17"
+ },
+ "I-1-1.png": {
+  "file": "I-1-1.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 141,
+  "dw": 588,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p13"
+ },
+ "I-1-2.png": {
+  "file": "I-1-2.webp",
+  "w": 1024,
+  "h": 1536,
+  "kb": 338,
+  "dw": 355,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p14"
+ },
+ "I-2.png": {
+  "file": "I-2.webp",
+  "w": 1400,
+  "h": 679,
+  "kb": 107,
+  "dw": 583,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p16"
+ },
+ "I-3 Colab_01.bmp": {
+  "file": "I-3-Colab_01.webp",
+  "w": 1600,
+  "h": 584,
+  "kb": 42,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p21"
+ },
+ "I-3 Colab_02.bmp": {
+  "file": "I-3-Colab_02.webp",
+  "w": 871,
+  "h": 95,
+  "kb": 0,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p21"
+ },
+ "I-3 Colab_03.bmp": {
+  "file": "I-3-Colab_03.webp",
+  "w": 742,
+  "h": 61,
+  "kb": 0,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p21"
+ },
+ "I-3 Colab_04.bmp": {
+  "file": "I-3-Colab_04.webp",
+  "w": 1600,
+  "h": 1253,
+  "kb": 226,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p24"
+ },
+ "I-3 Colab_05.bmp": {
+  "file": "I-3-Colab_05.webp",
+  "w": 1600,
+  "h": 1034,
+  "kb": 175,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p22"
+ },
+ "I-3 Githubpages.bmp": {
+  "file": "I-3-Githubpages.webp",
+  "w": 1600,
+  "h": 1391,
+  "kb": 271,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p23"
+ },
+ "I-3 Logo_Google Colab.png": {
+  "file": "I-3-Logo_Google-Colab.webp",
+  "w": 882,
+  "h": 184,
+  "kb": 48,
+  "dw": 589,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p19"
+ },
+ "I-3 Source Folder.jpg": {
+  "file": "I-3-Source-Folder.webp",
+  "w": 357,
+  "h": 357,
+  "kb": 22,
+  "dw": 238,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p22"
+ },
+ "I-3.png": {
+  "file": "I-3.webp",
+  "w": 1024,
+  "h": 1024,
+  "kb": 74,
+  "dw": 435,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p19"
+ },
+ "I-4-1 Colab_06.bmp": {
+  "file": "I-4-1-Colab_06.webp",
+  "w": 1190,
+  "h": 892,
+  "kb": 28,
+  "dw": 728,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p28"
+ },
+ "I-4-1.png": {
+  "file": "I-4-1.webp",
+  "w": 1400,
+  "h": 583,
+  "kb": 139,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p25"
+ },
+ "I-4-2-1.png": {
+  "file": "I-4-2-1.webp",
+  "w": 1399,
+  "h": 502,
+  "kb": 54,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p26"
+ },
+ "I-4-2-2.png": {
+  "file": "I-4-2-2.webp",
+  "w": 1229,
+  "h": 879,
+  "kb": 96,
+  "dw": 444,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p29"
+ },
+ "I-4-3.png": {
+  "file": "I-4-3.webp",
+  "w": 1400,
+  "h": 728,
+  "kb": 70,
+  "dw": 576,
+  "dwfix": true,
+  "dwsrc": "basic_p031-060 p4"
+ },
+ "I-4-4.png": {
+  "file": "I-4-4.webp",
+  "w": 1400,
+  "h": 785,
+  "kb": 90,
+  "dw": 566,
+  "dwfix": true,
+  "dwsrc": "basic_p031-060 p8"
+ },
+ "I-4-5.png": {
+  "file": "I-4-5.webp",
+  "w": 1400,
+  "h": 665,
+  "kb": 80,
+  "dw": 671,
+  "dwfix": true,
+  "dwsrc": "basic_p031-060 p14"
+ },
+ "I-5-1.png": {
+  "file": "I-5-1.webp",
+  "w": 1074,
+  "h": 748,
+  "kb": 75,
+  "dw": 431,
+  "dwfix": true,
+  "dwsrc": "basic_p031-060 p18"
+ },
+ "I-5-2 plot_01.png": {
+  "file": "I-5-2-plot_01.webp",
+  "w": 562,
+  "h": 455,
+  "kb": 6,
+  "dw": 566,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p8"
+ },
+ "I-5-2 plot_02.png": {
+  "file": "I-5-2-plot_02.webp",
+  "w": 571,
+  "h": 455,
+  "kb": 3,
+  "dw": 560,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p9"
+ },
+ "I-5-2 plot_03.png": {
+  "file": "I-5-2-plot_03.webp",
+  "w": 576,
+  "h": 455,
+  "kb": 5,
+  "dw": 581,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p10"
+ },
+ "I-5-2 plot_04.png": {
+  "file": "I-5-2-plot_04.webp",
+  "w": 571,
+  "h": 455,
+  "kb": 12,
+  "dw": 529,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p11"
+ },
+ "I-5-2 plot_06.png": {
+  "file": "I-5-2-plot_06.webp",
+  "w": 571,
+  "h": 455,
+  "kb": 3,
+  "dw": 361,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p12"
+ },
+ "I-5-2 plot_07.png": {
+  "file": "I-5-2-plot_07.webp",
+  "w": 576,
+  "h": 455,
+  "kb": 4,
+  "dw": 359,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p12"
+ },
+ "I-5-2.png": {
+  "file": "I-5-2.webp",
+  "w": 1400,
+  "h": 719,
+  "kb": 138,
+  "dw": 707,
+  "dwfix": true,
+  "dwsrc": "basic_p031-060 p21"
+ },
+ "I-5-3-1.png": {
+  "file": "I-5-3-1.webp",
+  "w": 1396,
+  "h": 933,
+  "kb": 76,
+  "dw": 490,
+  "dwfix": true,
+  "dwsrc": "basic_p031-060 p28"
+ },
+ "I-5-3-2.png": {
+  "file": "I-5-3-2.webp",
+  "w": 1400,
+  "h": 600,
+  "kb": 73,
+  "dw": 592,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p3"
+ },
+ "I-5-4.png": {
+  "file": "I-5-4.webp",
+  "w": 1400,
+  "h": 528,
+  "kb": 56,
+  "dw": 723,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p7"
+ },
+ "I-6 Coding with Gemini 01.bmp": {
+  "file": "I-6-Coding-with-Gemini-01.webp",
+  "w": 1336,
+  "h": 1470,
+  "kb": 59,
+  "dw": 724,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p18"
+ },
+ "I-6 Coding with Gemini 02.bmp": {
+  "file": "I-6-Coding-with-Gemini-02.webp",
+  "w": 1600,
+  "h": 1293,
+  "kb": 228,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p19"
+ },
+ "I-6-1.png": {
+  "file": "I-6-1.webp",
+  "w": 1211,
+  "h": 866,
+  "kb": 95,
+  "dw": 544,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p13"
+ },
+ "I-6-2.png": {
+  "file": "I-6-2.webp",
+  "w": 1381,
+  "h": 808,
+  "kb": 91,
+  "dw": 608,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p14"
+ },
+ "I-6-3.png": {
+  "file": "I-6-3.webp",
+  "w": 1024,
+  "h": 1536,
+  "kb": 363,
+  "dw": 357,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p20"
+ },
+ "I-6-4.png": {
+  "file": "I-6-4.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 157,
+  "dw": 611,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p21"
+ },
+ "PPT58.png": {
+  "file": "I-2-languages.webp",
+  "w": 1189,
+  "h": 657,
+  "kb": 80,
+  "dw": 733,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p18"
+ },
+ "PPT59.png": {
+  "file": "I-3-Colab-home.webp",
+  "w": 1600,
+  "h": 834,
+  "kb": 269,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p20"
+ },
+ "PPT61.png": {
+  "file": "I-5-3-read-csv.webp",
+  "w": 1339,
+  "h": 926,
+  "kb": 83,
+  "src": "원고 PDF 그림(빨간 표시 포함)"
+ },
+ "II-1 Data_Population Status_Kor.bmp": {
+  "file": "II-1-Data-Population-Status-Kor.webp",
+  "w": 992,
+  "h": 1083,
+  "kb": 35,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p24"
+ },
+ "II-1 Data_Weather.bmp": {
+  "file": "II-1-Data-Weather.webp",
+  "w": 1600,
+  "h": 1431,
+  "kb": 190,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p27"
+ },
+ "II-1 Data_www.bing.com.html.bmp": {
+  "file": "II-1-Data-www.bing.com.html.webp",
+  "w": 1554,
+  "h": 867,
+  "kb": 31,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p25"
+ },
+ "II-1 images.bmp": {
+  "file": "II-1-images.webp",
+  "w": 1600,
+  "h": 652,
+  "kb": 159,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p26"
+ },
+ "II-1.png": {
+  "file": "II-1.webp",
+  "w": 1400,
+  "h": 458,
+  "kb": 60,
+  "dw": 706,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p23"
+ },
+ "II-2-1.png": {
+  "file": "II-2-1.webp",
+  "w": 1254,
+  "h": 1145,
+  "kb": 189,
+  "dw": 461,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p28"
+ },
+ "II-2-2.png": {
+  "file": "II-2-2.webp",
+  "w": 1313,
+  "h": 1010,
+  "kb": 173,
+  "dw": 522,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p30"
+ },
+ "II-2-3 Patient Clinical Data.bmp": {
+  "file": "II-2-3-Patient-Clinical-Data.webp",
+  "w": 1600,
+  "h": 909,
+  "kb": 527,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p33"
+ },
+ "II-2-3 Patient Health Monitoring Data.bmp": {
+  "file": "II-2-3-Patient-Health-Monitoring-Data.webp",
+  "w": 1600,
+  "h": 896,
+  "kb": 389,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p34"
+ },
+ "II-2-3 Patient Registration Data.bmp": {
+  "file": "II-2-3-Patient-Registration-Data.webp",
+  "w": 1393,
+  "h": 838,
+  "kb": 54,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p33"
+ },
+ "II-2-3.png": {
+  "file": "II-2-3.webp",
+  "w": 1400,
+  "h": 587,
+  "kb": 89,
+  "dw": 661,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p32"
+ },
+ "II-2-4 Patient Registration Data_Processing01.bmp": {
+  "file": "II-2-4-Patient-Registration-Data-Processing01.webp",
+  "w": 1452,
+  "h": 843,
+  "kb": 55,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p39"
+ },
+ "II-2-4 Patient Registration Data_Processing02.bmp": {
+  "file": "II-2-4-Patient-Registration-Data-Processing02.webp",
+  "w": 1454,
+  "h": 392,
+  "kb": 33,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p40"
+ },
+ "II-2-4 Patient Registration Data_Processing03.bmp": {
+  "file": "II-2-4-Patient-Registration-Data-Processing03.webp",
+  "w": 1445,
+  "h": 694,
+  "kb": 53,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p40"
+ },
+ "II-2-4 Patient Registration Data_Processing04.bmp": {
+  "file": "II-2-4-Patient-Registration-Data-Processing04.webp",
+  "w": 1438,
+  "h": 257,
+  "kb": 20,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p40"
+ },
+ "II-2-4 Patient Registration Data_Processing05.bmp": {
+  "file": "II-2-4-Patient-Registration-Data-Processing05.webp",
+  "w": 779,
+  "h": 234,
+  "kb": 13,
+  "dw": 583,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p41"
+ },
+ "II-2-4 Patient Registration Data_Processing06.bmp": {
+  "file": "II-2-4-Patient-Registration-Data-Processing06.webp",
+  "w": 1512,
+  "h": 314,
+  "kb": 29,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p42"
+ },
+ "II-2-4.png": {
+  "file": "II-2-4.webp",
+  "w": 1400,
+  "h": 463,
+  "kb": 52,
+  "dw": 693,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p38"
+ },
+ "II-2-5-1.png": {
+  "file": "II-2-5-1.webp",
+  "w": 1400,
+  "h": 829,
+  "kb": 160,
+  "dw": 708,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p43"
+ },
+ "II-2-5-2.png": {
+  "file": "II-2-5-2.webp",
+  "w": 1324,
+  "h": 924,
+  "kb": 68,
+  "dw": 520,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p45"
+ },
+ "II-2-6.png": {
+  "file": "II-2-6.webp",
+  "w": 1364,
+  "h": 479,
+  "kb": 64,
+  "dw": 672,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p46"
+ },
+ "II-3.png": {
+  "file": "II-3.webp",
+  "w": 1400,
+  "h": 753,
+  "kb": 104,
+  "dw": 558,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p49"
+ },
+ "0-1 AI Tutor.png": {
+  "file": "0-1-AI-Tutor.webp",
+  "w": 1000,
+  "h": 667,
+  "kb": 52,
+  "dw": 356,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p10"
+ },
+ "0-2 AI Interpreter.png": {
+  "file": "0-2-AI-Interpreter.webp",
+  "w": 1000,
+  "h": 1000,
+  "kb": 75,
+  "dw": 361,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p10"
+ },
+ "0-3 Walking Navigator.png": {
+  "file": "0-3-Walking-Navigator.webp",
+  "w": 1000,
+  "h": 1000,
+  "kb": 125,
+  "dw": 356,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p10"
+ },
+ "0-4 Pet interpreter.png": {
+  "file": "0-4-Pet-interpreter.webp",
+  "w": 1000,
+  "h": 667,
+  "kb": 87,
+  "dw": 364,
+  "dwfix": true,
+  "dwsrc": "basic_p001-030 p10"
+ },
+ "PPT60.png": {
+  "file": "II-3-dimensions.webp",
+  "w": 982,
+  "h": 384,
+  "kb": 5,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p50"
+ },
+ "PPT62.png": {
+  "file": "II-2-3-blank-values.webp",
+  "w": 1477,
+  "h": 753,
+  "kb": 263,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p35"
+ },
+ "PPT63.png": {
+  "file": "II-2-3-error-values.webp",
+  "w": 1477,
+  "h": 754,
+  "kb": 264,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p36"
+ },
+ "III-1 Horizontal maze.png": {
+  "file": "III-1-Horizontal-maze.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 456,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p57"
+ },
+ "III-1.png": {
+  "file": "III-1.webp",
+  "w": 1400,
+  "h": 715,
+  "kb": 103,
+  "dw": 718,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p55"
+ },
+ "III-10 confusion_matrix.svg": {
+  "file": "III-10-confusion_matrix.svg",
+  "w": 680,
+  "h": 430,
+  "kb": 25
+ },
+ "III-10 confusion_matrix_sklearn_layout.svg": {
+  "file": "III-10-confusion_matrix_sklearn_layout.svg",
+  "w": 420,
+  "h": 192,
+  "kb": 14
+ },
+ "III-10.png": {
+  "file": "III-10.webp",
+  "w": 1400,
+  "h": 876,
+  "kb": 105,
+  "dw": 566,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p4"
+ },
+ "III-2-1.png": {
+  "file": "III-2-1.webp",
+  "w": 1254,
+  "h": 1254,
+  "kb": 143,
+  "dw": 379,
+  "dwfix": true,
+  "dwsrc": "basic_p061-120 p58"
+ },
+ "III-2-2.png": {
+  "file": "III-2-2.webp",
+  "w": 1071,
+  "h": 782,
+  "kb": 30,
+  "dw": 519,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p3"
+ },
+ "III-3 Illustration_Hypertension.png": {
+  "file": "III-3-Illustration_Hypertension.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 125,
+  "dw": 524,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p13"
+ },
+ "III-3.png": {
+  "file": "III-3.webp",
+  "w": 1400,
+  "h": 877,
+  "kb": 109,
+  "dw": 494,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p7"
+ },
+ "III-4 Illustration_Hypertension.png": {
+  "file": "III-4-Illustration_Hypertension.webp",
+  "w": 1024,
+  "h": 1024,
+  "kb": 118,
+  "dw": 437,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p25"
+ },
+ "III-4.png": {
+  "file": "III-4.webp",
+  "w": 1400,
+  "h": 589,
+  "kb": 58,
+  "dw": 606,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p20"
+ },
+ "III-5 Cross Entropy.png": {
+  "file": "III-5-Cross-Entropy.webp",
+  "w": 1600,
+  "h": 631,
+  "kb": 66,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p34"
+ },
+ "III-5 Illustration_Online Shopping.png": {
+  "file": "III-5-Illustration_Online-Shopping.webp",
+  "w": 1010,
+  "h": 932,
+  "kb": 66,
+  "dw": 435,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p33"
+ },
+ "III-5.png": {
+  "file": "III-5.webp",
+  "w": 1369,
+  "h": 1012,
+  "kb": 105,
+  "dw": 455,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p28"
+ },
+ "III-6.png": {
+  "file": "III-6.webp",
+  "w": 1211,
+  "h": 462,
+  "kb": 35,
+  "dw": 704,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p37"
+ },
+ "III-7 MNIST_Examples.png": {
+  "file": "III-7-MNIST_Examples.webp",
+  "w": 794,
+  "h": 806,
+  "kb": 100,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p46"
+ },
+ "III-7 MNIST_Sample Image Viewer_1.png": {
+  "file": "III-7-MNIST_Sample-Image-Viewer_1.webp",
+  "w": 416,
+  "h": 435,
+  "kb": 2,
+  "dw": 511,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p47"
+ },
+ "III-7 MNIST_Sample Image Viewer_2.png": {
+  "file": "III-7-MNIST_Sample-Image-Viewer_2.webp",
+  "w": 636,
+  "h": 658,
+  "kb": 3,
+  "dw": 578,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p48"
+ },
+ "III-7 MNIST_Sample Image Viewer_3.png": {
+  "file": "III-7-MNIST_Sample-Image-Viewer_3.webp",
+  "w": 993,
+  "h": 855,
+  "kb": 19,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p50"
+ },
+ "III-7.png": {
+  "file": "III-7.webp",
+  "w": 1265,
+  "h": 690,
+  "kb": 61,
+  "dw": 484,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p45"
+ },
+ "III-8 MNIST_test_image.png": {
+  "file": "III-8-MNIST_test_image.webp",
+  "w": 389,
+  "h": 411,
+  "kb": 1,
+  "dw": 281,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p54"
+ },
+ "III-8.png": {
+  "file": "III-8.webp",
+  "w": 1325,
+  "h": 538,
+  "kb": 27,
+  "dw": 575,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p52"
+ },
+ "III-9.png": {
+  "file": "III-9.webp",
+  "w": 1024,
+  "h": 1024,
+  "kb": 74,
+  "dw": 429,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p58"
+ },
+ "PPT01-graph.png": {
+  "file": "PPT01-graph.webp",
+  "w": 570,
+  "h": 365,
+  "kb": 76,
+  "css": true,
+  "dwsrc": "원고 PDF"
+ },
+ "PPT01-text.png": {
+  "file": "PPT01-text.webp",
+  "w": 491,
+  "h": 45,
+  "kb": 16,
+  "css": true,
+  "dwsrc": "원고 PDF"
+ },
+ "PPT02.png": {
+  "file": "PPT02.webp",
+  "w": 740,
+  "h": 376,
+  "kb": 46,
+  "css": true,
+  "dw": 693,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p5"
+ },
+ "PPT03.png": {
+  "file": "PPT03.webp",
+  "w": 702,
+  "h": 537,
+  "kb": 310,
+  "css": true,
+  "dw": 540,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p8"
+ },
+ "PPT04.png": {
+  "file": "PPT04.webp",
+  "w": 740,
+  "h": 339,
+  "kb": 85,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p11"
+ },
+ "PPT05-1.png": {
+  "file": "PPT05-1.webp",
+  "w": 714,
+  "h": 124,
+  "kb": 37,
+  "css": true,
+  "dw": 721,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p18"
+ },
+ "PPT05-2.png": {
+  "file": "PPT05-2.webp",
+  "w": 605,
+  "h": 92,
+  "kb": 35,
+  "css": true,
+  "dw": 621,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p19"
+ },
+ "PPT05-3.png": {
+  "file": "PPT05-3.webp",
+  "w": 414,
+  "h": 90,
+  "kb": 15,
+  "css": true,
+  "dw": 422,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p19"
+ },
+ "PPT05-4.png": {
+  "file": "PPT05-4.webp",
+  "w": 740,
+  "h": 34,
+  "kb": 15,
+  "css": true
+ },
+ "PPT06.png": {
+  "file": "PPT06.webp",
+  "w": 740,
+  "h": 292,
+  "kb": 155,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p24"
+ },
+ "PPT07.png": {
+  "file": "PPT07.webp",
+  "w": 740,
+  "h": 279,
+  "kb": 103,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p33"
+ },
+ "PPT08-X.png": {
+  "file": "PPT08-X.webp",
+  "w": 166,
+  "h": 65,
+  "kb": 4,
+  "css": true,
+  "dw": 141,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p36"
+ },
+ "PPT08-XT.png": {
+  "file": "PPT08-XT.webp",
+  "w": 144,
+  "h": 90,
+  "kb": 4,
+  "css": true,
+  "dw": 123,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p36"
+ },
+ "PPT08-loss.png": {
+  "file": "PPT08-loss.webp",
+  "w": 479,
+  "h": 40,
+  "kb": 13,
+  "css": true,
+  "dw": 443,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p35"
+ },
+ "PPT08-sigmoid.png": {
+  "file": "PPT08-sigmoid.webp",
+  "w": 182,
+  "h": 68,
+  "kb": 3,
+  "css": true,
+  "dw": 189,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p33"
+ },
+ "PPT09-ez.png": {
+  "file": "PPT09-ez.webp",
+  "w": 48,
+  "h": 33,
+  "kb": 1,
+  "css": true,
+  "dw": 23,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p42"
+ },
+ "PPT09-ezmax.png": {
+  "file": "PPT09-ezmax.webp",
+  "w": 166,
+  "h": 38,
+  "kb": 5,
+  "css": true
+ },
+ "PPT09.png": {
+  "file": "PPT09.webp",
+  "w": 522,
+  "h": 94,
+  "kb": 14,
+  "css": true,
+  "dw": 377,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p42"
+ },
+ "PPT10.png": {
+  "file": "PPT10.webp",
+  "w": 573,
+  "h": 322,
+  "kb": 13,
+  "css": true,
+  "dw": 636,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p58"
+ },
+ "eq-cost.png": {
+  "file": "eq-cost.webp",
+  "w": 295,
+  "h": 76,
+  "kb": 28,
+  "css": true,
+  "dw": 337,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p2"
+ },
+ "eq-deriv.png": {
+  "file": "eq-deriv.webp",
+  "w": 610,
+  "h": 100,
+  "kb": 23,
+  "css": true,
+  "dw": 682,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p4"
+ },
+ "eq-update.png": {
+  "file": "eq-update.webp",
+  "w": 437,
+  "h": 100,
+  "kb": 16,
+  "css": true,
+  "dw": 470,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p4"
+ },
+ "Iris.png": {
+  "file": "Iris.webp",
+  "w": 1020,
+  "h": 352,
+  "kb": 39,
+  "dwfix": true,
+  "dwsrc": "basic_p121-180 p42"
+ },
+ "softmax.png": {
+  "file": "softmax.webp",
+  "w": 919,
+  "h": 248,
+  "kb": 27
+ },
+ "1-End.png": {
+  "file": "1-End.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 279,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p60"
+ },
+ "IV-1 Perceptron AND.png": {
+  "file": "IV-1-Perceptron-AND.webp",
+  "w": 478,
+  "h": 470,
+  "kb": 7,
+  "dw": 405,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p18"
+ },
+ "IV-1 Perceptron OR.png": {
+  "file": "IV-1-Perceptron-OR.webp",
+  "w": 490,
+  "h": 470,
+  "kb": 7,
+  "dw": 427,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p18"
+ },
+ "IV-1.png": {
+  "file": "IV-1.webp",
+  "w": 1241,
+  "h": 468,
+  "kb": 34,
+  "dw": 549,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p13"
+ },
+ "IV-2 Perceptron XOR.png": {
+  "file": "IV-2-Perceptron-XOR.webp",
+  "w": 445,
+  "h": 470,
+  "kb": 2,
+  "dw": 393,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p21"
+ },
+ "IV-2.png": {
+  "file": "IV-2.webp",
+  "w": 1400,
+  "h": 623,
+  "kb": 58,
+  "dw": 697,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p20"
+ },
+ "IV-3 MLP for XOR.png": {
+  "file": "IV-3-MLP-for-XOR.webp",
+  "w": 1387,
+  "h": 856,
+  "kb": 16,
+  "dw": 573,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p26"
+ },
+ "IV-3 Sigmoid Function.png": {
+  "file": "IV-3-Sigmoid-Function.webp",
+  "w": 1077,
+  "h": 793,
+  "kb": 15,
+  "dw": 357,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p27"
+ },
+ "IV-3 Step Function.png": {
+  "file": "IV-3-Step-Function.webp",
+  "w": 1077,
+  "h": 793,
+  "kb": 6,
+  "dw": 366,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p27"
+ },
+ "IV-3 XOR lifed to 3D.png": {
+  "file": "IV-3-XOR-lifed-to-3D.webp",
+  "w": 1004,
+  "h": 1016,
+  "kb": 33,
+  "dw": 298,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p25"
+ },
+ "IV-3.png": {
+  "file": "IV-3.webp",
+  "w": 1400,
+  "h": 393,
+  "kb": 58,
+  "dw": 722,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p22"
+ },
+ "IV-4 MNIST_DNN_test_image.png": {
+  "file": "IV-4-MNIST_DNN_test_image.webp",
+  "w": 389,
+  "h": 411,
+  "kb": 1,
+  "dw": 273,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p32"
+ },
+ "IV-4 ReLU & Sigmoid.png": {
+  "file": "IV-4-ReLU-Sigmoid.webp",
+  "w": 1600,
+  "h": 792,
+  "kb": 57,
+  "dw": 630,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p30"
+ },
+ "IV-4.png": {
+  "file": "IV-4.webp",
+  "w": 1400,
+  "h": 458,
+  "kb": 68,
+  "dw": 709,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p28"
+ },
+ "IV-5 MNIST_CNN_test_image.png": {
+  "file": "IV-5-MNIST_CNN_test_image.webp",
+  "w": 389,
+  "h": 411,
+  "kb": 1,
+  "dw": 276,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p39"
+ },
+ "IV-5.png": {
+  "file": "IV-5.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 331,
+  "dw": 655,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p35"
+ },
+ "IV-6-1.png": {
+  "file": "IV-6-1.webp",
+  "w": 1400,
+  "h": 799,
+  "kb": 50,
+  "dw": 613,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p54"
+ },
+ "IV-6-2.png": {
+  "file": "IV-6-2.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 67,
+  "dw": 603,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p48"
+ },
+ "IV-6.png": {
+  "file": "IV-6.webp",
+  "w": 1400,
+  "h": 509,
+  "kb": 49,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p43"
+ },
+ "PPT12.png": {
+  "file": "PPT12.webp",
+  "w": 740,
+  "h": 282,
+  "kb": 46,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p13"
+ },
+ "PPT13.png": {
+  "file": "PPT13.webp",
+  "w": 290,
+  "h": 82,
+  "kb": 10,
+  "css": true
+ },
+ "PPT14.png": {
+  "file": "PPT14.webp",
+  "w": 573,
+  "h": 420,
+  "kb": 39,
+  "css": true,
+  "dw": 469,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p22"
+ },
+ "PPT15.png": {
+  "file": "PPT15.webp",
+  "w": 674,
+  "h": 354,
+  "kb": 180,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p28"
+ },
+ "PPT16.png": {
+  "file": "PPT16.webp",
+  "w": 437,
+  "h": 340,
+  "kb": 84,
+  "css": true,
+  "dw": 554,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p29"
+ },
+ "PPT17.png": {
+  "file": "PPT17.webp",
+  "w": 740,
+  "h": 267,
+  "kb": 75,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p36"
+ },
+ "PPT20.png": {
+  "file": "PPT20.webp",
+  "w": 740,
+  "h": 438,
+  "kb": 100,
+  "css": true,
+  "dw": 565,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p41"
+ },
+ "PPT21.png": {
+  "file": "PPT21.webp",
+  "w": 740,
+  "h": 590,
+  "kb": 138,
+  "css": true,
+  "dw": 549,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p41"
+ },
+ "PPT22-1.png": {
+  "file": "PPT22-1.webp",
+  "w": 740,
+  "h": 272,
+  "kb": 99,
+  "css": true,
+  "dw": 727,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p44"
+ },
+ "PPT22-2.png": {
+  "file": "PPT22-2.webp",
+  "w": 423,
+  "h": 106,
+  "kb": 18,
+  "css": true,
+  "dw": 373,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p44"
+ },
+ "PPT23.png": {
+  "file": "PPT23.webp",
+  "w": 740,
+  "h": 94,
+  "kb": 22,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p45"
+ },
+ "PPT64.png": {
+  "file": "PPT64.webp",
+  "w": 740,
+  "h": 115,
+  "kb": 37,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p56"
+ },
+ "PPT65.png": {
+  "file": "PPT65.webp",
+  "w": 736,
+  "h": 377,
+  "kb": 15,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "basic_p181-240 p57",
+  "src": "경빈 님 제공 PNG (RNN_Text Data Flow.png)"
+ },
+ "PPT26.png": {
+  "file": "PPT26.webp",
+  "w": 657,
+  "h": 124,
+  "kb": 21,
+  "css": true,
+  "dw": 555,
+  "dwfix": true,
+  "dwsrc": "applied_01 p16"
+ },
+ "PPT28.png": {
+  "file": "PPT28.webp",
+  "w": 490,
+  "h": 476,
+  "kb": 119,
+  "css": true,
+  "dwsrc": "원고 PDF"
+ },
+ "PPT29.png": {
+  "file": "PPT29.webp",
+  "w": 690,
+  "h": 105,
+  "kb": 24,
+  "css": true,
+  "dw": 329,
+  "dwfix": true,
+  "dwsrc": "applied_01 p21"
+ },
+ "PPT30.png": {
+  "file": "PPT30.webp",
+  "w": 359,
+  "h": 350,
+  "kb": 82,
+  "css": true,
+  "dw": 450,
+  "dwfix": true,
+  "dwsrc": "applied_01 p26"
+ },
+ "PPT31-1.png": {
+  "file": "PPT31-1.webp",
+  "w": 382,
+  "h": 371,
+  "kb": 78,
+  "css": true,
+  "dwsrc": "원고 PDF"
+ },
+ "PPT31-2.png": {
+  "file": "PPT31-2.webp",
+  "w": 378,
+  "h": 367,
+  "kb": 86,
+  "css": true,
+  "dwsrc": "원고 PDF"
+ },
+ "PPT34.png": {
+  "file": "PPT34.webp",
+  "w": 105,
+  "h": 102,
+  "kb": 3,
+  "css": true
+ },
+ "PPT35.png": {
+  "file": "PPT35.webp",
+  "w": 359,
+  "h": 348,
+  "kb": 72,
+  "css": true
+ },
+ "PPT37.png": {
+  "file": "PPT37.webp",
+  "w": 740,
+  "h": 98,
+  "kb": 40,
+  "css": true,
+  "dw": 415,
+  "dwfix": true,
+  "dwsrc": "applied_01 p39"
+ },
+ "PPT39.png": {
+  "file": "PPT39.webp",
+  "w": 740,
+  "h": 181,
+  "kb": 67,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "applied_01 p45"
+ },
+ "PPT40.png": {
+  "file": "PPT40.webp",
+  "w": 740,
+  "h": 398,
+  "kb": 145,
+  "css": true,
+  "dw": 691,
+  "dwfix": true,
+  "dwsrc": "applied_01 p49"
+ },
+ "PPT41.png": {
+  "file": "PPT41.webp",
+  "w": 740,
+  "h": 263,
+  "kb": 114,
+  "css": true
+ },
+ "V-1 RL_CartPole.bmp": {
+  "file": "V-1-RL_CartPole.webp",
+  "w": 715,
+  "h": 562,
+  "kb": 2,
+  "dw": 264,
+  "dwfix": true,
+  "dwsrc": "applied_01 p8"
+ },
+ "V-1 RL_FrozenLake.bmp": {
+  "file": "V-1-RL_FrozenLake.webp",
+  "w": 579,
+  "h": 578,
+  "kb": 5,
+  "dw": 189,
+  "dwfix": true,
+  "dwsrc": "applied_01 p8"
+ },
+ "V-1 RL_LunarLander.bmp": {
+  "file": "V-1-RL_LunarLander.webp",
+  "w": 1107,
+  "h": 866,
+  "kb": 9,
+  "dw": 317,
+  "dwfix": true,
+  "dwsrc": "applied_01 p8"
+ },
+ "V-1 RL_MountainCar.bmp": {
+  "file": "V-1-RL_MountainCar.webp",
+  "w": 715,
+  "h": 562,
+  "kb": 7,
+  "dw": 265,
+  "dwfix": true,
+  "dwsrc": "applied_01 p8"
+ },
+ "V-1 RL_Taxi.bmp": {
+  "file": "V-1-RL_Taxi.webp",
+  "w": 718,
+  "h": 476,
+  "kb": 309,
+  "dw": 387,
+  "dwfix": true,
+  "dwsrc": "applied_01 p8"
+ },
+ "V-1 Reinforcement Learning_Game Env.bmp": {
+  "file": "V-1-Reinforcement-Learning_Game-Env.webp",
+  "w": 970,
+  "h": 925,
+  "kb": 8,
+  "dw": 459,
+  "dwfix": true,
+  "dwsrc": "applied_01 p9"
+ },
+ "V-1 Reinforcement Learning_Game Play.bmp": {
+  "file": "V-1-Reinforcement-Learning_Game-Play.webp",
+  "w": 663,
+  "h": 831,
+  "kb": 14,
+  "dw": 419,
+  "dwfix": true,
+  "dwsrc": "applied_01 p14"
+ },
+ "V-1_1.png": {
+  "file": "V-1_1.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 272,
+  "dwfix": true,
+  "dwsrc": "applied_01 p6"
+ },
+ "V-1_2_1.png": {
+  "file": "V-1_2_1.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 106,
+  "dw": 641,
+  "dwfix": true,
+  "dwsrc": "applied_01 p7"
+ },
+ "V-1_2_2.png": {
+  "file": "V-1_2_2.webp",
+  "w": 942,
+  "h": 903,
+  "kb": 40,
+  "dw": 498,
+  "dwfix": true,
+  "dwsrc": "applied_01 p10"
+ },
+ "V-2-1.png": {
+  "file": "V-2-1.webp",
+  "w": 1015,
+  "h": 946,
+  "kb": 46,
+  "dw": 331,
+  "dwfix": true,
+  "dwsrc": "applied_01 p20"
+ },
+ "V-2-2.png": {
+  "file": "V-2-2.webp",
+  "w": 1024,
+  "h": 1027,
+  "kb": 48,
+  "dw": 338,
+  "dwfix": true,
+  "dwsrc": "applied_01 p20"
+ },
+ "V-2-3.png": {
+  "file": "V-2-3.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 110,
+  "dw": 570,
+  "dwfix": true,
+  "dwsrc": "applied_01 p22"
+ },
+ "V-2.png": {
+  "file": "V-2.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 125,
+  "dw": 573,
+  "dwfix": true,
+  "dwsrc": "applied_01 p17"
+ },
+ "V-3-1.png": {
+  "file": "V-3-1.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 101,
+  "dw": 540,
+  "dwfix": true,
+  "dwsrc": "applied_01 p31"
+ },
+ "V-3.png": {
+  "file": "V-3.webp",
+  "w": 1390,
+  "h": 863,
+  "kb": 85,
+  "dw": 585,
+  "dwfix": true,
+  "dwsrc": "applied_01 p29"
+ },
+ "V-4-1.png": {
+  "file": "V-4-1.webp",
+  "w": 1043,
+  "h": 1024,
+  "kb": 53,
+  "dw": 487,
+  "dwfix": true,
+  "dwsrc": "applied_01 p43"
+ },
+ "V-4.png": {
+  "file": "V-4.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 80,
+  "dw": 661,
+  "dwfix": true,
+  "dwsrc": "applied_01 p38"
+ },
+ "V-5.png": {
+  "file": "V-5.webp",
+  "w": 1400,
+  "h": 734,
+  "kb": 86,
+  "dw": 560,
+  "dwfix": true,
+  "dwsrc": "applied_01 p48"
+ },
+ "V-5_1.png": {
+  "file": "V-5_1.webp",
+  "w": 1400,
+  "h": 818,
+  "kb": 39,
+  "dw": 634,
+  "dwfix": true,
+  "dwsrc": "applied_01 p53"
+ },
+ "0(2)-1.png": {
+  "file": "0-2--1.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 217,
+  "dwfix": true,
+  "dwsrc": "applied_01 p2"
+ },
+ "0(2)-3.png": {
+  "file": "0-2--3.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 125,
+  "dw": 607,
+  "dwfix": true,
+  "dwsrc": "applied_01 p4"
+ },
+ "V-5_AlphaGo.png": {
+  "file": "V-5_AlphaGo.webp",
+  "w": 1600,
+  "h": 638,
+  "kb": 222
+ },
+ "V-5_Waymo.jpg": {
+  "file": "V-5_Waymo.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 78,
+  "dw": 621,
+  "dwfix": true,
+  "dwsrc": "applied_01 p53"
+ },
+ "0(2)-2.png": {
+  "file": "0-2--2.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 171,
+  "dwfix": true,
+  "dwsrc": "applied_01 p3"
+ },
+ "NLP_Word Embedding.png": {
+  "file": "NLP_Word-Embedding.webp",
+  "w": 415,
+  "h": 420,
+  "kb": 26,
+  "dw": 510,
+  "dwfix": true,
+  "dwsrc": "applied_01 p75"
+ },
+ "PPT42.png": {
+  "file": "PPT42.webp",
+  "w": 740,
+  "h": 338,
+  "kb": 98,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "applied_01 p57"
+ },
+ "PPT43.png": {
+  "file": "PPT43.webp",
+  "w": 740,
+  "h": 288,
+  "kb": 83,
+  "css": true,
+  "dw": 713,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p33"
+ },
+ "PPT44.png": {
+  "file": "PPT44.webp",
+  "w": 740,
+  "h": 152,
+  "kb": 33,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p36"
+ },
+ "PPT45.png": {
+  "file": "PPT45.webp",
+  "w": 740,
+  "h": 190,
+  "kb": 36,
+  "css": true
+ },
+ "PPT47.png": {
+  "file": "PPT47.webp",
+  "w": 662,
+  "h": 504,
+  "kb": 76,
+  "css": true,
+  "dw": 610,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p7"
+ },
+ "PPT48.png": {
+  "file": "PPT48.webp",
+  "w": 692,
+  "h": 672,
+  "kb": 284,
+  "css": true,
+  "dw": 589,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p8"
+ },
+ "PPT49.png": {
+  "file": "PPT49.webp",
+  "w": 740,
+  "h": 70,
+  "kb": 20,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p16"
+ },
+ "PPT66.png": {
+  "file": "PPT66.webp",
+  "w": 501,
+  "h": 178,
+  "kb": 29,
+  "css": true,
+  "dw": 470,
+  "dwfix": true,
+  "dwsrc": "applied_01 p60"
+ },
+ "PPT67.png": {
+  "file": "PPT67.webp",
+  "w": 501,
+  "h": 178,
+  "kb": 34,
+  "css": true,
+  "dw": 472,
+  "dwfix": true,
+  "dwsrc": "applied_01 p61"
+ },
+ "PPT68.png": {
+  "file": "PPT68.webp",
+  "w": 273,
+  "h": 316,
+  "kb": 26,
+  "css": true,
+  "dw": 275,
+  "dwfix": true,
+  "dwsrc": "applied_01 p62"
+ },
+ "PPT69.png": {
+  "file": "PPT69.webp",
+  "w": 501,
+  "h": 178,
+  "kb": 14,
+  "css": true,
+  "dw": 482,
+  "dwfix": true,
+  "dwsrc": "applied_01 p63"
+ },
+ "Sample Images from cats_vs_dogs.png": {
+  "file": "Sample-Images-from-cats_vs_dogs.webp",
+  "w": 793,
+  "h": 890,
+  "kb": 475,
+  "dw": 627,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p6"
+ },
+ "TF-IDF Matrix.png": {
+  "file": "TF-IDF-Matrix.webp",
+  "w": 1600,
+  "h": 957,
+  "kb": 98,
+  "dwfix": true,
+  "dwsrc": "applied_01 p70"
+ },
+ "Transfer Learning VS From Scratch.png": {
+  "file": "Transfer-Learning-VS-From-Scratch.webp",
+  "w": 576,
+  "h": 455,
+  "kb": 9,
+  "dw": 542,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p13"
+ },
+ "Transfer Learning_Result_01.png": {
+  "file": "Transfer-Learning_Result_01.webp",
+  "w": 762,
+  "h": 304,
+  "kb": 86,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p12"
+ },
+ "VI-1.png": {
+  "file": "VI-1.webp",
+  "w": 1400,
+  "h": 549,
+  "kb": 126,
+  "dwfix": true,
+  "dwsrc": "applied_01 p56"
+ },
+ "VI-10 BERT_pipeline_fill-mask.bmp": {
+  "file": "VI-10-BERT_pipeline_fill-mask.webp",
+  "w": 1474,
+  "h": 521,
+  "kb": 25,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p15"
+ },
+ "VI-10 BERT_pipeline_similarity.bmp": {
+  "file": "VI-10-BERT_pipeline_similarity.webp",
+  "w": 1494,
+  "h": 585,
+  "kb": 18,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p15"
+ },
+ "VI-10.png": {
+  "file": "VI-10.webp",
+  "w": 1258,
+  "h": 862,
+  "kb": 81,
+  "dw": 607,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p14"
+ },
+ "VI-11 GPT_pipeline.bmp": {
+  "file": "VI-11-GPT_pipeline.webp",
+  "w": 1492,
+  "h": 746,
+  "kb": 41,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p22"
+ },
+ "VI-11.png": {
+  "file": "VI-11.webp",
+  "w": 1400,
+  "h": 566,
+  "kb": 68,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p22"
+ },
+ "VI-12.png": {
+  "file": "VI-12.webp",
+  "w": 1400,
+  "h": 506,
+  "kb": 98,
+  "dw": 720,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p2"
+ },
+ "VI-13.png": {
+  "file": "VI-13.webp",
+  "w": 1400,
+  "h": 871,
+  "kb": 150,
+  "dw": 618,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p4"
+ },
+ "VI-2.png": {
+  "file": "VI-2.webp",
+  "w": 1400,
+  "h": 722,
+  "kb": 103,
+  "dw": 709,
+  "dwfix": true,
+  "dwsrc": "applied_01 p64"
+ },
+ "VI-3-2.png": {
+  "file": "VI-3-2.webp",
+  "w": 932,
+  "h": 1164,
+  "kb": 81,
+  "dw": 358,
+  "dwfix": true,
+  "dwsrc": "applied_01 p78"
+ },
+ "VI-3-3.png": {
+  "file": "VI-3-3.webp",
+  "w": 1024,
+  "h": 1024,
+  "kb": 58,
+  "dw": 591,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p1"
+ },
+ "VI-3.png": {
+  "file": "VI-3.webp",
+  "w": 1001,
+  "h": 958,
+  "kb": 59,
+  "dw": 563,
+  "dwfix": true,
+  "dwsrc": "applied_01 p72"
+ },
+ "VI-4.png": {
+  "file": "VI-4.webp",
+  "w": 1400,
+  "h": 554,
+  "kb": 86,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p5"
+ },
+ "VI-5.png": {
+  "file": "VI-5.webp",
+  "w": 1400,
+  "h": 562,
+  "kb": 121,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p14"
+ },
+ "VI-6-2.png": {
+  "file": "VI-6-2.webp",
+  "w": 1254,
+  "h": 1254,
+  "kb": 250,
+  "dw": 524,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p26"
+ },
+ "VI-6.png": {
+  "file": "VI-6.webp",
+  "w": 1291,
+  "h": 873,
+  "kb": 63,
+  "dw": 549,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p21"
+ },
+ "VI-7-2.png": {
+  "file": "VI-7-2.webp",
+  "w": 932,
+  "h": 948,
+  "kb": 130,
+  "dw": 400,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p40"
+ },
+ "VI-7.png": {
+  "file": "VI-7.webp",
+  "w": 1400,
+  "h": 627,
+  "kb": 62,
+  "dw": 678,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p32"
+ },
+ "VI-8 Attention_Arrows.bmp": {
+  "file": "VI-8-Attention_Arrows.webp",
+  "w": 1276,
+  "h": 542,
+  "kb": 21,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p50"
+ },
+ "VI-8.png": {
+  "file": "VI-8.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 65,
+  "dw": 653,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p47"
+ },
+ "VI-9 Illustration_Transformer_2.png": {
+  "file": "VI-9-Illustration_Transformer_2.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 148,
+  "dw": 609,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p6"
+ },
+ "VI-9 Transformer_BertViz_01.bmp": {
+  "file": "VI-9-Transformer_BertViz_01.webp",
+  "w": 770,
+  "h": 423,
+  "kb": 13,
+  "dw": 623,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p9"
+ },
+ "VI-9 Transformer_BertViz_02.bmp": {
+  "file": "VI-9-Transformer_BertViz_02.webp",
+  "w": 621,
+  "h": 275,
+  "kb": 8,
+  "dw": 532,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p9"
+ },
+ "VI-9 Transformer_BertViz_03.bmp": {
+  "file": "VI-9-Transformer_BertViz_03.webp",
+  "w": 1551,
+  "h": 752,
+  "kb": 247,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p10"
+ },
+ "VI-9 Transformer_BertViz_04.bmp": {
+  "file": "VI-9-Transformer_BertViz_04.webp",
+  "w": 1540,
+  "h": 469,
+  "kb": 49,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p10"
+ },
+ "VI-9 Transformer_question-answering.bmp": {
+  "file": "VI-9-Transformer_question-answering.webp",
+  "w": 1489,
+  "h": 724,
+  "kb": 31,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p2"
+ },
+ "VI-9 Transformer_summarization.bmp": {
+  "file": "VI-9-Transformer_summarization.webp",
+  "w": 1495,
+  "h": 932,
+  "kb": 49,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p4"
+ },
+ "VI-9 Transformer_translation.bmp": {
+  "file": "VI-9-Transformer_translation.webp",
+  "w": 1505,
+  "h": 588,
+  "kb": 19,
+  "dwfix": true,
+  "dwsrc": "applied_02_02 p5"
+ },
+ "VI-9.png": {
+  "file": "VI-9.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 142,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p52"
+ },
+ "Book Embeddings.png": {
+  "file": "Book-Embeddings.webp",
+  "w": 1008,
+  "h": 776,
+  "kb": 94,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p3"
+ },
+ "Lookup Table.png": {
+  "file": "Lookup-Table.webp",
+  "w": 1343,
+  "h": 576,
+  "kb": 46,
+  "dwfix": true,
+  "dwsrc": "applied_02_01 p2"
+ },
+ "PPT51.png": {
+  "file": "PPT51.webp",
+  "w": 740,
+  "h": 294,
+  "kb": 169,
+  "css": true,
+  "dw": 729,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p10"
+ },
+ "PPT52.png": {
+  "file": "PPT52.webp",
+  "w": 740,
+  "h": 198,
+  "kb": 683,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p16"
+ },
+ "VII-1.png": {
+  "file": "VII-1.webp",
+  "w": 1250,
+  "h": 904,
+  "kb": 129,
+  "dw": 615,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p8"
+ },
+ "VII-2.png": {
+  "file": "VII-2.webp",
+  "w": 1400,
+  "h": 529,
+  "kb": 123,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p14"
+ },
+ "VII-3.png": {
+  "file": "VII-3.webp",
+  "w": 1400,
+  "h": 595,
+  "kb": 49,
+  "dw": 607,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p21"
+ },
+ "VII_AI revolution_1.png": {
+  "file": "VII_AI-revolution_1.webp",
+  "w": 1536,
+  "h": 1024,
+  "kb": 2212,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p14"
+ },
+ "VII_AI revolution_2.png": {
+  "file": "VII_AI-revolution_2.webp",
+  "w": 1536,
+  "h": 1024,
+  "kb": 2046,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p15"
+ },
+ "VII_Diffusion_Space dog_01.png": {
+  "file": "VII_Diffusion_Space-dog_01.webp",
+  "w": 512,
+  "h": 512,
+  "kb": 318,
+  "dw": 486,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p20"
+ },
+ "VII_Generative AI_Music.bmp": {
+  "file": "VII_Generative-AI_Music.webp",
+  "w": 490,
+  "h": 89,
+  "kb": 2
+ },
+ "VII_Generative AI_Voice.bmp": {
+  "file": "VII_Generative-AI_Voice.webp",
+  "w": 474,
+  "h": 86,
+  "kb": 1,
+  "dw": 582,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p22"
+ },
+ "VII_Text Generator.bmp": {
+  "file": "VII_Text-Generator.webp",
+  "w": 815,
+  "h": 389,
+  "kb": 22,
+  "dw": 721,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p12"
+ },
+ "Cute dog running on the grass.png": {
+  "file": "Cute-dog-running-on-the-grass.webp",
+  "w": 800,
+  "h": 800,
+  "kb": 48,
+  "dw": 265,
+  "dwfix": true,
+  "dwsrc": "applied_03 p6"
+ },
+ "PPT54.png": {
+  "file": "PPT54.webp",
+  "w": 740,
+  "h": 178,
+  "kb": 100,
+  "css": true,
+  "dwfix": true,
+  "dwsrc": "applied_03 p4"
+ },
+ "VIII-1-2.png": {
+  "file": "VIII-1-2.webp",
+  "w": 1254,
+  "h": 1254,
+  "kb": 131,
+  "dw": 443,
+  "dwfix": true,
+  "dwsrc": "applied_03 p3"
+ },
+ "VIII-1.png": {
+  "file": "VIII-1.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 164,
+  "dwfix": true,
+  "dwsrc": "applied_02_03 p26"
+ },
+ "VIII-2-2.png": {
+  "file": "VIII-2-2.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 190,
+  "dw": 626,
+  "dwfix": true,
+  "dwsrc": "applied_03 p8"
+ },
+ "VIII-2.png": {
+  "file": "VIII-2.webp",
+  "w": 1249,
+  "h": 657,
+  "kb": 62,
+  "dw": 602,
+  "dwfix": true,
+  "dwsrc": "applied_03 p6"
+ },
+ "VIII-3.png": {
+  "file": "VIII-3.webp",
+  "w": 1400,
+  "h": 799,
+  "kb": 142,
+  "dw": 571,
+  "dwfix": true,
+  "dwsrc": "applied_03 p11"
+ },
+ "VIII_Hangang_1900_old.bmp": {
+  "file": "VIII_Hangang_1900_old.webp",
+  "w": 900,
+  "h": 644,
+  "kb": 208,
+  "dw": 588,
+  "dwfix": true,
+  "dwsrc": "applied_03 p1"
+ },
+ "VIII_Hangang_1900_restoration.png": {
+  "file": "VIII_Hangang_1900_restoration.webp",
+  "w": 1200,
+  "h": 900,
+  "kb": 208,
+  "dw": 585,
+  "dwfix": true,
+  "dwsrc": "applied_03 p1"
+ },
+ "VIII_Multimodal AI_Audio Thumbnail.bmp": {
+  "file": "VIII_Multimodal-AI_Audio-Thumbnail.webp",
+  "w": 294,
+  "h": 285,
+  "kb": 1,
+  "dw": 166,
+  "dwfix": true,
+  "dwsrc": "applied_03 p4"
+ },
+ "VIII_Multimodal AI_Image Captioning.bmp": {
+  "file": "VIII_Multimodal-AI_Image-Captioning.webp",
+  "w": 1456,
+  "h": 889,
+  "kb": 197,
+  "dwfix": true,
+  "dwsrc": "applied_03 p9"
+ },
+ "VIII_Multimodal AI_Video Subtitle.bmp": {
+  "file": "VIII_Multimodal-AI_Video-Subtitle.webp",
+  "w": 1462,
+  "h": 729,
+  "kb": 150,
+  "dwfix": true,
+  "dwsrc": "applied_03 p13"
+ },
+ "VIII_Multimodal AI_Video Thumbnail.bmp": {
+  "file": "VIII_Multimodal-AI_Video-Thumbnail.webp",
+  "w": 533,
+  "h": 798,
+  "kb": 390,
+  "dw": 166,
+  "dwfix": true,
+  "dwsrc": "applied_03 p4"
+ },
+ "VIII_Multimodal AI_Youtube Thumbnail_01.bmp": {
+  "file": "VIII_Multimodal-AI_Youtube-Thumbnail_01.webp",
+  "w": 746,
+  "h": 409,
+  "kb": 172,
+  "dw": 308,
+  "dwfix": true,
+  "dwsrc": "applied_03 p13"
+ },
+ "VIII_Multimodal AI_Youtube Thumbnail_02.bmp": {
+  "file": "VIII_Multimodal-AI_Youtube-Thumbnail_02.webp",
+  "w": 798,
+  "h": 347,
+  "kb": 247,
+  "dw": 307,
+  "dwfix": true,
+  "dwsrc": "applied_03 p13"
+ },
+ "[DALL·E] gift box.png": {
+  "file": "DALL-E-gift-box.webp",
+  "w": 800,
+  "h": 800,
+  "kb": 65,
+  "dw": 166,
+  "dwfix": true,
+  "dwsrc": "applied_03 p4"
+ },
+ "IX-1.png": {
+  "file": "IX-1.webp",
+  "w": 1024,
+  "h": 1536,
+  "kb": 112,
+  "dw": 392,
+  "dwfix": true,
+  "dwsrc": "applied_03 p16"
+ },
+ "IX-2.png": {
+  "file": "IX-2.webp",
+  "w": 1254,
+  "h": 1254,
+  "kb": 165,
+  "dw": 500,
+  "dwfix": true,
+  "dwsrc": "applied_03 p22"
+ },
+ "IX-3.png": {
+  "file": "IX-3.webp",
+  "w": 1396,
+  "h": 986,
+  "kb": 98,
+  "dw": 490,
+  "dwfix": true,
+  "dwsrc": "applied_03 p28"
+ },
+ "IX-4-2.png": {
+  "file": "IX-4-2.webp",
+  "w": 1400,
+  "h": 933,
+  "kb": 211,
+  "dw": 575,
+  "dwfix": true,
+  "dwsrc": "applied_04 p1"
+ },
+ "IX-4.png": {
+  "file": "IX-4.webp",
+  "w": 1400,
+  "h": 678,
+  "kb": 93,
+  "dw": 614,
+  "dwfix": true,
+  "dwsrc": "applied_03 p34"
+ },
+ "IX-5-1.png": {
+  "file": "IX-5-1.webp",
+  "w": 1024,
+  "h": 1536,
+  "kb": 156,
+  "dw": 483,
+  "dwfix": true,
+  "dwsrc": "applied_04 p3"
+ },
+ "IX-5-2.png": {
+  "file": "IX-5-2.webp",
+  "w": 1024,
+  "h": 1536,
+  "kb": 270,
+  "dw": 529,
+  "dwfix": true,
+  "dwsrc": "applied_04 p4"
+ },
+ "IX_Matches_Record_01.bmp": {
+  "file": "IX_Matches_Record_01.webp",
+  "w": 1086,
+  "h": 295,
+  "kb": 3,
+  "dwfix": true,
+  "dwsrc": "applied_03 p32"
+ },
+ "IX_Matches_Record_02.bmp": {
+  "file": "IX_Matches_Record_02.webp",
+  "w": 1259,
+  "h": 666,
+  "kb": 17,
+  "dwfix": true,
+  "dwsrc": "applied_03 p32"
+ },
+ "PPT57_1.png": {
+  "file": "PPT57_1.webp",
+  "w": 480,
+  "h": 47,
+  "kb": 22,
+  "css": true,
+  "dw": 487,
+  "dwfix": true,
+  "dwsrc": "applied_03 p24"
+ },
+ "PPT57_2.png": {
+  "file": "PPT57_2.webp",
+  "w": 740,
+  "h": 108,
+  "kb": 31,
+  "css": true,
+  "dw": 696,
+  "dwfix": true,
+  "dwsrc": "applied_03 p24"
+ },
+ "Ⅸ_Embedding_Ex01.bmp": {
+  "file": "_Embedding_Ex01.webp",
+  "w": 935,
+  "h": 575,
+  "kb": 134,
+  "dwfix": true,
+  "dwsrc": "applied_03 p20"
+ },
+ "Ⅸ_Embedding_Ex02.png": {
+  "file": "_Embedding_Ex02.webp",
+  "w": 689,
+  "h": 438,
+  "kb": 50,
+  "dw": 604,
+  "dwfix": true,
+  "dwsrc": "applied_03 p19"
+ },
+ "Ⅸ_Embedding_Ex03.bmp": {
+  "file": "_Embedding_Ex03.webp",
+  "w": 850,
+  "h": 824,
+  "kb": 86,
+  "dw": 463,
+  "dwfix": true,
+  "dwsrc": "applied_03 p18"
+ },
+ "Book Embeddings_2.png": {
+  "file": "Book-Embeddings_2.webp",
+  "w": 720,
+  "h": 499,
+  "kb": 69,
+  "dw": 628,
+  "dwfix": true,
+  "dwsrc": "applied_03 p17"
+ },
+ "III-10 confusion_matrix_precision.svg": {
+  "file": "III-10-confusion_matrix_precision.svg",
+  "w": 680,
+  "h": 166,
+  "kb": 24
+ },
+ "III-10 confusion_matrix_recall.svg": {
+  "file": "III-10-confusion_matrix_recall.svg",
+  "w": 680,
+  "h": 196,
+  "kb": 24
+ },
+ "PPT01.png": {
+  "file": "PPT01.webp",
+  "w": 570,
+  "h": 421,
+  "kb": 0,
+  "css": true,
+  "dwsrc": "원고 PDF (그래프+글귀)"
+ },
+ "III-6 softmax_eq.svg": {
+  "file": "III-6-softmax_eq.svg",
+  "w": 520,
+  "h": 144,
+  "kb": 28,
+  "css": true,
+  "dwsrc": "새로 그림 (원고 식과 같은 내용)"
+ }
+}

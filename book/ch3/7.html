@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<title>III-7. MNIST 데이터셋 살펴보기 · 손으로 배우는 인공지능</title>
+<meta name="description" content="손으로 배우는 인공지능 III장 7. MNIST 데이터셋 살펴보기">
+<meta name="license" content="본문 CC BY-NC-ND 4.0, 코드 MIT">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="in"><a class="brand" href="../index.html"><svg class="logo" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="64" width="84" height="28" rx="6" fill="#2F6E6A"/><rect x="21" y="36" width="58" height="25" rx="6" fill="#E9876F"/><rect x="35" y="8" width="30" height="25" rx="6" fill="#9DBFE6"/></svg><span>손으로 배우는 인공지능</span></a>
+<nav aria-label="사이트"><a href="../front/toc.html">목차</a><a href="https://mlfundamentals.github.io/making-ai/">실습자료</a></nav></div></header>
+<div class="layout"><div class="toc"><p class="ch">III. 인공지능 프로그래밍 기초 - 머신러닝</p><details id="tocd"><summary>III장 차례</summary></details><nav aria-label="III장 차례"><ol><li class=""><a href="1.html">1. 인공지능 프로그래밍의 개념</a></li><li class=""><a href="2.html">2. 사과값 예측하기 - 선형회귀</a></li><li class=""><a href="3.html">3. 고혈압 발병 예측하기 - 변수가 3개인 다중 선형회귀</a></li><li class=""><a href="4.html">4. 고혈압 발병 예측하기 - 변수가 꽤 많은 다중 선형회귀</a></li><li class=""><a href="5.html">5. 쇼핑몰 회원의 상품 구매 예측하기 - 이진분류</a></li><li class=""><a href="6.html">6. 붓꽃 분류하기 - 다중분류</a></li><li class=""><a href="7.html" aria-current="page">7. MNIST 데이터셋 살펴보기</a></li><li class=""><a href="8.html">8. MNIST 이미지 분류하기 - 다중분류</a></li><li class=""><a href="9.html">9. 학습이 완료된 모델의 가중치 예시</a></li><li class=""><a href="10.html">10. 모델 성능을 제대로 평가하기</a></li></ol></nav></div><main id="main"><p class="crumb">제1부 기초편 › <a href="index.html">III. 인공지능 프로그래밍 기초 - 머신러닝</a></p><p class="kicker">III장 · 7</p><h1 class="title">7. MNIST 데이터셋 살펴보기</h1><figure class="fig opener"><img src="../img/III-7.webp" width="1265" height="690" alt="손글씨 숫자 16개가 적힌 카드 묶음을 바라보는 로봇" style="width:484px" decoding="async"></figure><p>MNIST(Modified National Institute of Standards and Technology database) 데이터셋은 머신러닝을 공부하는 사람들이 이미지 분류 모델을 배우기 위해 가장 많이 실습하는 데이터셋이다. 손글씨로 쓴 숫자를 기계가 자동으로 식별할 수 있게 하는 것은 재미있기도 하거니와 아주 실용적인 주제이다. 여러분도 직접 손글씨 숫자 식별 모델을 만들어보자.</p><p>먼저 MNIST 데이터셋이 어떻게 구성되어 있는지부터 살펴보자. 아래는 MNIST의 실제 이미지들이다.</p><figure class="fig"><img class="paper" src="../img/III-7-MNIST_Examples.webp" width="794" height="806" alt="MNIST 손글씨 숫자 이미지 100개를 10줄로 늘어놓은 모습" loading="lazy" decoding="async"><figcaption>MNIST의 손글씨 숫자 이미지 데이터 예시</figcaption></figure><p>MNIST는 기본적으로 가로 28 픽셀, 세로 28 픽셀의 흑백 이미지 데이터이다. 즉 하나의 데이터는 28×28=784개의 픽셀로 구성되어 있다. 각 픽셀은 0(검정색)부터 255(흰색) 사이의 값을 갖고 있는데, 숫자가 쓰인 부분은 높은 값(흰색에 가까운 값), 배경 부분은 낮은 값(검정색에 가까운 값)을 갖는다. 또한 각 이미지에는 해당 이미지가 어떤 숫자를 손으로 쓴 것인지를 표시한 정답 데이터, 즉 레이블이 함께 제공되고 있다.</p><p>MNIST에는 이와 같은 이미지가 총 7만장 들어있는데, 0부터 9까지 열 가지 각 숫자의 이미지가 각각 7천개 내외로 균등하게 들어있다. 그리고 전체 7만장 중 6만장은 모델의 학습용으로, 1만장은 모델의 성능을 평가하는 테스트용으로 분리되어 있다.</p><p>MNIST 데이터를 직접 열어 좀 더 구체적으로 확인해보자. 아래는 20,001번째 이미지 데이터로, 숫자 '5'를 쓴 경우이다.</p><figure class="fig" style="max-width:416px;margin-left:auto;margin-right:auto"><img class="paper" src="../img/III-7-MNIST_Sample-Image-Viewer_1.webp" width="416" height="435" alt="숫자 5를 쓴 28×28 픽셀 MNIST 이미지" style="width:511px" loading="lazy" decoding="async"></figure><p>간단히 아래와 같은 코드를 통해 열어볼 수 있다.</p><pre class="sample">import tensorflow as tf
+import matplotlib.pyplot as plt
+
+
+(X_train, y_train), _ = tf.keras.datasets.mnist.load_data()
+
+
+sample_img = X_train[20000]
+sample_label = y_train[20000]
+
+
+plt.imshow(sample_img, cmap='gray')
+plt.title(f"Original MNIST Image - Label: {sample_label}")
+plt.show()</pre><h3 class="sub" id="h1">실습자료실 'MNIST_Sample Image Viewer_1.ipynb' 참고</h3><p>실습 코드의 '20,000'을 다른 숫자로 바꾸어 다른 이미지도 확인해보자. 다양한 모양의 손글씨 숫자 그림을 확인할 수 있을 것이다.</p><p>앞의 'I-5. 머신러닝 라이브러리'에서도 설명했다시피, 'keras'는 머신러닝, 딥러닝 모델을 쉽고 빠르게 만들 수 있도록 도와주는, Tensorflow 라이브러리를 통해 사용할 수 있는 모듈이다. 파이썬에서 MNIST는 'keras.datasets' 모듈로부터 간단히 불러올 수 있다.</p><p>다음은 위의 이미지를 픽셀 단위로 구분하여 볼 수 있도록 시각화한 그림과 이를 생성한 파이썬 코드이다.</p><figure class="fig" style="max-width:636px;margin-left:auto;margin-right:auto"><img class="paper" src="../img/III-7-MNIST_Sample-Image-Viewer_2.webp" width="636" height="658" alt="숫자 5 이미지를 픽셀 격자로 나누어 본 모습" style="width:578px" loading="lazy" decoding="async"></figure><p>784개의 픽셀이 어떻게 하나의 이미지를 만드는지 직관적으로 이해할 수 있을 것이다.</p><pre class="sample">import tensorflow as tf
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+# MNIST 데이터 로드
+(X_train, y_train), _ = tf.keras.datasets.mnist.load_data()
+
+
+sample_img = X_train[20000]
+sample_label = y_train[20000]
+
+
+# 픽셀 경계를 설정하기 위한 좌표 생성 (픽셀보다 1칸 더 필요)
+pixel_edges = np.arange(-0.5, 28, 1)
+
+
+plt.figure(figsize=(8, 8))
+plt.imshow(sample_img, cmap='gray')
+
+
+# 픽셀 경계에 격자 그리기
+plt.grid(color='red', linewidth=0.5)
+plt.xticks(pixel_edges)
+plt.yticks(pixel_edges)
+
+
+plt.tick_params(bottom=False, left=False, labelbottom=False, labelleft=False)
+plt.title(f"MNIST Image with Pixel Grid (Label: {sample_label})")
+plt.show()</pre><h3 class="sub" id="h2">실습자료실 'MNIST_Sample Image Viewer_2.ipynb' 참고</h3><p>그런데 MNIST 안에는 실제 위와 같은 '그림'이 들어있는 것이 아니다. 이런 그림을 구성하는 픽셀별 숫자 정보만 들어있고, 위와 같은 이미지는 그 정보를 시각화함으로써 볼 수 있다. 즉 20,001번째 데이터 샘플을 열면, 그 데이터 안에는 그림의 각 픽셀에 해당되는 숫자 정보가 '(28, 28)'의 2차원 행렬 형태로 담겨있을 뿐이다. 이 샘플 데이터에 들어있는 각 픽셀별 실제 값을 그림 위에 직접 표기해보자.</p><figure class="fig"><img class="paper" src="../img/III-7-MNIST_Sample-Image-Viewer_3.webp" width="993" height="855" alt="숫자 5 이미지의 각 픽셀에 0부터 255까지의 값을 적어 넣은 모습" loading="lazy" decoding="async"></figure><pre class="sample">import tensorflow as tf
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+
+(X_train, y_train), _ = tf.keras.datasets.mnist.load_data()
+
+
+sample_img = X_train[20000]
+sample_label = y_train[20000]
+
+
+plt.figure(figsize=(12, 10))
+sns.heatmap(sample_img, annot=True, cmap='gray', fmt='d', annot_kws={"size":6}, cbar=False)
+plt.title("MNIST Image as Numeric Pixel Values (0~255)")
+plt.xlabel("Pixels (X)")
+plt.ylabel("Pixels (Y)")
+plt.show()</pre><h3 class="sub" id="h3">실습자료실 'MNIST_Sample Image Viewer_3.ipynb' 참고</h3><p>정확하게 말하자면 MNIST 데이터는 이 그림에서 흑백의 이미지를 빼고 숫자 값들만 생각하면 된다. 이와 같은 정보가 각 샘플 데이터별로 들어있고, 그러한 데이터가 7만개 있는 것이다.</p><p>MNIST 데이터셋을 불러와서 아래와 같은 코드로 데이터셋의 shape을 확인해보면, 학습 데이터는 '(60000, 28, 28)', 테스트 데이터는 '(10000, 28, 28)'의 3차원 텐서 형식으로 만들어져있음을 알 수 있다.</p><pre class="sample">print(x_train.shape)
+print(x_test.shape)</pre><div class="out"><span class="k">실행 결과</span><pre>→ (60000, 28, 28)
+  (10000, 28, 28)</pre></div><nav class="pn" aria-label="앞뒤 절"><a href="6.html">← 6. 붓꽃 분류하기 - 다중분류</a><a class="next" href="8.html">8. MNIST 이미지 분류하기 - 다중분류 →</a></nav></main><aside class="rail" aria-label="이 절에서"><p>이 절에서</p><a href="#h1">실습자료실 'MNIST_Sample Image Viewer_1.ipynb' 참고</a><a href="#h2">실습자료실 'MNIST_Sample Image Viewer_2.ipynb' 참고</a><a href="#h3">실습자료실 'MNIST_Sample Image Viewer_3.ipynb' 참고</a></aside></div>
+<footer class="foot"><div class="in"><span>본문 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" rel="license">CC BY-NC-ND 4.0</a> · 코드 MIT</span><span>© 송경빈</span><a href="../front/info.html">책 정보</a></div></footer>
+<script src="../assets/book.js" defer></script>
+<script>(function(){var d=document.getElementById('tocd');if(!d)return;var n=d.parentNode.querySelector('nav');var m=matchMedia('(max-width:860px)');function f(){if(m.matches){d.appendChild(n)}else{d.parentNode.appendChild(n)}}f();m.addEventListener('change',f)})();</script>
+</body>
+</html>

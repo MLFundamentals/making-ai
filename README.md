@@ -7,6 +7,8 @@
 - `notebooks/` — 실습 노트북 53개 (Google Colab 전용)
 - `tests/` — 외부 자산 점검 스크립트
 - `index.html` — 실습자료실 페이지 (GitHub Pages)
+- `book/` — 웹판 본문 (실습자료실/book/). `_book-src/`에서 자동으로 만들어지니 손으로 고치지 않습니다
+- `_book-src/` — 웹판 원본 글 파일과 만드는 도구. 고치는 법은 `_book-src/book/고치는법.md`
 
 ## 자산 점검
 ```bash

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<title>IV-2. 퍼셉트론의 한계 - XOR 연산 · 손으로 배우는 인공지능</title>
+<meta name="description" content="손으로 배우는 인공지능 IV장 2. 퍼셉트론의 한계 - XOR 연산">
+<meta name="license" content="본문 CC BY-NC-ND 4.0, 코드 MIT">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="../assets/book.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="top"><div class="in"><a class="brand" href="../index.html"><svg class="logo" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="64" width="84" height="28" rx="6" fill="#2F6E6A"/><rect x="21" y="36" width="58" height="25" rx="6" fill="#E9876F"/><rect x="35" y="8" width="30" height="25" rx="6" fill="#9DBFE6"/></svg><span>손으로 배우는 인공지능</span></a>
+<nav aria-label="사이트"><a href="../front/toc.html">목차</a><a href="https://mlfundamentals.github.io/making-ai/">실습자료</a></nav></div></header>
+<div class="layout"><div class="toc"><p class="ch">IV. 딥러닝 실습</p><details id="tocd"><summary>IV장 차례</summary></details><nav aria-label="IV장 차례"><ol><li class=""><a href="1.html">1. 퍼셉트론 구현 - AND 연산, OR 연산</a></li><li class=""><a href="2.html" aria-current="page">2. 퍼셉트론의 한계 - XOR 연산</a></li><li class=""><a href="3.html">3. 다층 퍼셉트론 구현하기</a></li><li class=""><a href="4.html">4. DNN 모델로 MNIST 이미지 분류하기</a></li><li class=""><a href="5.html">5. CNN 모델로 MNIST 이미지 분류하기</a></li><li class=""><a href="6.html">6. RNN 모델로 다음 글자 예측하기</a></li><li class=""><a href="end.html">기초편을 마무리하며</a></li></ol></nav></div><main id="main"><p class="crumb">제1부 기초편 › <a href="index.html">IV. 딥러닝 실습</a></p><p class="kicker">IV장 · 2</p><h1 class="title">2. 퍼셉트론의 한계 - XOR 연산</h1><figure class="fig opener"><img class="paper" src="../img/IV-2.webp" width="1400" height="623" alt="직선 하나로 0과 1을 쉽게 가르는 로봇과, 엇갈린 XOR 배치 앞에서 직선을 못 긋고 곤란해하는 로봇" style="width:697px" decoding="async"></figure><p>앞의 예제에서 퍼셉트론을 한 개만 사용해도 AND 연산자와 OR 연산자가 잘 구현되는 것을 확인하였다. 같은 방법으로 이번엔 XOR 연산자를 구현해보자. XOR 연산자 역시 학습 데이터만 바꿔주면 되지 않을까?</p><p>아래는 XOR 연산에 대한 진리표이다.</p><div class="tw"><table data-cw="3"><caption>XOR 연산의 진리표</caption><colgroup><col style="width:26.0%"><col style="width:26.0%"><col style="width:47.9%"></colgroup><thead><tr><th scope="col">x₁</th><th scope="col">x₂</th><th scope="col">x₁ XOR x₂</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>0</td></tr><tr><th scope="row">0</th><td>1</td><td>1</td></tr><tr><th scope="row">1</th><td>0</td><td>1</td></tr><tr><th scope="row">1</th><td>1</td><td>0</td></tr></tbody></table></div><p>AND 연산자에서 학습 데이터만 바꿔 OR 연산자를 구현한 것처럼, XOR 연산자도 같은 방법으로 구현해보자. AND 연산자 예제 코드에서 학습 데이터만 위의 진리표의 내용으로 수정해주면 된다. 어떤 결과가 나오는가?</p><div class="out"><span class="k">실행 결과</span><pre>[학습 완료된 파라미터]
+가중치(w1, w2): [0.0030, 0.0058]
+바이어스(b): -0.0052
+
+[학습 완료된 XOR 연산자 모델 테스트]
+입력: [0 0] → 예측: 0 (확률: 0.4987)
+입력: [0 1] → 예측: 1 (확률: 0.5001)
+입력: [1 0] → 예측: 0 (확률: 0.4994)
+입력: [1 1] → 예측: 1 (확률: 0.5009)</pre></div><p>반만 맞고 반은 틀리는, 사실상 찍는 수준의 결과를 보여주고 있다. 혹시 모르니 학습횟수를 늘려보면 어떨까?</p><p>학습횟수를 아무리 늘려보아도, 학습률을 조정해보아도 결과는 달라지지 않을 것이다. 퍼셉트론을 하나만 사용하는 이 모델의 구조로는 어떻게 학습을 시켜도 XOR 연산자를 구현할 수 없다.</p><p>아래는 XOR 연산자의 진리표를 그래프로 그려본 것이다.</p><figure class="fig" style="max-width:445px;margin-left:auto;margin-right:auto"><img class="paper" src="../img/IV-2-Perceptron-XOR.webp" width="445" height="470" alt="XOR 연산의 네 점. 빨간 점과 파란 점이 대각선으로 엇갈려 직선 하나로 가를 수 없다" style="width:393px" loading="lazy" decoding="async"></figure><p>컴퓨터가 못하니 그렇다면 여러분이 직접 파란 점 그룹과 빨간 점 그룹을 구분하는 선을 그어보자. 어떻게 하면 될까?</p><nav class="pn" aria-label="앞뒤 절"><a href="1.html">← 1. 퍼셉트론 구현 - AND 연산, OR 연산</a><a class="next" href="3.html">3. 다층 퍼셉트론 구현하기 →</a></nav></main></div>
+<footer class="foot"><div class="in"><span>본문 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" rel="license">CC BY-NC-ND 4.0</a> · 코드 MIT</span><span>© 송경빈</span><a href="../front/info.html">책 정보</a></div></footer>
+<script src="../assets/book.js" defer></script>
+<script>(function(){var d=document.getElementById('tocd');if(!d)return;var n=d.parentNode.querySelector('nav');var m=matchMedia('(max-width:860px)');function f(){if(m.matches){d.appendChild(n)}else{d.parentNode.appendChild(n)}}f();m.addEventListener('change',f)})();</script>
+</body>
+</html>
