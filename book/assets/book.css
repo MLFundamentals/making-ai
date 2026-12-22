@@ -120,6 +120,7 @@ pre.sample{background:#fff;border:1px solid var(--codeline);border-radius:var(--
 table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;background:#fff}
 caption{caption-side:top;text-align:left;font-weight:700;font-size:15px;padding:0 0 8px;color:var(--ink)}
 th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.tw .ac{text-align:center}.tw .ar{text-align:right}.tw .al{text-align:left}
 thead th{background:var(--res)}
 
 /* prev / next */

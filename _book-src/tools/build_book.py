@@ -182,6 +182,13 @@ def _cells(row):
     cs = re.split(r'(?<!\\)\|', row[1:-1])
     return [c.strip().replace('\\|', '|').replace('<br>', '\n') for c in cs]
 
+ALIGN = {'가운데': 'c', '왼쪽': 'l', '오른쪽': 'r'}
+def _align(t, where):
+    ws = t.split()
+    for w in ws:
+        if w not in ALIGN: raise SystemExit(f'{where}: 정렬은 가운데/왼쪽/오른쪽 중에서: {t!r}')
+    return [ALIGN[w] for w in ws]
+
 def parse_blocks(L, where='?'):
     blocks, i = [], 0
     while i < len(L):
@@ -223,12 +230,16 @@ def parse_blocks(L, where='?'):
             body = L[i+1:j]; i = j + 1
             kind = head.split(' ')[0]; var = head[len(kind):].strip()
             if kind == '표':
-                cap = note = None; rows = []
+                cap = note = None; rows = []; al = dict(col=None, row={})
                 for x in body:
                     if x.startswith('제목: '): cap = x[4:]
                     elif x.startswith('주: '): note = x[3:]
-                    elif x.strip(): rows.append(_cells(x))
-                blocks.append(('table', var, cap, rows, note))
+                    elif x.startswith('정렬: '): al['col'] = _align(x[4:], where)
+                    elif x.strip():
+                        m = re.match(r'^(.*\|)\s*\{([^}]*)\}\s*$', x)
+                        if m: al['row'][len(rows)] = _align(m.group(2), where); x = m.group(1)
+                        rows.append(_cells(x))
+                blocks.append(('table', var, cap, rows, note, al))
             elif kind == '그림상자':
                 d = dict(title=None, img=None, cap=[], src=[])
                 for x in body:
@@ -280,17 +291,28 @@ def p_html(t):
     t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', t)
     return t
 
-def table_html(var, cap, rows, note):
+def table_html(var, cap, rows, note, al=None):
     capt = f'<caption>{e(cap)}</caption>' if cap else ''
     br = lambda v, f=e: '<br>'.join(f(y) for y in v.split('\n'))
+    al = al or dict(col=None, row={})
+    def ac(r, c, dflt='l'):
+        # 칸 정렬: 줄 끝 {…} > (머리줄이면 가운데) > 정렬: 줄. 쓸 정렬이 기본과 같으면 표시 안 함
+        if r in al['row']: want = al['row'][r]
+        elif r == 0 and var != '격자' and al['col'] is not None: want = ['c']
+        else: want = al['col']
+        if not want: return ''
+        a = want[c] if c < len(want) else want[-1] if len(want) == 1 else 'c'
+        return '' if a == dflt else f' class="a{a}"'
     if var == '격자':
         t = '<div class="tw"><table class="grid">' + capt + '<tbody>'
-        t += ''.join('<tr>' + ''.join(f'<td>{inl(c)}</td>' for c in r) + '</tr>' for r in rows)
+        t += ''.join('<tr>' + ''.join(f'<td{ac(ri, j, "c")}>{inl(c)}</td>' for j, c in enumerate(r)) + '</tr>' for ri, r in enumerate(rows))
         return t + '</tbody></table></div>'
     if var in ('행머리', '열머리'):
-        t = '<div class="tw"><table>' + capt + '<thead><tr>' + ''.join(f'<th scope="col">{inl(c)}</th>' for c in rows[0]) + '</tr></thead><tbody>'
-        for r in rows[1:]:
-            t += '<tr>' + ''.join((f'<th scope="row">{br(c, inl)}</th>' if j == 0 and var == '행머리' else f'<td>{br(c, inl)}</td>') for j, c in enumerate(r)) + '</tr>'
+        t = '<div class="tw"><table>' + capt + '<thead><tr>' + ''.join(f'<th scope="col"{ac(0, j)}>{inl(c)}</th>' for j, c in enumerate(rows[0])) + '</tr></thead><tbody>'
+        for ri, r in enumerate(rows[1:], 1):
+            n = len(rows[0]) - len(r) + 1   # 칸이 모자란 줄은 마지막 칸을 끝까지 늘림
+            cs = lambda j: f' colspan="{n}"' if n > 1 and j == len(r) - 1 else ''
+            t += '<tr>' + ''.join((f'<th scope="row"{cs(j)}{ac(ri, j)}>{br(c, inl)}</th>' if j == 0 and var == '행머리' else f'<td{cs(j)}{ac(ri, j)}>{br(c, inl)}</td>') for j, c in enumerate(r)) + '</tr>'
         return t + '</tbody></table></div>'
     # 기본 표: 첫 줄이 머리, 칸 안 주소는 링크, ^^는 위 칸과 합침, @그림은 칸 안 그림
     span = {}
@@ -303,7 +325,7 @@ def table_html(var, cap, rows, note):
     def cell(r, c, v, tag):
         rs = span.get((r, c), 1)
         inner = ('<span class="cellimg">' + img_tag(v[4:]) + '</span>') if v.startswith('@그림 ') else br(v, lambda y: linkify(y).replace(BOPEN, '<b>').replace(BCLOSE, '</b>'))
-        return f'<{tag}' + (f' rowspan="{rs}"' if rs > 1 else '') + f'>{inner}</{tag}>'
+        return f'<{tag}' + (f' rowspan="{rs}"' if rs > 1 else '') + f'{ac(r, c)}>{inner}</{tag}>'
     t = '<div class="tw"><table>' + capt + '<thead><tr>' + ''.join(cell(0, c, v, 'th') for c, v in enumerate(rows[0]) if v != '^^') + '</tr></thead><tbody>'
     for r, row in enumerate(rows[1:], 1):
         t += '<tr>' + ''.join(cell(r, c, v, 'td') for c, v in enumerate(row) if v != '^^') + '</tr>'
