@@ -711,7 +711,7 @@ def write_home():
 <section class="intro-sec"><p class="kick">제1부 기초편</p><h2 class="sec2" id="intro">들어가기</h2>{intro}
 <p class="go"><a href="ch1/index.html">I. 직접 만들기 위한 준비 →</a></p></section>
 <h2 class="sec">실습자료</h2><div class="files"><div class="t"><p class="k">실습코드와 실습데이터</p><p class="n">실습자료실</p><p class="w">Colab에서 바로 여는 노트북과 데이터 파일</p></div><a class="btn" href="{LAB_URL}">실습자료실 열기</a></div>
-<div class="pair-book"><p class="k">선행 권장 도서</p><p class="b"><a href="{PARENT_URL}" target="_blank" rel="noopener">『인공지능 구조 원리 교과서』</a> <span class="pub">(보누스, 2024)</span></p><p>이 책은 『인공지능 구조 원리 교과서』의 실습편이다. 두 책은 같은 순서로 구성되어 있다.</p></div>
+<div class="pair-book"><p class="k">선행 권장 도서</p><p class="b"><a href="{PARENT_URL}" target="_blank" rel="noopener">『인공지능 구조 원리 교과서』</a> <span class="pub">(보누스, 2024)</span></p><p>이 책은 『인공지능 구조 원리 교과서』의 실습편이다. 두 책은 같은 순서로 구성되어 있다.</p><p class="also">『인공지능 구조 원리 교과서』의 실습과 정오표는 <a href="https://mlfundamentals.github.io/ai-structure/" target="_blank" rel="noopener">자료 안내 페이지</a>에 있다.</p></div>
 </main>'''
     open(os.path.join(OUT, 'index.html'), 'w').write(shell(TITLE, body, 0, f'{SERIES} {TITLE}. 웹에서 무료로 읽는 인공지능 실습서', path='index.html'))
 
