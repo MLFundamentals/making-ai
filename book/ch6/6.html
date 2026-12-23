@@ -83,6 +83,8 @@ Top 3 predicted words:
   - are (0.0648)</pre></div><p>테스트 입력 데이터 'RNN models are'에 대해 다음 단어로 'used'를 예측한 것을 확인할 수 있다. 참고로 예측 순위 top 3 단어를 확률값과 함께 보여주고 있다. 'used'의 확률값이 다른 단어에 비해 월등히 높은 것으로 보아 학습이 꽤 잘된 모델이라 할 수 있겠다.</p><p>n-그램 모델은 앞의 고정된 n-1개 단어만 보고 다음 단어를 예측하지만, RNN 기반 언어 모델은 이전의 모든 단어 정보를 누적하여 기억하기 때문에 좀 더 풍부한 문맥 정보를 바탕으로 다음 단어를 예측할 수 있다. 전통적인 통계 기반의 언어모델은 파악할 수 있는 문맥의 길이가 제한되어 있고, 문장 구조나 패턴을 이해하지 못하는 한계가 있었는데, 딥러닝 기반의 언어모델은 단어를 벡터(임베딩)로 표현하고, 이전 단어들의 정보를 누적하여 다음 단어를 예측함으로써 이와 같은 한계를 극복하였다.</p><nav class="pn" aria-label="앞뒤 절"><a href="5.html">← 5. 전이학습 실습 - 사전학습된 워드임베딩의 활용</a><a class="next" href="7.html">7. 간단 인코더-디코더 모델 구현 실습 →</a></nav></main><aside class="rail" aria-label="이 절에서"><p>이 절에서</p><a href="#h1">① n-그램 모델</a><a href="#h2">② RNN 언어모델</a></aside></div>
 <footer class="foot"><div class="in"><span>본문 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" rel="license">CC BY-NC-ND 4.0</a> · 코드 MIT</span><span>© 송경빈</span><a href="../front/info.html">책 정보</a></div></footer>
 <script src="../assets/book.js" defer></script>
+<script>window.goatcounter={path:function(){return location.pathname.replace(/index\.html$/,'')}}</script>
+<script data-goatcounter="https://making-ai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){var d=document.getElementById('tocd');if(!d)return;var n=d.parentNode.querySelector('nav');var m=matchMedia('(max-width:860px)');function f(){if(m.matches){d.appendChild(n)}else{d.parentNode.appendChild(n)}}f();m.addEventListener('change',f)})();</script>
 </body>
 </html>
