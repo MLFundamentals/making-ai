@@ -53,14 +53,17 @@ function get(p){ // p: BASE 뒤의 경로. 'TOTAL'은 사이트 전체
   var path = p==='TOTAL' ? 'TOTAL' : BASE+p;
   cache[p]=fetch('https://'+CODE+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json')
     .then(function(r){ if(r.status===404) return 0; if(!r.ok) throw new Error(r.status);
-      return r.json().then(function(j){ return parseInt(String(j.count).replace(/[^0-9]/g,''),10)||0; }); });
+      return r.json().then(function(j){ return parseInt(String(j.count).replace(/[^0-9]/g,''),10)||0; }); })
+    // 아직 아무도 안 본 페이지는 GoatCounter가 CORS 머리글 없이 404를 돌려줘 브라우저가 요청을 막는다 → 0으로 본다.
+    // 사이트 전체(TOTAL)가 막히면 설정이 꺼졌거나 차단된 것이니 안내를 띄운다.
+    .catch(function(err){ if(p==='TOTAL') throw err; return 0; });
   return cache[p];
 }
 function fmt(n){ return n.toLocaleString('ko-KR'); }
 function bar(el,n,max){ el.style.width=(max? Math.max(1,Math.round(n/max*100)):1)+'%'; }
 var failed=false;
 function fail(){ if(failed) return; failed=true;
-  document.getElementById('msg').innerHTML='<span class="err">숫자를 불러오지 못했습니다. GoatCounter 설정에서 \u2018Allow adding visitor counts on your website\u2019가 켜져 있는지 확인해 주세요.</span>'; }
+  document.getElementById('msg').innerHTML='<span class="err">숫자를 불러오지 못했습니다. GoatCounter 설정에서 \u2018Allow adding visitor counts on your website\u2019가 켜져 있는지, 광고 차단기가 goatcounter.com을 막고 있지 않은지 확인해 주세요.</span>'; }
 // 한꺼번에 너무 많이 묻지 않도록 네 개씩
 var q=[],run=0;
 function sched(p){ return new Promise(function(ok,no){ q.push([p,ok,no]); pump(); }); }
