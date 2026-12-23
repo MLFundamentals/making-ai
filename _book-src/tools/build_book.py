@@ -23,6 +23,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 BOOK = os.path.join(ROOT, 'book')
 SITE_URL = LAB_URL + 'book/'                 # 웹판 맨 위 주소(검색 등록·공유 미리보기용)
 OG_IMAGE = SITE_URL + 'assets/og-cover.png'  # 공유 미리보기 그림(1200×630)
+# 검색 사이트 소유 확인 태그(웹판 첫 화면에만 넣는다). 실습자료실 첫 화면(index.html)에도 같은 태그가 있다.
+VERIFY = ['<meta name="google-site-verification" content="S--gsLiOr4o20PF5I8ikcvqB8LtTFwwp4iLG1aEQD8o">']
 
 # ── 검색 설명 ────────────────────────────────────────────────
 # book/설명.md : 쪽마다 검색 결과·공유 미리보기에 나오는 설명. '쪽: 설명' 한 줄씩.
@@ -532,6 +534,7 @@ def shell(title, body, depth=1, desc='', count=True, head='', path='', index=Tru
                 f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                 f'<meta property="og:image:alt" content="{ea(SERIES)} 『{ea(TITLE)}』 표지">\n'
                 f'<meta name="twitter:card" content="summary_large_image">\n')
+        if path == 'index.html': meta += ''.join(v + '\n' for v in VERIFY)
     return f'''<!doctype html>
 <html lang="ko">
 <head>
