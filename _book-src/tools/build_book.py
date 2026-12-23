@@ -21,6 +21,24 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900'
          '&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">')
 BOOK = os.path.join(ROOT, 'book')
+SITE_URL = LAB_URL + 'book/'                 # 웹판 맨 위 주소(검색 등록·공유 미리보기용)
+OG_IMAGE = SITE_URL + 'assets/og-cover.png'  # 공유 미리보기 그림(1200×630)
+
+# ── 검색 설명 ────────────────────────────────────────────────
+# book/설명.md : 쪽마다 검색 결과·공유 미리보기에 나오는 설명. '쪽: 설명' 한 줄씩.
+def read_desc():
+    d, f = {}, os.path.join(BOOK, '설명.md')
+    if not os.path.exists(f): return d
+    for l in open(f, encoding='utf-8').read().split('\n'):
+        t = l.strip()
+        if not t or t.startswith('#') or ':' not in t: continue
+        k, v = t.split(':', 1); d[k.strip()] = v.strip()
+    return d
+DESC = read_desc()
+SITEMAP = []                                 # 검색에 싣는 쪽(shell이 채움)
+def page_url(path):
+    """결과 폴더 안 경로 → 공개 주소. index.html은 떼어 폴더 주소로 쓴다(GoatCounter와 같게)."""
+    return SITE_URL + re.sub(r'(^|/)index\.html$', r'\1', path)
 
 # ── 책 구성 읽기 ─────────────────────────────────────────────
 # book/책.md : 부와 장 순서, book/chN/장.md : 장 제목·여는 글·절 차례, book/chN/<절>.md : 절 본문
@@ -495,8 +513,25 @@ def gc_tag():
     return ('<script>window.goatcounter={path:function(){return location.pathname.replace(/index\\.html$/,\'\')}}</script>\n'
             f'<script data-goatcounter="https://{GC_CODE}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n')
 
-def shell(title, body, depth=1, desc='', count=True, head=''):
+def shell(title, body, depth=1, desc='', count=True, head='', path='', index=True):
     up = '../' * depth
+    key = '첫화면' if path == 'index.html' else path[:-5]
+    desc = DESC.get(key) or desc
+    meta = ''
+    if path:
+        url = page_url(path)
+        if index: SITEMAP.append(url)
+        meta = (f'<link rel="canonical" href="{ea(url)}">\n'
+                f'<meta property="og:type" content="{"website" if path == "index.html" else "article"}">\n'
+                f'<meta property="og:site_name" content="{ea(TITLE)}">\n'
+                f'<meta property="og:locale" content="ko_KR">\n'
+                f'<meta property="og:title" content="{ea(title)}">\n'
+                f'<meta property="og:description" content="{ea(desc)}">\n'
+                f'<meta property="og:url" content="{ea(url)}">\n'
+                f'<meta property="og:image" content="{ea(OG_IMAGE)}">\n'
+                f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+                f'<meta property="og:image:alt" content="{ea(SERIES)} 『{ea(TITLE)}』 표지">\n'
+                f'<meta name="twitter:card" content="summary_large_image">\n')
     return f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -506,7 +541,7 @@ def shell(title, body, depth=1, desc='', count=True, head=''):
 <title>{e(title)}</title>
 <meta name="description" content="{ea(desc)}">
 <meta name="license" content="본문 CC BY-NC-ND 4.0, 코드 MIT">
-{FONTS}
+{meta}{FONTS}
 <link rel="stylesheet" href="{up}assets/book.css">
 {head}</head>
 <body>
@@ -543,7 +578,7 @@ def write_pages(chap, lead, pages):
         pn += '</nav>'
         body = (f'<div class="layout">{toc_html(pages, p)}<main id="main"><p class="crumb">{crumb}</p>'
                 f'<p class="kicker">{r}장{"" if p.no == "end" else " · " + e(p.no)}</p><h1 class="title">{lab(p)}</h1>{files}{p.body}{pn}</main>{rail}</div>')
-        open(os.path.join(OUT, CID, f'{p.no}.html'), 'w').write(shell((p.title if p.no == 'end' else f'{r}-{p.no}. {p.title}') + f' · {TITLE}', body, 1, f'{TITLE} {r}장 ' + (p.title if p.no == 'end' else f'{p.no}. {p.title}')))
+        open(os.path.join(OUT, CID, f'{p.no}.html'), 'w').write(shell((p.title if p.no == 'end' else f'{r}-{p.no}. {p.title}') + f' · {TITLE}', body, 1, f'{TITLE} {r}장 ' + (p.title if p.no == 'end' else f'{p.no}. {p.title}'), path=f'{CID}/{p.no}.html'))
     # chapter index
     lis, seen = [], set()
     for p in pages:
@@ -555,7 +590,7 @@ def write_pages(chap, lead, pages):
             f'<h1 class="title">{e(chap[1])}. {e(chap[2])}</h1><p class="lead">{leadhtml}</p>'
             f'<ol class="seclist">{"".join(lis)}</ol>'
             f'<nav class="pn" aria-label="앞뒤"><a href="{'../front/intro.html' if CID == 'ch1' else ('../front/part2.html' if CID == 'ch5' else '../' + ORDER[ORDER.index(CID)-1] + '/index.html')}">← {'들어가기' if CID == 'ch1' else ('2부를 열며' if CID == 'ch5' else '앞 장')}</a><a class="next" href="{pages[0].no}.html">{e(pages[0].no)}. {e(pages[0].title)} →</a></nav></main></div>')
-    open(os.path.join(OUT, CID, 'index.html'), 'w').write(shell(f'{chname()} · {TITLE}', body, 1, f'{TITLE} {r}장 {CH["title"]}'))
+    open(os.path.join(OUT, CID, 'index.html'), 'w').write(shell(f'{chname()} · {TITLE}', body, 1, f'{TITLE} {r}장 {CH["title"]}', path=f'{CID}/index.html'))
 
 QUOTE = ['이 책을 마치고 나면, 인공지능이 무엇을 할 수 있는지뿐 아니라', '무엇을 못하는지도 말할 수 있게 된다.', '그 둘을 함께 아는 것이 진짜 아는 것이다.']
 
@@ -644,7 +679,7 @@ def write_front():
         crumb = '제1부 기초편' if k == 'intro' else '책 머리'
         html_ = (f'<div class="layout">{toc}<main id="main"{" class=\"wide\"" if k == "toc" else ""}><p class="crumb">{crumb}</p>'
                  f'<h1 class="title">{e(t)}</h1>{body}{pn}</main></div>')
-        open(os.path.join(OUT, 'front', f'{k}.html'), 'w').write(shell(f'{t} · {TITLE}', html_, 1, f'{TITLE} {t}'))
+        open(os.path.join(OUT, 'front', f'{k}.html'), 'w').write(shell(f'{t} · {TITLE}', html_, 1, f'{TITLE} {t}', path=f'front/{k}.html'))
 
 def write_part2():
     if 'ch5' not in ORDER: return
@@ -657,7 +692,7 @@ def write_part2():
           '<a class="next" href="../ch5/index.html">V. 강화학습 →</a></nav>')
     html_ = (f'<div class="layout">{toc}<main id="main"><p class="crumb">제2부 응용편</p><p class="kicker">세상을 바꾸고 있는 기술 들여다보기</p>'
              f'<h1 class="title">2부를 열며</h1>{body}{pn}</main></div>')
-    open(os.path.join(OUT, 'front', 'part2.html'), 'w').write(shell(f'2부를 열며 · {TITLE}', html_, 1, f'{TITLE} 제2부 응용편 2부를 열며'))
+    open(os.path.join(OUT, 'front', 'part2.html'), 'w').write(shell(f'2부를 열며 · {TITLE}', html_, 1, f'{TITLE} 제2부 응용편 2부를 열며', path='front/part2.html'))
 
 def write_home():
     intro = front_body('intro', 'front-intro.txt').replace('src="../img/', 'src="img/')
@@ -673,7 +708,7 @@ def write_home():
 <h2 class="sec">실습자료</h2><div class="files"><div class="t"><p class="k">실습코드와 실습데이터</p><p class="n">실습자료실</p><p class="w">Colab에서 바로 여는 노트북과 데이터 파일</p></div><a class="btn" href="{LAB_URL}">실습자료실 열기</a></div>
 <div class="pair-book"><p class="k">선행 권장 도서</p><p class="b">『인공지능 구조 원리 교과서』 <span class="pub">(보누스, 2024)</span></p><p>이 책은 『인공지능 구조 원리 교과서』의 실습편이다. 두 책은 같은 순서로 구성되어 있다.</p></div>
 </main>'''
-    open(os.path.join(OUT, 'index.html'), 'w').write(shell(TITLE, body, 0, f'{SERIES} {TITLE}. 웹에서 무료로 읽는 인공지능 실습서'))
+    open(os.path.join(OUT, 'index.html'), 'w').write(shell(TITLE, body, 0, f'{SERIES} {TITLE}. 웹에서 무료로 읽는 인공지능 실습서', path='index.html'))
 
 PIMG = os.path.join(ROOT, 'build', 'pimg')
 def pimg_ext(stem):
@@ -844,8 +879,16 @@ def write_stats(pages_by_ch):
             f'<p class="note">날짜별 추이, 어디서 들어왔는지, 나라와 기기는 <a href="https://{ea(GC_CODE)}.goatcounter.com/">GoatCounter 관리 화면</a>에서 볼 수 있습니다.</p>'
             f'</div></main>' + STATS_JS)
     open(os.path.join(OUT, 'stats.html'), 'w').write(
-        shell(f'독자 현황 · {TITLE}', body, 0, f'{TITLE} 독자 현황', count=False,
+        shell(f'독자 현황 · {TITLE}', body, 0, f'{TITLE} 독자 현황', count=False, path='stats.html', index=False,
               head='<meta name="robots" content="noindex">\n' + STATS_CSS + '\n'))
+
+def write_sitemap():
+    """사이트 지도: 실습자료실 첫 화면과 웹판의 쪽들(독자 현황 제외). 결과 폴더 바로 위(저장소 맨 위)에 둔다.
+    날짜(lastmod)는 넣지 않는다: 만들 때마다 바뀌면 필요 없는 커밋이 생긴다."""
+    urls = [LAB_URL, SITE_URL] + [u for u in dict.fromkeys(SITEMAP) if u != SITE_URL]
+    x = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    x += ''.join(f'  <url><loc>{e(u)}</loc></url>\n' for u in urls) + '</urlset>\n'
+    open(os.path.join(os.path.dirname(os.path.abspath(OUT)), 'sitemap.xml'), 'w', encoding='utf-8').write(x)
 
 if __name__ == '__main__':
     args = sys.argv[1:]
@@ -863,6 +906,7 @@ if __name__ == '__main__':
     write_part2()
     write_home()
     write_stats(STATS_PAGES)
+    write_sitemap()
     if '--pdf' in args:                  # 내부 확인용 PDF (공개하지 않음)
         for cid in want:
             use(cid); write_pdf(*BUILT[cid])
