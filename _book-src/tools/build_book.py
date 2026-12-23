@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get('BOOK_OUT') or os.path.join(ROOT, 'site')   # 결과 폴더(그림·assets도 여기 있음)
 IMGMAP = json.load(open(os.path.join(OUT, 'img', '_map.json')))
 LAB_URL = 'https://mlfundamentals.github.io/making-ai/'
+PARENT_URL = 'https://www.yes24.com/product/goods/125580588'  # 선행 권장 도서 판매 페이지 (2026-12-23 저자 지정)
 SERIES = '『인공지능 구조 원리 교과서』 실습편'
 TITLE = '손으로 배우는 인공지능'
 # 독자 현황: GoatCounter 사이트 코드(https://<코드>.goatcounter.com 의 <코드>). 비워 두면 세지 않고 현황 페이지도 만들지 않는다.
@@ -653,7 +654,8 @@ def info_body():
     rows = [('제목', TITLE), ('시리즈', SERIES), ('지은이', '송경빈'), ('판', '웹판'), ('발간일', '2026.8.28'),
             ('선행 권장 도서', '『인공지능 구조 원리 교과서』 (보누스, 2024)')]
     pub = lambda v: e(v).replace(' (보누스, 2024)', ' <span class="pub">(보누스, 2024)</span>')
-    t = '<div class="tw"><table class="info"><tbody>' + ''.join(f'<tr><th scope="row">{e(a)}</th><td>{pub(b)}</td></tr>' for a, b in rows)
+    pub2 = lambda v: pub(v).replace('『인공지능 구조 원리 교과서』', f'<a href="{PARENT_URL}" target="_blank" rel="noopener">『인공지능 구조 원리 교과서』</a>', 1) if v.startswith('『인공지능 구조 원리 교과서』 (') else pub(v)
+    t = '<div class="tw"><table class="info"><tbody>' + ''.join(f'<tr><th scope="row">{e(a)}</th><td>{pub2(b)}</td></tr>' for a, b in rows)
     t += (f'<tr><th scope="row">이용 조건</th><td>본문은 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" rel="license">CC BY-NC-ND 4.0</a>, 실습 코드는 MIT 라이선스</td></tr>'
           f'<tr><th scope="row">실습자료실</th><td><a href="{LAB_URL}">{e(LAB_URL)}</a></td></tr>'
           '<tr><th scope="row">저작권</th><td>© 송경빈</td></tr></tbody></table></div>')
@@ -709,7 +711,7 @@ def write_home():
 <section class="intro-sec"><p class="kick">제1부 기초편</p><h2 class="sec2" id="intro">들어가기</h2>{intro}
 <p class="go"><a href="ch1/index.html">I. 직접 만들기 위한 준비 →</a></p></section>
 <h2 class="sec">실습자료</h2><div class="files"><div class="t"><p class="k">실습코드와 실습데이터</p><p class="n">실습자료실</p><p class="w">Colab에서 바로 여는 노트북과 데이터 파일</p></div><a class="btn" href="{LAB_URL}">실습자료실 열기</a></div>
-<div class="pair-book"><p class="k">선행 권장 도서</p><p class="b">『인공지능 구조 원리 교과서』 <span class="pub">(보누스, 2024)</span></p><p>이 책은 『인공지능 구조 원리 교과서』의 실습편이다. 두 책은 같은 순서로 구성되어 있다.</p></div>
+<div class="pair-book"><p class="k">선행 권장 도서</p><p class="b"><a href="{PARENT_URL}" target="_blank" rel="noopener">『인공지능 구조 원리 교과서』</a> <span class="pub">(보누스, 2024)</span></p><p>이 책은 『인공지능 구조 원리 교과서』의 실습편이다. 두 책은 같은 순서로 구성되어 있다.</p></div>
 </main>'''
     open(os.path.join(OUT, 'index.html'), 'w').write(shell(TITLE, body, 0, f'{SERIES} {TITLE}. 웹에서 무료로 읽는 인공지능 실습서', path='index.html'))
 
