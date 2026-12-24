@@ -118,9 +118,20 @@ def unmark(l):
         if ch == BCLOSE: on = False; continue
         out.append(ch); fl.append(on)
     return ''.join(out), fl, (BOPEN in l or BCLOSE in l)
+# 색 표시: ⟦파랑:글⟧처럼 이름을 붙이면 굵게 대신 원고의 글자색·바탕색을 넣는다. 겹쳐 쓸 수 있다.
+MARKS = {'파랑': 'blue', '초록': 'green', '갈색': 'brown', '빨강': 'red', '분홍': 'pink', '남색': 'navy', '보라': 'purple',
+         '형광': 'hl', '창': 'win', '빨간창': 'rwin', '라벨': 'lab'}
+def marks(t):
+    """이스케이프된 글의 ⟦이름:글⟧ → <span class="mk-…">, ⟦글⟧ → <b>"""
+    pat = re.compile(r'⟦(' + '|'.join(MARKS) + r'):([^⟦⟧]*)⟧')
+    keep = re.compile(r'⟦(?!(?:' + '|'.join(MARKS) + r'):)([^⟦⟧]*)⟧')
+    while True:
+        n = pat.sub(lambda m: f'<span class="mk-{MARKS[m[1]]}">{m[2]}</span>', keep.sub(r'<b>\1</b>', t))
+        if n == t: return t
+        t = n
 def inl(t):
-    """글자 이스케이프 + ⟦ ⟧ → <b>"""
-    return e(t).replace(BOPEN, '<b>').replace(BCLOSE, '</b>')
+    """글자 이스케이프 + 굵게·색 표시"""
+    return marks(e(t))
 
 def code_html(lines, numbered, nums=None):
     out = []
@@ -161,11 +172,16 @@ def xlsx_fig(kind, cap, title=None):
         for r in rows[1:]:
             t += f'<tr><th scope="row">{e(r[0])}</th>' + ''.join(f'<td>{e(x)}</td>' for x in r[1:]) + '</tr>'
         return f'<figure class="fig xl">{ft}{t}</tbody></table></div>{fc}</figure>'
+    # 원고 그림(107쪽)과 같은 배치: 절차는 가운데 '학습 완료된 예측 모델' 칸 위에 서고,
+    # 세로 화살표는 그 칸의 한가운데로 내려온다. 입력·결과 칸의 글자색도 원고를 따른다.
+    ar = '<i aria-hidden="true">→</i>'
     steps = ''.join(f'<li><b>{e(v(f"I{r}"))}</b><span>{e(v(f"J{r}"))}</span></li>' for r in range(15, 27, 2))
-    io = (f'<div class="io"><div><b>{e(v("F28"))}</b><span>{"<br>".join(e(x.strip()) for x in v("F29").split(chr(10)))}</span></div>'
-          f'<i aria-hidden="true">{e(v("H29"))}</i><div class="m"><b>{e(v("I29"))}</b></div>'
-          f'<i aria-hidden="true">{e(v("K29"))}</i><div><b>{e(v("L28"))}</b><span>{e(v("L29"))}</span></div></div>')
-    return f'<figure class="fig xl">{ft}<ol class="steps">{steps}</ol><p class="down" aria-hidden="true">↓</p>{io}{fc}</figure>'
+    inp = '<br>'.join(e(x.strip()) for x in v('F29').split('\n'))
+    res = re.sub(r'([\d.]+)$', r'<em>\1</em>', e(v('L29')))
+    io = (f'<div class="io"><div class="in"><b>{e(v("F28"))}</b><span>{inp}</span></div>{ar}'
+          f'<div class="m"><b>{e(v("I29"))}</b></div>{ar}'
+          f'<div class="res"><b>{e(v("L28"))}</b><span>{res}</span></div></div>')
+    return f'<figure class="fig xl proc">{ft}<ol class="steps">{steps}</ol><p class="down" aria-hidden="true">↓</p>{io}{fc}</figure>'
 
 def linkify(t):
     t = e(t)
@@ -237,7 +253,7 @@ def parse_blocks(L, where='?'):
             elif kind == '실행결과':
                 blocks.append(('result', body))
             elif kind == '예시':
-                blocks.append(('sample', opt.get('제목'), body, int(opt['앞줄']) if '앞줄' in opt else None))
+                blocks.append(('sample', opt.get('제목'), body, int(opt['앞줄']) if '앞줄' in opt else None, '줄바꿈' in opt))
             else: raise SystemExit(f'{where}: 모르는 코드 상자 {info}')
             continue
         if l.startswith('==== '):
@@ -315,7 +331,16 @@ def p_html(t):
     t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', t)
     return t
 
+CELLBG = {'노랑': 'y', '회색': 'g', '하늘': 'b1', '파랑': 'b2', '남색': 'b3', '연파랑': 'b0'}
 def table_html(var, cap, rows, note, al=None):
+    # '@칸 노랑 글' 칸은 바탕색을 넣는다
+    def bg(m):
+        a = m[2]
+        a = a.replace('class="', f'class="bg-{CELLBG[m[3]]} ') if 'class="' in a else a + f' class="bg-{CELLBG[m[3]]}"'
+        return f'<{m[1]}{a}>'
+    return re.sub(r'<(td|th)([^>]*)>@칸 (\S+) ', bg, _table_html(var, cap, rows, note, al))
+
+def _table_html(var, cap, rows, note, al=None):
     capt = f'<caption>{e(cap)}</caption>' if cap else ''
     br = lambda v, f=e: '<br>'.join(f(y) for y in v.split('\n'))
     al = al or dict(col=None, row={})
@@ -327,6 +352,9 @@ def table_html(var, cap, rows, note, al=None):
         if not want: return ''
         a = want[c] if c < len(want) else want[-1] if len(want) == 1 else 'c'
         return '' if a == dflt else f' class="a{a}"'
+    if var == '코드풀이':      # 코드 한 줄 아래에 풀이 한 칸(원고 응용편 67쪽)
+        return ('<div class="tw"><table class="cx"><tbody>' + ''.join(
+            f'<tr><th scope="row"><code>{inl(a)}</code></th></tr><tr><td>{br(b, inl)}</td></tr>' for a, b in rows) + '</tbody></table></div>')
     if var == '격자':
         t = '<div class="tw"><table class="grid">' + capt + '<tbody>'
         t += ''.join('<tr>' + ''.join(f'<td{ac(ri, j, "c")}>{inl(c)}</td>' for j, c in enumerate(r)) + '</tr>' for ri, r in enumerate(rows))
@@ -348,7 +376,7 @@ def table_html(var, cap, rows, note, al=None):
                 span[(k, c)] = span.get((k, c), 1) + 1
     def cell(r, c, v, tag):
         rs = span.get((r, c), 1)
-        inner = ('<span class="cellimg">' + img_tag(v[4:]) + '</span>') if v.startswith('@그림 ') else br(v, lambda y: linkify(y).replace(BOPEN, '<b>').replace(BCLOSE, '</b>'))
+        inner = ('<span class="cellimg">' + img_tag(v[4:]) + '</span>') if v.startswith('@그림 ') else br(v, lambda y: marks(linkify(y)))
         return f'<{tag}' + (f' rowspan="{rs}"' if rs > 1 else '') + f'{ac(r, c)}>{inner}</{tag}>'
     t = '<div class="tw"><table>' + capt + '<thead><tr>' + ''.join(cell(0, c, v, 'th') for c, v in enumerate(rows[0]) if v != '^^') + '</tr></thead><tbody>'
     for r, row in enumerate(rows[1:], 1):
@@ -434,7 +462,7 @@ def render_blocks(blocks, page, state):
                 kk = keep + 1  # 머리 줄 + 앞 keep줄은 PDF에도 남김
                 pre = ('<pre class="sample tall">' + inl('\n'.join(cl[:kk])) + '\n<span class="more">' + inl('\n'.join(cl[kk:-1])) + '\n</span>' + inl(cl[-1]) + '</pre>')
             else:
-                pre = '<pre class="sample">' + inl('\n'.join(cl)) + '</pre>'
+                pre = f'<pre class="sample{" wrap" if len(b) > 4 and b[4] else ""}">' + inl('\n'.join(cl)) + '</pre>'
             out.append(f'<figure class="fig sbox"><p class="figtitle">{e(title)}</p>{pre}</figure>' if title else pre)
         elif k == 'celllabel':
             out.append(f'<p class="celllabel">{e(b[1])}</p>')
@@ -456,7 +484,7 @@ def render_blocks(blocks, page, state):
                 if len(paras) == 1 and all(x.startswith('•') for x in paras[0]):
                     out.append('<div class="box"><ul>' + ''.join(f'<li>{e(x)}</li>' for x in paras[0]) + '</ul></div>')
                 else:
-                    out.append('<div class="box">' + ''.join('<p>' + '<br>'.join(e(y) for y in pp) + '</p>' for pp in paras) + '</div>')
+                    out.append('<div class="box">' + ''.join('<p>' + '<br>'.join(inl(y) for y in pp) + '</p>' for pp in paras) + '</div>')
         elif k == 'aibox':
             rows = []
             for x in b[1]:

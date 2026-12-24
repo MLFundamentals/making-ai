@@ -45,7 +45,7 @@ def parse(table):
             attrs = m.group(2)
             rs = int((re.search(r'rowspan="(\d+)"', attrs) or [0, 1])[1])
             cs = int((re.search(r'colspan="(\d+)"', attrs) or [0, 1])[1])
-            row.append(dict(c=ci, cs=cs, rs=rs, lines=cell_lines(m.group(3)), bold=m.group(1) == 'th'))
+            row.append(dict(c=ci, cs=cs, rs=rs, lines=cell_lines(m.group(3)), bold=m.group(1) == 'th' or '<b>' in m.group(3)))
             for r in range(ri, ri + rs):
                 for c in range(ci, ci + cs): occupied[(r, c)] = 1
             ci += cs
@@ -110,17 +110,56 @@ def solve(rows):
     s = sum(widths)
     return [w / s for w in widths]
 
+# ── 낱말이 칸 안에서 쪼개지는 표만 다시 잰다 ──
+# 화면에서 표가 가장 좁아지는 폭(NARROW)과 웹 글꼴(나눔보다 조금 넓음)로 확인해서,
+# 낱말이 끊기는 열이 있으면 모든 열이 가장 긴 낱말보다 넓게 되도록 새로 나눈다.
+# 그래도 모자라면 칸 여백과 글자를 조금 줄인 촘촘한 표(class="dn")로 만든다.
+NARROW = 654      # 본문 안 표
+NARROW_BOX = 604  # 상자(잠깐만요, 심화학습 등) 안 표
+WEBF = 1.08
+def pieces(l):
+    # 밑줄·붙임표·빗금 뒤, 여는 괄호 앞에서는 줄이 바뀌어도 된다
+    return [p for w in l.split() if '://' not in w for p in re.split(r'(?<=[_\-/])|(?=\()', w) if p]
+
+def need(rows, nc):
+    n = [0] * nc
+    for r in rows:
+        for c in r:
+            if c['cs'] > 1: continue
+            for l in c['lines']:
+                for w in pieces(l): n[c['c']] = max(n[c['c']], tw(w, c['bold']) * WEBF)
+    return n
+
+def refit(rows, fr, W=NARROW):
+    nc = len(fr); n = need(rows, nc)
+    if all(w <= f * W - PAD + 3 for w, f in zip(n, fr)): return fr, False   # 3px는 글꼴 폭 어림의 오차
+    for dense, scale, pad in ((False, 1.0, PAD), (True, 14 / 15, 13)):
+        mins = [w * scale + pad + 1 for w in n]
+        if sum(mins) <= W: break
+    s = sum(mins)
+    if s >= W: return [m / s for m in mins], True
+    # 모자란 열만 필요한 만큼 넓히고, 그만큼은 여유 있는 열에서 비율대로 덜어 온다
+    w = [f * W for f in fr]
+    short = sum(max(0, m - x) for m, x in zip(mins, w)); room = sum(max(0, x - m) for m, x in zip(mins, w))
+    w = [m if x < m else x - (x - m) * short / room for m, x in zip(mins, w)]
+    s = sum(w); return [x / s for x in w], dense
+
 def apply(body):
+    def in_box(pos):
+        a = body.rfind('<aside', 0, pos); return a >= 0 and '</aside>' not in body[a:pos]
     def fix(m):
         t = m.group(0); open_tag = m.group(1)
         if 'class="grid"' in open_tag or 'class="info"' in open_tag or '<colgroup' in t: return t
         rows = parse(t)
         fr = solve(rows)
         if not fr: return t
+        old = fr; fr, dense = refit(rows, fr, NARROW_BOX if in_box(m.start()) else NARROW)
         cols = '<colgroup>' + ''.join(f'<col style="width:{f*100:.1f}%">' for f in fr) + '</colgroup>'
         nc = len(fr)
         tag = open_tag.replace('<table', f'<table data-cw="{nc}"', 1)
+        if dense: tag = tag.replace('<table', '<table class="dn"', 1) if 'class="' not in tag else tag.replace('class="', 'class="dn ', 1)
         rest = t[len(open_tag):]
+        if fr is not old: rest = re.sub(r'(?<=\w)_(?=\w)(?![^<]*>)', '_<wbr>', rest)
         cap = re.match(r'(<caption>.*?</caption>)', rest, re.S)
         if cap: return tag + cap.group(1) + cols + rest[cap.end():]
         return tag + cols + rest
