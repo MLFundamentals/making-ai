@@ -79,6 +79,9 @@ for _n, _P in enumerate(BOOKPARTS, 1):
     for _k, _c in _P['items']:
         if _k == 'ch': CHAPTERS[_c] = read_chapter(_c, _n)
 def partname(): return PARTNAME[CH['part']]
+def partlink(n):
+    """위치 표시 줄의 부 이름: 목차의 그 부 자리로 간다."""
+    return f'<a href="../front/toc.html#part{n}">{PARTNAME[n]}</a>'
 def nbdir(): return CH.get('nbdir', '실습코드')
 CH = None; CID = None
 def use(cid):
@@ -620,7 +623,7 @@ def write_pages(chap, lead, pages):
     for idx, p in enumerate(pages):
         prev = pages[idx-1] if idx > 0 else None
         nxt = pages[idx+1] if idx+1 < len(pages) else None
-        crumb = f'{partname()} › <a href="index.html">{e(chname())}</a>' + (f' › {e(p.group[0])}. {e(p.group[1])}' if p.group else '')
+        crumb = f'{partlink(CH["part"])} › <a href="index.html">{e(chname())}</a>' + (f' › {e(p.group[0])}. {e(p.group[1])}' if p.group else '')
         files = ''
         if p.notebook:
             files = (f'<div class="files"><div class="t"><p class="k">이 절의 실습 파일</p><p class="n">{'<br>'.join(e(x) for x in p.notebook.split(', '))}</p>'
@@ -643,7 +646,7 @@ def write_pages(chap, lead, pages):
             seen.add(p.group[0]); lis.append(f'<li><span><span class="no">{e(p.group[0])}</span><span class="grp">{e(p.group[1])}</span></span></li>')
         lis.append(f'<li class="{"sub" if p.group else ""}"><a href="{p.no}.html"><span class="no">{'' if p.no == 'end' else e(p.no)}</span><span>{e(p.title)}</span></a></li>')
     leadhtml = '<br>'.join(e(x.strip()) for x in lead[1])
-    body = (f'<div class="layout">{toc_html(pages, None)}<main id="main"><p class="crumb">{partname()}</p>'
+    body = (f'<div class="layout">{toc_html(pages, None)}<main id="main"><p class="crumb">{partlink(CH["part"])}</p>'
             f'<h1 class="title">{e(chap[1])}. {e(chap[2])}</h1><p class="lead">{leadhtml}</p>'
             f'<ol class="seclist">{"".join(lis)}</ol>'
             f'<nav class="pn" aria-label="앞뒤"><a href="{'../front/intro.html' if CID == 'ch1' else ('../front/part2.html' if CID == 'ch5' else '../' + ORDER[ORDER.index(CID)-1] + '/index.html')}">← {'들어가기' if CID == 'ch1' else ('2부를 열며' if CID == 'ch5' else '앞 장')}</a><a class="next" href="{pages[0].no}.html">{e(pages[0].no)}. {e(pages[0].title)} →</a></nav></main></div>')
@@ -679,7 +682,7 @@ def front_body(k, src=None):
 def toc_parts(pre):
     """책 전체 목차(원고의 '- 목 차 -')를 HTML로. pre는 사이트 맨 위까지의 상대 경로."""
     parts = ''
-    for P in book_toc():
+    for pn, P in enumerate(book_toc(), 1):
         lis = ''
         for it in P['items']:
             if it['kind'] == 'extra':
@@ -700,7 +703,7 @@ def toc_parts(pre):
                  else f'<li class="{"sub2" if "-" in no else ""}">{e(no)}. {e(t)}</li>')
                 for no, t in it['secs'])
             lis += f'<li class="chap"><div class="h"><span class="no">{e(it["no"])}</span>{head}</div><ol class="secs">{secs}</ol></li>'
-        parts += f'<section><h2>{e(P["name"])}</h2><p class="d">{e(P["desc"])}</p><ol class="chs">{lis}</ol></section>'
+        parts += f'<section><h2 id="part{pn}">{e(P["name"])}</h2><p class="d">{e(P["desc"])}</p><ol class="chs">{lis}</ol></section>'
     return f'<div class="parts">{parts}</div>'
 
 def info_body():
@@ -734,7 +737,7 @@ def write_front():
             prev = FRONT[i-1] if i else None; nxt = FRONT[i+1] if i+1 < len(FRONT) else None
             pn = '<nav class="pn" aria-label="앞뒤">' + (f'<a href="{prev[0]}.html">← {e(prev[1])}</a>' if prev else '<a href="../index.html">← 첫 화면</a>')
             pn += (f'<a class="next" href="{nxt[0]}.html">{e(nxt[1])} →</a>' if nxt else '<a class="next" href="../ch1/index.html">I. 직접 만들기 위한 준비 →</a>') + '</nav>'
-        crumb = '제1부 기초편' if k == 'intro' else '책 머리'
+        crumb = partlink(1) if k == 'intro' else '책 머리'
         html_ = (f'<div class="layout">{toc}<main id="main"{" class=\"wide\"" if k == "toc" else ""}><p class="crumb">{crumb}</p>'
                  f'<h1 class="title">{e(t)}</h1>{body}{pn}</main></div>')
         open(os.path.join(OUT, 'front', f'{k}.html'), 'w').write(shell(f'{t} · {TITLE}', html_, 1, f'{TITLE} {t}', path=f'front/{k}.html'))
@@ -748,7 +751,7 @@ def write_part2():
            + '</ol></nav></div>')
     pn = ('<nav class="pn" aria-label="앞뒤"><a href="../ch4/end.html">← 기초편을 마무리하며</a>'
           '<a class="next" href="../ch5/index.html">V. 강화학습 →</a></nav>')
-    html_ = (f'<div class="layout">{toc}<main id="main"><p class="crumb">제2부 응용편</p><p class="kicker">세상을 바꾸고 있는 기술 들여다보기</p>'
+    html_ = (f'<div class="layout">{toc}<main id="main"><p class="crumb">{partlink(2)}</p><p class="kicker">세상을 바꾸고 있는 기술 들여다보기</p>'
              f'<h1 class="title">2부를 열며</h1>{body}{pn}</main></div>')
     open(os.path.join(OUT, 'front', 'part2.html'), 'w').write(shell(f'2부를 열며 · {TITLE}', html_, 1, f'{TITLE} 제2부 응용편 2부를 열며', path='front/part2.html'))
 
