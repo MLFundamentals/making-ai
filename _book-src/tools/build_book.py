@@ -414,7 +414,9 @@ def fig_html(files, d, state):
     opener = state['first_fig']; state['first_fig'] = False
     cls = ['fig'] + (['opener'] if opener else []) + (['shot'] if shot and 'plot' not in files[0] else []) + (['pair'] if len(files) > 1 else [])
     imgs = ''.join(img_tag(f, lazy=not opener) for f in files)
-    if len(files) > 1: imgs = f'<div class="imgs">{imgs}</div>'
+    if len(files) > 1 and d.get('사이'):     # 두 그림 사이의 글자(원고의 →)
+        imgs = f'<div class="imgs mid">{img_tag(files[0])}<span class="btw">{e(d["사이"])}</span>{img_tag(files[1])}</div>'
+    elif len(files) > 1: imgs = f'<div class="imgs">{imgs}</div>'
     style = ''
     if len(files) == 1:
         w = IMGMAP[files[0]]['w']
@@ -436,7 +438,8 @@ def render_blocks(blocks, page, state):
             out.append(f'<h3 class="sub" id="{aid}">{e(b[1])}</h3>')
         elif k == 'epi':
             state['h'] += 1
-            out.append(f'<p class="epi">{e(b[1])}</p>')
+            mid = b[1].startswith('가운데 ')
+            out.append(f'<p class="epi{" mid" if mid else ""}">{e(b[1][4:] if mid else b[1])}</p>')
         elif k == 'h4':
             out.append(f'<h4>{e(b[1])}</h4>')
         elif k == 'lab':
@@ -469,7 +472,7 @@ def render_blocks(blocks, page, state):
             fc = ('<figcaption>' + '<br>'.join(linkify(c) for c in d['cap']) + ''.join(f'<span class="srcline">{linkify(u)}</span>' for u in d['src']) + '</figcaption>') if (d['cap'] or d['src']) else ''
             out.append(f'<figure class="fig">' + (f'<p class="figtitle">{e(d["title"])}</p>' if d['title'] else '') + f'{body}{fc}</figure>')
         elif k == 'figgrid':
-            cells = ''.join(f'<figure>{img_tag(f)}<figcaption><b>{e(n)}</b><br>({e(dd)})</figcaption></figure>' for f, n, dd in b[2])
+            cells = ''.join(f'<figure>{img_tag(f)}<figcaption>{e(n)}<br>({e(dd)})</figcaption></figure>' for f, n, dd in b[2])
             out.append(f'<div class="fig grid"><p class="figtitle">{e(b[1])}</p><div class="cells">{cells}</div></div>')
         elif k == 'sample':
             title, cl, keep = b[1], b[2], b[3]
@@ -491,7 +494,7 @@ def render_blocks(blocks, page, state):
             elif st == '링크':
                 label, url = lines[0].split(': ', 1)      # 둘째 줄 '주소: …'가 있으면 그 주소로 연결
                 href = next((x[4:] for x in lines[1:] if x.startswith('주소: ')), url)
-                out.append(f'<div class="box link"><p>{e(label)}: <a href="{ea(href)}">{e(url)}</a></p></div>')
+                out.append(f'<div class="box link"><p><b>{e(label)}:</b> <a href="{ea(href)}">{e(url)}</a></p></div>')
             elif st == '흐름':
                 out.append('<div class="box flow"><p>' + '<br>'.join(inl(x) for x in lines) + '</p></div>')
             else:
@@ -512,7 +515,7 @@ def render_blocks(blocks, page, state):
                 if not x.strip(): continue
                 if re.match(r'^\d\. ', x): rows.append(f'<p class="h">{e(x)}</p>')
                 elif x.strip() == '•••': rows.append(f'<p class="gap" aria-label="중략">{e(x.strip())}</p>')
-                else: rows.append(f'<p>{e(x.strip())}</p>')
+                else: rows.append(f'<p>{inl(x.strip())}</p>')
             out.append('<div class="ai">' + ''.join(rows) + '</div>')
         elif k == 'xlsx':
             out.append(xlsx_fig('table' if b[1] == '표' else 'flow', b[2], b[3]))
