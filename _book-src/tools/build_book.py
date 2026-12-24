@@ -711,7 +711,9 @@ def info_body():
             ('선행 권장 도서', '『인공지능 구조 원리 교과서』 (보누스, 2024)')]
     pub = lambda v: e(v).replace(' (보누스, 2024)', ' <span class="pub">(보누스, 2024)</span>')
     pub2 = lambda v: pub(v).replace('『인공지능 구조 원리 교과서』', f'<a href="{PARENT_URL}" target="_blank" rel="noopener">『인공지능 구조 원리 교과서』</a>', 1) if v.startswith('『인공지능 구조 원리 교과서』 (') else pub(v)
-    t = '<div class="tw"><table class="info"><tbody>' + ''.join(f'<tr><th scope="row">{e(a)}</th><td>{pub2(b)}</td></tr>' for a, b in rows)
+    # 지은이 이름은 첫 화면처럼 저자 소개로 잇는다
+    cell = lambda a, b: f'<a href="author.html">{e(b)}</a>' if a == '지은이' else pub2(b)
+    t = '<div class="tw"><table class="info"><tbody>' + ''.join(f'<tr><th scope="row">{e(a)}</th><td>{cell(a, b)}</td></tr>' for a, b in rows)
     t += (f'<tr><th scope="row">이용 조건</th><td>본문은 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" rel="license">CC BY-NC-ND 4.0</a>, 실습 코드는 MIT 라이선스. 출처를 밝힌 그림과 서비스 로고는 해당 권리자의 저작물로, 이 라이선스에서 제외된다.</td></tr>'
           f'<tr><th scope="row">실습자료실</th><td><a href="{LAB_URL}">{e(LAB_URL)}</a></td></tr>'
           '<tr><th scope="row">저작권</th><td>© 송경빈</td></tr></tbody></table></div>')
