@@ -120,7 +120,7 @@ def unmark(l):
     return ''.join(out), fl, (BOPEN in l or BCLOSE in l)
 # 색 표시: ⟦파랑:글⟧처럼 이름을 붙이면 굵게 대신 원고의 글자색·바탕색을 넣는다. 겹쳐 쓸 수 있다.
 MARKS = {'파랑': 'blue', '초록': 'green', '갈색': 'brown', '빨강': 'red', '분홍': 'pink', '남색': 'navy', '보라': 'purple',
-         '형광': 'hl', '창': 'win', '빨간창': 'rwin', '라벨': 'lab'}
+         '형광': 'hl', '창': 'win', '빨간창': 'rwin', '라벨': 'lab', '내림': 'down'}
 def marks(t):
     """이스케이프된 글의 ⟦이름:글⟧ → <span class="mk-…">, ⟦글⟧ → <b>"""
     pat = re.compile(r'⟦(' + '|'.join(MARKS) + r'):([^⟦⟧]*)⟧')
@@ -280,6 +280,14 @@ def parse_blocks(L, where='?'):
                         if m: al['row'][len(rows)] = _align(m.group(2), where); x = m.group(1)
                         rows.append(_cells(x))
                 blocks.append(('table', var, cap, rows, note, al))
+            elif kind == '표나란히':     # 작은 표 여럿을 옆으로 나란히(좁은 화면에서는 아래로)
+                cap, col, tabs = None, None, []
+                for x in body:
+                    if x.startswith('제목: '): cap = x[4:]
+                    elif x.startswith('정렬: '): col = _align(x[4:], where)
+                    elif x.startswith('아래: '): tabs.append((x[4:], []))
+                    elif x.strip(): tabs[-1][1].append(_cells(x))
+                blocks.append(('tables', cap, tabs, col))
             elif kind == '그림상자':
                 d = dict(title=None, img=None, cap=[], src=[])
                 for x in body:
@@ -338,7 +346,11 @@ def table_html(var, cap, rows, note, al=None):
         a = m[2]
         a = a.replace('class="', f'class="bg-{CELLBG[m[3]]} ') if 'class="' in a else a + f' class="bg-{CELLBG[m[3]]}"'
         return f'<{m[1]}{a}>'
-    return re.sub(r'<(td|th)([^>]*)>@칸 (\S+) ', bg, _table_html(var, cap, rows, note, al))
+    # '첫열바탕': 원고에서 첫 열에도 머리 바탕색이 깔린 표
+    rh = '첫열바탕' in (var or '')
+    if rh: var = var.replace('첫열바탕', '').strip()
+    t = re.sub(r'<(td|th)([^>]*)>@칸 (\S+) ', bg, _table_html(var, cap, rows, note, al))
+    return t.replace('<table>', '<table class="rh">', 1) if rh else t
 
 def _table_html(var, cap, rows, note, al=None):
     capt = f'<caption>{e(cap)}</caption>' if cap else ''
@@ -347,7 +359,7 @@ def _table_html(var, cap, rows, note, al=None):
     def ac(r, c, dflt='l'):
         # 칸 정렬: 줄 끝 {…} > (머리줄이면 가운데) > 정렬: 줄. 쓸 정렬이 기본과 같으면 표시 안 함
         if r in al['row']: want = al['row'][r]
-        elif r == 0 and var != '격자' and al['col'] is not None: want = ['c']
+        elif r == 0 and not (var or '').startswith('격자') and al['col'] is not None: want = ['c']
         else: want = al['col']
         if not want: return ''
         a = want[c] if c < len(want) else want[-1] if len(want) == 1 else 'c'
@@ -355,8 +367,8 @@ def _table_html(var, cap, rows, note, al=None):
     if var == '코드풀이':      # 코드 한 줄 아래에 풀이 한 칸(원고 응용편 67쪽)
         return ('<div class="tw"><table class="cx"><tbody>' + ''.join(
             f'<tr><th scope="row"><code>{inl(a)}</code></th></tr><tr><td>{br(b, inl)}</td></tr>' for a, b in rows) + '</tbody></table></div>')
-    if var == '격자':
-        t = '<div class="tw"><table class="grid">' + capt + '<tbody>'
+    if var in ('격자', '격자 파란선'):     # 파란선: 원고가 일부러 굵은 파란 선으로 그린 맵
+        t = f'<div class="tw"><table class="grid{" bl" if var != "격자" else ""}">' + capt + '<tbody>'
         t += ''.join('<tr>' + ''.join(f'<td{ac(ri, j, "c")}>{inl(c)}</td>' for j, c in enumerate(r)) + '</tr>' for ri, r in enumerate(rows))
         return t + '</tbody></table></div>'
     if var in ('행머리', '열머리'):
@@ -378,7 +390,7 @@ def _table_html(var, cap, rows, note, al=None):
         rs = span.get((r, c), 1)
         inner = ('<span class="cellimg">' + img_tag(v[4:]) + '</span>') if v.startswith('@그림 ') else br(v, lambda y: marks(linkify(y)))
         return f'<{tag}' + (f' rowspan="{rs}"' if rs > 1 else '') + f'{ac(r, c)}>{inner}</{tag}>'
-    t = '<div class="tw"><table>' + capt + '<thead><tr>' + ''.join(cell(0, c, v, 'th') for c, v in enumerate(rows[0]) if v != '^^') + '</tr></thead><tbody>'
+    t = '<div class="tw"><table' + (' class="nl"' if var == '선없음' else '') + '>' + capt + '<thead><tr>' + ''.join(cell(0, c, v, 'th') for c, v in enumerate(rows[0]) if v != '^^') + '</tr></thead><tbody>'
     for r, row in enumerate(rows[1:], 1):
         t += '<tr>' + ''.join(cell(r, c, v, 'td') for c, v in enumerate(row) if v != '^^') + '</tr>'
     return t + '</tbody></table>' + (f'<p class="tnote">{e(note)}</p>' if note else '') + '</div>'
@@ -448,6 +460,9 @@ def render_blocks(blocks, page, state):
             out.append('<div class="out"><span class="k">실행 결과</span>' + ''.join(parts) + '</div>')
         elif k == 'table':
             out.append(table_html(*b[1:]))
+        elif k == 'tables':
+            figs = ''.join(f'<figure>{table_html("열머리", None, rows, None, dict(col=b[3], row={}))}<figcaption>{e(n)}</figcaption></figure>' for n, rows in b[2])
+            out.append('<div class="twin">' + (f'<p class="figtitle">{e(b[1])}</p>' if b[1] else '') + f'<div class="cells">{figs}</div></div>')
         elif k == 'figbox':
             d = b[1]
             body = img_tag(d['img']) if d['img'] else SLOT
@@ -462,7 +477,10 @@ def render_blocks(blocks, page, state):
                 kk = keep + 1  # 머리 줄 + 앞 keep줄은 PDF에도 남김
                 pre = ('<pre class="sample tall">' + inl('\n'.join(cl[:kk])) + '\n<span class="more">' + inl('\n'.join(cl[kk:-1])) + '\n</span>' + inl(cl[-1]) + '</pre>')
             else:
-                pre = f'<pre class="sample{" wrap" if len(b) > 4 and b[4] else ""}">' + inl('\n'.join(cl)) + '</pre>'
+                # ⟦창:…⟧이 든 줄은 위에 파란 아래 화살표를 상자 가운데로 놓는다
+                body = '\n'.join(('⟦내림:⟧' if '⟦창:' in x else '') + x for x in cl)
+                body = inl(body).replace('\n<span class="mk-down"></span>', '<span class="mk-down"></span>')
+                pre = f'<pre class="sample{" wrap" if len(b) > 4 and b[4] else ""}">' + body + '</pre>'
             out.append(f'<figure class="fig sbox"><p class="figtitle">{e(title)}</p>{pre}</figure>' if title else pre)
         elif k == 'celllabel':
             out.append(f'<p class="celllabel">{e(b[1])}</p>')
@@ -475,16 +493,19 @@ def render_blocks(blocks, page, state):
                 href = next((x[4:] for x in lines[1:] if x.startswith('주소: ')), url)
                 out.append(f'<div class="box link"><p>{e(label)}: <a href="{ea(href)}">{e(url)}</a></p></div>')
             elif st == '흐름':
-                out.append('<div class="box flow"><p>' + '<br>'.join(e(x) for x in lines) + '</p></div>')
+                out.append('<div class="box flow"><p>' + '<br>'.join(inl(x) for x in lines) + '</p></div>')
             else:
                 paras, cur = [], []
                 for x in lines + ['']:
                     if x.strip(): cur.append(x.strip())
                     elif cur: paras.append(cur); cur = []
-                if len(paras) == 1 and all(x.startswith('•') for x in paras[0]):
-                    out.append('<div class="box"><ul>' + ''.join(f'<li>{e(x)}</li>' for x in paras[0]) + '</ul></div>')
-                else:
-                    out.append('<div class="box">' + ''.join('<p>' + '<br>'.join(inl(y) for y in pp) + '</p>' for pp in paras) + '</div>')
+                # '제목: …'은 상자 위 가운데. 점 줄만 모인 문단은 목록
+                ft = ''
+                if paras[0][0].startswith('제목: '):
+                    ft = f'<p class="figtitle">{e(paras[0].pop(0)[4:])}</p>'
+                    paras = [x for x in paras if x]
+                para = lambda pp: ('<ul>' + ''.join(f'<li>{inl(x)}</li>' for x in pp) + '</ul>') if all(x.startswith('•') for x in pp) else '<p>' + '<br>'.join(inl(y) for y in pp) + '</p>'
+                out.append(ft + f'<div class="box{" mid" if st == "가운데" else ""}">' + ''.join(para(pp) for pp in paras) + '</div>')
         elif k == 'aibox':
             rows = []
             for x in b[1]:

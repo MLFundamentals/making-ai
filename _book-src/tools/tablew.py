@@ -8,6 +8,7 @@ FONT = ImageFont.truetype('/usr/share/fonts/truetype/nanum/NanumBarunGothic.ttf'
 W = 740          # 본문 폭(px)
 PAD = 26         # 칸 좌우 여백 + 테두리
 STEP = 6
+IMGCELL = 168    # 칸 안 그림이 들어갈 폭
 
 @lru_cache(maxsize=None)
 def tw(s, bold=False):
@@ -45,7 +46,7 @@ def parse(table):
             attrs = m.group(2)
             rs = int((re.search(r'rowspan="(\d+)"', attrs) or [0, 1])[1])
             cs = int((re.search(r'colspan="(\d+)"', attrs) or [0, 1])[1])
-            row.append(dict(c=ci, cs=cs, rs=rs, lines=cell_lines(m.group(3)), bold=m.group(1) == 'th' or '<b>' in m.group(3)))
+            row.append(dict(c=ci, cs=cs, rs=rs, lines=cell_lines(m.group(3)), bold=m.group(1) == 'th' or '<b>' in m.group(3), img=IMGCELL if 'class="cellimg"' in m.group(3) else 0))
             for r in range(ri, ri + rs):
                 for c in range(ci, ci + cs): occupied[(r, c)] = 1
             ci += cs
@@ -70,6 +71,7 @@ def solve(rows):
     for r in rows:
         for c in r:
             if c['cs'] > 1: continue
+            longest[c['c']] = max(longest[c['c']], c['img']); maxline[c['c']] = max(maxline[c['c']], c['img'])
             for l in c['lines']:
                 for w in l.split(): longest[c['c']] = max(longest[c['c']], tw(w, c['bold']))
                 maxline[c['c']] = max(maxline[c['c']], tw(l, c['bold']))
