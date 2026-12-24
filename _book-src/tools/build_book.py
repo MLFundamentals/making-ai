@@ -774,7 +774,7 @@ def pimg_ext(stem):
     from PIL import Image
     if os.path.exists(os.path.join(OUT, 'img', stem + '.svg')):
         os.makedirs(PIMG, exist_ok=True); import shutil; shutil.copy(os.path.join(OUT, 'img', stem + '.svg'), os.path.join(PIMG, stem + '.svg')); return '.svg'
-    photo = bool(re.fullmatch(r'(I|II|III|IV|V|VI|VII|VIII|IX)-\d(-\d)?(-\d)?|ENIAC|1960_NEAC-2203', stem)) or stem in ('II-1-images', 'II-1-Data-Weather')
+    photo = bool(re.fullmatch(r'(I|II|III|IV|V|VI|VII|VIII|IX)-\d(-\d)?(-\d)?|ENIAC|I-2-IBM-704|V-5_ANYmal', stem)) or stem in ('II-1-book-images', 'II-1-Data-Weather')
     ext = '.jpg' if photo else '.png'
     dst = os.path.join(PIMG, stem + ext)
     src = os.path.join(OUT, 'img', stem + '.webp')

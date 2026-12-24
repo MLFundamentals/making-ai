@@ -1,13 +1,4 @@
 {
- "1960_NEAC 2203.jpg": {
-  "file": "1960_NEAC-2203.webp",
-  "w": 800,
-  "h": 524,
-  "kb": 61,
-  "dw": 360,
-  "dwfix": true,
-  "dwsrc": "basic_p001-030 p17"
- },
  "ENIAC.png": {
   "file": "ENIAC.webp",
   "w": 900,
@@ -379,14 +370,6 @@
   "kb": 31,
   "dwfix": true,
   "dwsrc": "basic_p061-120 p25"
- },
- "II-1 images.bmp": {
-  "file": "II-1-images.webp",
-  "w": 1600,
-  "h": 652,
-  "kb": 159,
-  "dwfix": true,
-  "dwsrc": "basic_p061-120 p26"
  },
  "II-1.png": {
   "file": "II-1.webp",
@@ -1585,15 +1568,6 @@
   "dwfix": true,
   "dwsrc": "applied_01 p48"
  },
- "V-5_1.png": {
-  "file": "V-5_1.webp",
-  "w": 1400,
-  "h": 818,
-  "kb": 39,
-  "dw": 634,
-  "dwfix": true,
-  "dwsrc": "applied_01 p53"
- },
  "0(2)-1.png": {
   "file": "0-2--1.webp",
   "w": 1400,
@@ -2235,14 +2209,6 @@
   "dwfix": true,
   "dwsrc": "applied_03 p9"
  },
- "VIII_Multimodal AI_Video Subtitle.bmp": {
-  "file": "VIII_Multimodal-AI_Video-Subtitle.webp",
-  "w": 1462,
-  "h": 729,
-  "kb": 150,
-  "dwfix": true,
-  "dwsrc": "applied_03 p13"
- },
  "VIII_Multimodal AI_Video Thumbnail.bmp": {
   "file": "VIII_Multimodal-AI_Video-Thumbnail.webp",
   "w": 533,
@@ -2251,24 +2217,6 @@
   "dw": 166,
   "dwfix": true,
   "dwsrc": "applied_03 p4"
- },
- "VIII_Multimodal AI_Youtube Thumbnail_01.bmp": {
-  "file": "VIII_Multimodal-AI_Youtube-Thumbnail_01.webp",
-  "w": 746,
-  "h": 409,
-  "kb": 172,
-  "dw": 308,
-  "dwfix": true,
-  "dwsrc": "applied_03 p13"
- },
- "VIII_Multimodal AI_Youtube Thumbnail_02.bmp": {
-  "file": "VIII_Multimodal-AI_Youtube-Thumbnail_02.webp",
-  "w": 798,
-  "h": 347,
-  "kb": 247,
-  "dw": 307,
-  "dwfix": true,
-  "dwsrc": "applied_03 p13"
  },
  "[DALL·E] gift box.png": {
   "file": "DALL-E-gift-box.webp",
@@ -2440,5 +2388,35 @@
   "kb": 28,
   "css": true,
   "dwsrc": "새로 그림 (원고 식과 같은 내용)"
+ },
+ "I-2 IBM 704.jpg": {
+  "file": "I-2-IBM-704.webp",
+  "w": 1127,
+  "h": 893,
+  "kb": 103,
+  "dwfix": true,
+  "dw": 291
+ },
+ "V-5_ANYmal.jpg": {
+  "file": "V-5_ANYmal.webp",
+  "w": 1341,
+  "h": 895,
+  "kb": 154,
+  "dwfix": true,
+  "dw": 634
+ },
+ "II-1 book images.png": {
+  "file": "II-1-book-images.webp",
+  "w": 1600,
+  "h": 499,
+  "kb": 208,
+  "dwfix": true
+ },
+ "VIII_Multimodal AI_Video Subtitle_2.bmp": {
+  "file": "VIII_Multimodal-AI_Video-Subtitle-2.webp",
+  "w": 1462,
+  "h": 729,
+  "kb": 46,
+  "dwfix": true
  }
 }
