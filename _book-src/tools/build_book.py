@@ -634,7 +634,7 @@ def write_pages(chap, lead, pages):
                ((f'<a class="next" href="../front/part2.html">2부를 열며 →</a>' if CHAPTERS[nextch]['part'] != CH['part'] else f'<a class="next" href="../{nextch}/index.html">{CHAPTERS[nextch]["roman"]}. {e(CHAPTERS[nextch]["title"])} →</a>') if nextch else '<a class="next" href="../front/toc.html">목차로 →</a>'))
         pn += '</nav>'
         body = (f'<div class="layout">{toc_html(pages, p)}<main id="main"><p class="crumb">{crumb}</p>'
-                f'<p class="kicker">{r}장{"" if p.no == "end" else " · " + e(p.no)}</p><h1 class="title">{lab(p)}</h1>{files}{p.body}{pn}</main>{rail}</div>')
+                f'<h1 class="title">{lab(p)}</h1>{files}{p.body}{pn}</main>{rail}</div>')
         open(os.path.join(OUT, CID, f'{p.no}.html'), 'w').write(shell((p.title if p.no == 'end' else f'{r}-{p.no}. {p.title}') + f' · {TITLE}', body, 1, f'{TITLE} {r}장 ' + (p.title if p.no == 'end' else f'{p.no}. {p.title}'), path=f'{CID}/{p.no}.html'))
     # chapter index
     lis, seen = [], set()
@@ -643,7 +643,7 @@ def write_pages(chap, lead, pages):
             seen.add(p.group[0]); lis.append(f'<li><span><span class="no">{e(p.group[0])}</span><span class="grp">{e(p.group[1])}</span></span></li>')
         lis.append(f'<li class="{"sub" if p.group else ""}"><a href="{p.no}.html"><span class="no">{'' if p.no == 'end' else e(p.no)}</span><span>{e(p.title)}</span></a></li>')
     leadhtml = '<br>'.join(e(x.strip()) for x in lead[1])
-    body = (f'<div class="layout">{toc_html(pages, None)}<main id="main"><p class="crumb">{partname()}</p><p class="kicker">{r}장</p>'
+    body = (f'<div class="layout">{toc_html(pages, None)}<main id="main"><p class="crumb">{partname()}</p>'
             f'<h1 class="title">{e(chap[1])}. {e(chap[2])}</h1><p class="lead">{leadhtml}</p>'
             f'<ol class="seclist">{"".join(lis)}</ol>'
             f'<nav class="pn" aria-label="앞뒤"><a href="{'../front/intro.html' if CID == 'ch1' else ('../front/part2.html' if CID == 'ch5' else '../' + ORDER[ORDER.index(CID)-1] + '/index.html')}">← {'들어가기' if CID == 'ch1' else ('2부를 열며' if CID == 'ch5' else '앞 장')}</a><a class="next" href="{pages[0].no}.html">{e(pages[0].no)}. {e(pages[0].title)} →</a></nav></main></div>')
