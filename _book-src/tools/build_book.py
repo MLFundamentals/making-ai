@@ -730,15 +730,15 @@ def write_front():
         else: body = front_body(k, src)
         if k == 'author': body = '<p class="byline">송경빈</p>' + body
         nav = navl.format(**{f'cur_{x}': (' aria-current="page"' if x == k else '') for x, _, _ in FRONT})
-        toc = f'<div class="toc"><p class="ch">책 머리</p><details id="tocd"><summary>책 머리</summary></details><nav aria-label="책 머리"><ol>{nav}</ol></nav></div>'
+        toc = f'<div class="toc"><details id="tocd"><summary>바로 가기</summary></details><nav aria-label="바로 가기"><ol>{nav}</ol></nav></div>'
         if k in ('author', 'info'):
             pn = '<nav class="pn" aria-label="앞뒤"><a href="../index.html">← 첫 화면</a><a class="next" href="preface.html">머리말 →</a></nav>'
         else:
             prev = FRONT[i-1] if i else None; nxt = FRONT[i+1] if i+1 < len(FRONT) else None
             pn = '<nav class="pn" aria-label="앞뒤">' + (f'<a href="{prev[0]}.html">← {e(prev[1])}</a>' if prev else '<a href="../index.html">← 첫 화면</a>')
             pn += (f'<a class="next" href="{nxt[0]}.html">{e(nxt[1])} →</a>' if nxt else '<a class="next" href="../ch1/index.html">I. 직접 만들기 위한 준비 →</a>') + '</nav>'
-        crumb = partlink(1) if k == 'intro' else '책 머리'
-        html_ = (f'<div class="layout">{toc}<main id="main"{" class=\"wide\"" if k == "toc" else ""}><p class="crumb">{crumb}</p>'
+        crumb = f'<p class="crumb">{partlink(1)}</p>' if k == 'intro' else ''
+        html_ = (f'<div class="layout">{toc}<main id="main"{" class=\"wide\"" if k == "toc" else ""}>{crumb}'
                  f'<h1 class="title">{e(t)}</h1>{body}{pn}</main></div>')
         open(os.path.join(OUT, 'front', f'{k}.html'), 'w').write(shell(f'{t} · {TITLE}', html_, 1, f'{TITLE} {t}', path=f'front/{k}.html'))
 
