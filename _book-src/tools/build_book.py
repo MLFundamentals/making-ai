@@ -337,6 +337,7 @@ def p_html(t):
     t = e(t)
     t = re.sub(r'!\[\]\(([^)]+)\)', lambda m: img_tag(html.unescape(m.group(1)), lazy=False, cls='inl'), t)
     t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', t)
+    t = re.sub(r'_\{([^{}]+)\}', r'<sub>\1</sub>', t)   # 아래첨자: w_{A0}
     return t
 
 CELLBG = {'노랑': 'y', '회색': 'g', '하늘': 'b1', '파랑': 'b2', '남색': 'b3', '연파랑': 'b0'}
