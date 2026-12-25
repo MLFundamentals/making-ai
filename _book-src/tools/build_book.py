@@ -760,7 +760,7 @@ def write_part2():
 def write_home():
     intro = front_body('intro', 'front-intro.txt').replace('src="../img/', 'src="img/')
     body = f'''<main id="main" class="home"><div class="hero">
-<img class="cover-img" src="img/cover-part1.webp" width="900" height="1274" alt="표지: {ea(SERIES)} {ea(TITLE)}, 만들어본 만큼 판단할 수 있다, 제1부 기초편, 송경빈 지음">
+<img class="cover-img" src="img/cover-part1.webp" width="900" height="1274" alt="표지: {ea(SERIES)} {ea(TITLE)}, 만들어본 만큼 판단할 수 있다, 송경빈 지음">
 <div><p class="series">{e(SERIES)}</p><h1>{e(TITLE)}</h1><p class="tag">만들어본 만큼 판단할 수 있다</p>
 <p class="intro">{'<br>'.join(e(x) for x in QUOTE)}</p>
 <div class="acts"><a class="btn" href="front/preface.html">처음부터 읽기</a><a class="btn ghost" href="ch1/3.html">실습 준비하기</a></div>
