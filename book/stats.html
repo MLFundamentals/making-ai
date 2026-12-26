@@ -21,97 +21,300 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="assets/book.css">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src &#x27;self&#x27; data:; connect-src https://making-ai.goatcounter.com; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;">
 <meta name="robots" content="noindex">
 <style>
-.stats h1{font-family:var(--serif);margin:0 0 6px}
-.stats .lead{color:var(--sub);margin:0 0 24px}
-.stats .big{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px}
-.stats .big div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;min-width:150px}
-.stats .big b{display:block;font-size:30px;font-family:var(--serif);line-height:1.3}
-.stats .big span{color:var(--sub);font-size:14px}
-.stats h2{font-family:var(--serif);font-size:20px;margin:30px 0 8px}
-.stats .key{font-size:14px;color:var(--sub);margin:0 0 10px}
-.stats .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
-.stats details{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin:0 0 8px;padding:10px 14px}
-.stats summary{cursor:pointer;list-style:none}
-.stats summary::-webkit-details-marker{display:none}
-.stats .row{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:4px 14px;align-items:center}
-.stats .nm{font-weight:500}
-.stats .bars{display:grid;gap:3px}
-.stats .bar{height:10px;border-radius:2px;background:#2F6E6A;min-width:2px}
-.stats .bar.end{background:#E9876F}
-.stats .bar.one{background:#9DBFE6}
-.stats .num{font-size:14px;color:var(--sub);grid-column:1/-1}
-.stats .secs{margin:10px 0 2px;padding:0;list-style:none;border-top:1px dashed var(--line)}
-.stats .secs li{display:grid;grid-template-columns:minmax(0,1fr) 220px 60px;gap:10px;align-items:center;font-size:15px;padding:4px 0}
-.stats .secs .n{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
-.stats .front li{grid-template-columns:minmax(0,1fr) 220px 60px}
-.stats .note{font-size:14px;color:var(--sub);margin-top:28px}
-.stats .err{color:var(--acc)}
-@media(max-width:620px){.stats .row{grid-template-columns:1fr}.stats .secs li{grid-template-columns:minmax(0,1fr) 90px 50px}}
+.st{--teal:#00807A;--sky:#6FA3DC;--coral:#E9876F;--coraltx:#A63F26;--grid:#E6DECD;max-width:1080px;margin:0 auto;padding:32px 24px 48px;line-height:1.6;font-size:16px}
+.st *{min-width:0}
+.st h1{font-family:var(--serif);font-size:36px;line-height:1.25;margin:0;font-weight:700}
+.st h2{font-family:var(--serif);font-size:24px;line-height:1.35;margin:0 0 4px;font-weight:700}
+.st h3{font-size:16px;margin:0 0 10px;font-weight:700}
+.st p{margin:0}
+.st .sub{color:var(--sub);font-size:15px;margin:0 0 18px;max-width:46em}
+.st .head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.st .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden}
+.st .seg button{font:500 15px var(--sans);color:var(--sub);background:none;border:0;border-right:1px solid var(--line);padding:0 16px;min-height:44px;cursor:pointer}
+.st .seg button:last-child{border-right:0}
+.st .seg button[aria-pressed=true]{background:var(--teal);color:#fff;font-weight:700}
+.st .say{font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.6;margin:0 0 18px}
+.st .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);background:var(--paper);margin:0 0 20px}
+.st .kpi div{padding:18px 20px;border-left:1px solid var(--line)}
+.st .kpi div:first-child{border-left:0}
+.st .kpi span{display:block;font-size:15px;color:var(--sub)}
+.st .kpi b{display:block;font-family:var(--serif);font-size:38px;line-height:1.25;font-weight:700}
+.st .kpi small{font-size:14px;color:var(--sub)}
+.st section{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin:0 0 20px}
+.st .shead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:start}
+.st .plot{position:relative;height:190px;margin:22px 0 0 34px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--gut)}
+.st .g{position:absolute;left:0;right:0;border-top:1px solid var(--grid)}
+.st .g i{position:absolute;right:100%;margin-right:8px;top:-.8em;font:normal 13px var(--sans);color:var(--sub);white-space:nowrap}
+.st .c{position:relative;flex:1 1 0;height:100%;outline-offset:1px;color:var(--ink)}
+.st .c>u{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:26px;text-decoration:none;background:var(--teal)}
+.st .plot .c>u{border-radius:3px 3px 0 0}
+.st .c>u.s{background:var(--sky);border-radius:2px 2px 0 0;border-bottom:1px solid var(--paper)}
+.st .c:hover>u,.st .c:focus>u{filter:brightness(.88)}
+.st .c em{position:absolute;left:50%;transform:translateX(-50%);font:700 13px/1 var(--sans);color:var(--ink);white-space:nowrap}
+.st .x{display:flex;justify-content:space-between;margin:6px 0 0 34px;font-size:13px;color:var(--sub)}
+.st .three{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:32px;margin-top:4px}
+.st .hb{display:flex;flex-wrap:wrap;gap:1px 10px;margin:0 0 11px;font-size:15px}
+.st .hb>span{flex:1 1 0}.st .hb i{flex:0 0 100%;display:block;height:9px;background:var(--grid);border-radius:0 3px 3px 0}
+.st .hb i::after{content:"";display:block;height:100%;width:var(--w);background:var(--teal);border-radius:0 3px 3px 0}
+.st .hb b{flex:none;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
+.st .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--sub)}
+.st .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.st .book{display:flex;gap:8px;margin:0 0 0 34px;height:230px;position:relative;border-bottom:1px solid var(--gut);margin-top:30px}
+.st .book .ch{display:flex;gap:1px;height:100%;align-items:flex-end;position:relative}
+.st .book .c>u{max-width:none}
+.st .book .c.cut::before{content:"";position:absolute;top:100%;margin-top:3px;border:5px solid transparent;border-bottom-color:var(--coral);border-top:0}
+.st .roman{display:flex;gap:8px;margin:12px 0 0 34px;font:700 14px var(--serif);text-align:center;white-space:nowrap}.st .roman s{display:none;text-decoration:none}
+.st .two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:26px}
+.st ol.cuts{list-style:none;margin:0;padding:0}
+.st ol.cuts li{display:flex;flex-wrap:wrap;gap:0 14px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.st ol.cuts li:first-child{border-top:0;padding-top:0}
+.st ol.cuts li>span{flex:1 1 0}.st ol.cuts small{flex:0 0 100%}.st ol.cuts b{flex:none;white-space:nowrap;color:var(--coraltx);font-variant-numeric:tabular-nums}
+.st ol.cuts small,.st .hb small{color:var(--sub);font-size:14px}
+.st details{border-top:1px solid var(--line);margin-top:22px;padding-top:6px}
+.st summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;font-size:15px}
+.st summary::before{content:"+";font-weight:700;width:1.2em;color:var(--teal)}
+.st details[open] summary::before{content:"−"}
+.st .tw{overflow-x:auto}
+.st table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+.st table{background:none}.st th,.st td{border:0;background:none}
+.st th{text-align:right;color:var(--sub);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.st td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st th:first-child,.st td:first-child{text-align:left;white-space:normal;padding-left:0}
+.st tr.chr td{font-weight:700;background:var(--res);padding-left:8px}
+.st .stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.st .stp div{border-top:6px solid var(--grid);position:relative;padding-top:12px}
+.st .stp div::before{content:"";position:absolute;left:0;top:-6px;height:6px;width:var(--w);background:var(--teal)}
+.st .stp b{display:block;font-family:var(--serif);font-size:28px;line-height:1.25}
+.st .stp span{font-size:15px}
+.st .stp small{display:block;color:var(--sub);font-size:14px}
+.st .how{font-size:14.5px;color:var(--sub);margin-top:4px}
+.st .how li{margin:0 0 5px}
+.st .how ul{margin:6px 0 0;padding-left:18px}
+.st #tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.5;padding:7px 11px;border-radius:5px;max-width:260px;white-space:pre-line}
+.st [hidden]{display:none!important}
+.st .when{font-size:14px;color:var(--sub);margin:-12px 0 14px}
+.st [aria-busy]{opacity:.45}
+.st #forget{font:500 14px var(--sans);min-height:44px;margin-top:10px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);cursor:pointer}
+.lock[hidden]{display:none}
+.lock .kmsg{color:#A63F26;font-size:15px;margin-top:10px}
+.lock .kmsg:empty{display:none}
+.lock button:disabled{opacity:.6}
+.lock{max-width:460px;margin:56px auto;padding:0 24px;text-align:center}
+.lock .box{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:32px 28px;margin-top:24px;text-align:left;line-height:1.6}
+.lock h1{font-family:var(--serif);font-size:30px;line-height:1.35;margin:0 0 8px}
+.lock p{margin:0;color:var(--sub);font-size:16px}
+.lock label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.lock input{width:100%;height:46px;font:16px var(--sans);border:1px solid var(--gut);border-radius:var(--r);padding:0 12px;background:#fff;color:var(--ink)}
+.lock button{margin-top:12px;width:100%;min-height:46px;border:0;border-radius:var(--r);background:#00807A;color:#fff;font:700 16px var(--sans);cursor:pointer}
+@media(max-width:760px){
+.st{padding:24px 16px 40px}.st h1{font-size:30px}.st section{padding:20px 16px}
+.st .kpi{grid-template-columns:1fr 1fr}.st .kpi div{padding:14px 16px}.st .kpi div:nth-child(3){border-left:0}.st .kpi div:nth-child(n+3){border-top:1px solid var(--line)}.st .kpi b{font-size:31px}
+.st .three,.st .two{grid-template-columns:minmax(0,1fr);gap:26px}.st .stp{grid-template-columns:1fr 1fr;gap:22px 14px}
+.st .book,.st .roman{gap:4px}.st .roman b{display:none}.st .roman s{display:inline}.st .book{height:190px}.st .say{font-size:19px}.st .plot,.st .book,.st .x,.st .roman{margin-left:28px}
+.st .seg button{padding:0 12px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><div class="in"><a class="brand" href="index.html"><svg class="logo" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="64" width="84" height="28" rx="6" fill="#2F6E6A"/><rect x="21" y="36" width="58" height="25" rx="6" fill="#E9876F"/><rect x="35" y="8" width="30" height="25" rx="6" fill="#9DBFE6"/></svg><span>손으로 배우는 인공지능</span></a>
 <nav aria-label="사이트"><a href="front/toc.html">목차</a><a href="https://mlfundamentals.github.io/making-ai/">실습자료</a></nav></div></header>
-<main id="main" class="stats" style="max-width:860px;margin:0 auto;padding:32px 24px 60px"><div id="stats" data-code="making-ai"><h1>독자 현황</h1><p class="lead">이 웹북을 몇 명이 어디까지 읽었는지 보여 줍니다. 숫자는 GoatCounter가 세고, 최대 4시간마다 새로 반영됩니다.</p><p id="msg"></p><div class="big"><div><b id="total">…</b><span>웹북 전체 방문자</span></div><div><b id="home">…</b><span>첫 화면 방문자</span></div></div><h2>장별 읽기</h2><p class="key"><i style="background:#2F6E6A"></i>첫 절<i style="background:#E9876F"></i>마지막 절 · 장을 누르면 절별 숫자가 보입니다.</p><details class="ch" data-first="ch1/1.html" data-last="ch1/6.html"><summary><div class="row"><span class="nm">I. 직접 만들기 위한 준비</span><span class="bars"><span class="bar"></span><span class="bar end"></span></span><span class="num">…</span></div></summary><ul class="secs"><li data-p="ch1/1.html"><span>1. 컴퓨터 프로그래밍이란</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/2.html"><span>2. 컴퓨터 언어란</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/3.html"><span>3. 실습환경 구성</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/4-1.html"><span>4-1. 프로그래밍 언어, 파이썬</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/4-2.html"><span>4-2. 기본 입출력과 변수 다루기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/4-3.html"><span>4-3. 데이터 처리와 기본 자료형</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/4-4.html"><span>4-4. 제어문으로 데이터 다루기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/4-5.html"><span>4-5. 함수로 만드는 나만의 도구</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/5-1.html"><span>5-1. 라이브러리란</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/5-2.html"><span>5-2. NumPy 기초</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/5-3.html"><span>5-3. Pandas 기초</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/5-4.html"><span>5-4. 시각화로 데이터 읽기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch1/6.html"><span>6. 생성형 AI로 프로그래밍하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li></ul></details><details class="ch" data-first="ch2/1.html" data-last="ch2/3.html"><summary><div class="row"><span class="nm">II. 데이터와 인공지능</span><span class="bars"><span class="bar"></span><span class="bar end"></span></span><span class="num">…</span></div></summary><ul class="secs"><li data-p="ch2/1.html"><span>1. 유형별 실제 데이터 열어보기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch2/2.html"><span>2. 데이터 분석·활용의 절차 체험해보기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch2/2-1.html"><span>2-1. 데이터 활용 주제 정하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch2/2-2.html"><span>2-2. 필요 데이터 수집하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch2/2-3.html"><span>2-3. 데이터 정제하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch2/2-4.html"><span>2-4. 데이터 가공하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch2/2-5.html"><span>2-5. 모델 설계하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch2/2-6.html"><span>2-6. 모델 적용하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch2/3.html"><span>3. 머신러닝과 다차원 데이터</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li></ul></details><details class="ch" data-first="ch3/1.html" data-last="ch3/10.html"><summary><div class="row"><span class="nm">III. 인공지능 프로그래밍 기초 - 머신러닝</span><span class="bars"><span class="bar"></span><span class="bar end"></span></span><span class="num">…</span></div></summary><ul class="secs"><li data-p="ch3/1.html"><span>1. 인공지능 프로그래밍의 개념</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch3/2.html"><span>2. 사과값 예측하기 - 선형회귀</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch3/3.html"><span>3. 고혈압 발병 예측하기 - 변수가 3개인 다중 선형회귀</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch3/4.html"><span>4. 고혈압 발병 예측하기 - 변수가 꽤 많은 다중 선형회귀</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch3/5.html"><span>5. 쇼핑몰 회원의 상품 구매 예측하기 - 이진분류</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch3/6.html"><span>6. 붓꽃 분류하기 - 다중분류</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch3/7.html"><span>7. MNIST 데이터셋 살펴보기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch3/8.html"><span>8. MNIST 이미지 분류하기 - 다중분류</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch3/9.html"><span>9. 학습이 완료된 모델의 가중치 예시</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch3/10.html"><span>10. 모델 성능을 제대로 평가하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li></ul></details><details class="ch" data-first="ch4/1.html" data-last="ch4/end.html"><summary><div class="row"><span class="nm">IV. 딥러닝 실습</span><span class="bars"><span class="bar"></span><span class="bar end"></span></span><span class="num">…</span></div></summary><ul class="secs"><li data-p="ch4/1.html"><span>1. 퍼셉트론 구현 - AND 연산, OR 연산</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch4/2.html"><span>2. 퍼셉트론의 한계 - XOR 연산</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch4/3.html"><span>3. 다층 퍼셉트론 구현하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch4/4.html"><span>4. DNN 모델로 MNIST 이미지 분류하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch4/5.html"><span>5. CNN 모델로 MNIST 이미지 분류하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch4/6.html"><span>6. RNN 모델로 다음 글자 예측하기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch4/end.html"><span>기초편을 마무리하며</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li></ul></details><details class="ch" data-first="ch5/1.html" data-last="ch5/5.html"><summary><div class="row"><span class="nm">V. 강화학습</span><span class="bars"><span class="bar"></span><span class="bar end"></span></span><span class="num">…</span></div></summary><ul class="secs"><li data-p="ch5/1.html"><span>1. Frozen Lake 게임 만들기 - 랜덤 액션</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch5/2.html"><span>2. Q-learning : Q-table이란</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch5/3.html"><span>3. Q-learning : 이용과 탐험의 조화(ε-greedy)</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch5/4.html"><span>4. Q-learning : 할인율(γ)과 학습률(α)</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch5/5.html"><span>5. DQN, 보상 설계</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li></ul></details><details class="ch" data-first="ch6/1.html" data-last="ch6/13.html"><summary><div class="row"><span class="nm">VI. 대규모 언어모델</span><span class="bars"><span class="bar"></span><span class="bar end"></span></span><span class="num">…</span></div></summary><ul class="secs"><li data-p="ch6/1.html"><span>1. 자연어 처리의 첫 단계 - 텍스트 전처리</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/2.html"><span>2. 자연어 처리 예제 - 문서분류</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/3.html"><span>3. 워드 임베딩 만들어보기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/4.html"><span>4. 전이학습 실습 - 동물 사진 분류 모델의 성능 비교</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/5.html"><span>5. 전이학습 실습 - 사전학습된 워드 임베딩의 활용</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/6.html"><span>6. 미니 언어모델 만들어보기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/7.html"><span>7. 간단 인코더-디코더 모델 구현 실습</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/8.html"><span>8. 어텐션을 적용한 인코더-디코더 모델 체험</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/9.html"><span>9. 트랜스포머 기반 모델 체험</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/10.html"><span>10. 사전학습된 LLM - BERT 이용 실습</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/11.html"><span>11. 사전학습된 LLM - GPT 이용 실습</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/12.html"><span>12. 데이터가 중요하다 - 대규모 언어모델이 가진 강점</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch6/13.html"><span>13. 대규모 언어모델의 한계 - 할루시네이션</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li></ul></details><details class="ch" data-first="ch7/1.html" data-last="ch7/3.html"><summary><div class="row"><span class="nm">VII. 생성형 AI</span><span class="bars"><span class="bar"></span><span class="bar end"></span></span><span class="num">…</span></div></summary><ul class="secs"><li data-p="ch7/1.html"><span>1. 생성형 AI란</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch7/2.html"><span>2. 인공지능이 그림을 그려요! 이미지 생성 AI - Diffusion 모델</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch7/3.html"><span>3. 작곡가 AI, 아나운서 AI - 음악/음성 생성 모델</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li></ul></details><details class="ch" data-first="ch8/1.html" data-last="ch8/3.html"><summary><div class="row"><span class="nm">VIII. 멀티모달 AI</span><span class="bars"><span class="bar"></span><span class="bar end"></span></span><span class="num">…</span></div></summary><ul class="secs"><li data-p="ch8/1.html"><span>1. 멀티모달 AI란</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch8/2.html"><span>2. 그림을 보고 AI가 설명해요! : 시각-언어 모델</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch8/3.html"><span>3. 비디오 자막 생성기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li></ul></details><details class="ch" data-first="ch9/1.html" data-last="ch9/5.html"><summary><div class="row"><span class="nm">IX. 기술, 그리고 사람</span><span class="bars"><span class="bar"></span><span class="bar end"></span></span><span class="num">…</span></div></summary><ul class="secs"><li data-p="ch9/1.html"><span>1. 혁신의 꽃 - 데이터 임베딩과 트랜스포머</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch9/2.html"><span>2. AI 기술의 취약점 - 설명이 곤란해</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch9/3.html"><span>3. AI 기술의 취약점 - 데이터의 한계가 AI의 한계</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch9/4.html"><span>4. 지능 여부를 판단하는 기준</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="ch9/5.html"><span>5. AI의 능력, 어디까지 확장될까?</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li></ul></details><h2>앞부분</h2><ul class="secs front" style="border-top:0"><li data-p="front/preface.html"><span>머리말</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="front/about.html"><span>이 책은…</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="front/toc.html"><span>목차</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="front/intro.html"><span>들어가기</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="front/part2.html"><span>2부를 열며</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li><li data-p="front/info.html"><span>책 정보</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li></ul><p class="note">날짜별 추이, 어디서 들어왔는지, 나라와 기기는 <a href="https://making-ai.goatcounter.com/">GoatCounter 관리 화면</a>에서 볼 수 있습니다.</p></div></main><script>
-(function(){
-var CODE=document.getElementById('stats').dataset.code;
-var BASE=location.pathname.replace(/stats\.html$/,'');
-var cache={};
-function get(p){ // p: BASE 뒤의 경로. 'TOTAL'은 사이트 전체
-  if(cache[p]) return cache[p];
-  var path = p==='TOTAL' ? 'TOTAL' : BASE+p;
-  cache[p]=fetch('https://'+CODE+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json')
-    .then(function(r){ if(r.status===404) return 0; if(!r.ok) throw new Error(r.status);
-      return r.json().then(function(j){ return parseInt(String(j.count).replace(/[^0-9]/g,''),10)||0; }); })
-    // 아직 아무도 안 본 페이지는 GoatCounter가 CORS 머리글 없이 404를 돌려줘 브라우저가 요청을 막는다 → 0으로 본다.
-    // 사이트 전체(TOTAL)가 막히면 설정이 꺼졌거나 차단된 것이니 안내를 띄운다.
-    .catch(function(err){ if(p==='TOTAL') throw err; return 0; });
-  return cache[p];
+<div id="main">
+<main class="st" id="st" hidden>
+<div class="head"><h1>독자 현황</h1><div class="seg" id="per" role="group" aria-label="기간"><button data-p="7">7일</button><button data-p="30">30일</button><button data-p="90">90일</button><button data-p="0">전체</button></div></div>
+<p class="when" id="when" role="status"></p>
+<div id="all">
+<p class="say" id="say"></p>
+<div class="kpi" id="kpi"></div>
+<section><div class="shead"><div><h2>추이</h2><p class="sub">언제 많이 왔나. 강의나 홍보를 한 날과 견주어 보세요.</p></div><div class="seg" id="unit" role="group" aria-label="묶는 단위"><button data-u="day">날짜별</button><button data-u="week">주별</button></div></div>
+<div class="plot" id="plot"></div><div class="x" id="px"></div></section>
+<section><h2>유입</h2><p class="sub">어디서, 어떤 기기로 왔나.</p>
+<div class="three"><div><h3>들어온 곳</h3><div id="refs"></div></div><div><h3>나라</h3><div id="loc"></div></div><div><h3>기기</h3><div id="dev"></div></div></div></section>
+<section><h2>읽기</h2><p class="sub">I장부터 IX장까지 절 68개를 차례로 늘어놓았습니다. 막대가 높을수록 많이 연 절입니다.</p>
+<p class="key"><span><i style="background:var(--teal)"></i>끝까지 내려 읽음</span><span><i style="background:var(--sky)"></i>열었지만 끝까지는 안 감</span><span><i style="background:var(--coral);clip-path:polygon(50% 10%,100% 90%,0 90%)"></i>많이 멈추는 절</span></p>
+<div class="book" id="book"></div><div class="roman" id="roman"></div>
+<div class="two"><div><h3>많이 멈추는 절</h3><ol class="cuts" id="cuts"></ol></div><div><h3>장의 첫 절에 견준 마지막 절</h3><div id="chs"></div></div></div>
+<details><summary>절마다 숫자 보기</summary><div class="tw" id="tbl"></div></details></section>
+<section><h2>실습</h2><p class="sub">읽는 데서 그치지 않고 직접 해 보았나.</p><div class="stp" id="steps"></div>
+<div class="two"><div><h3>코드를 많이 복사한 절</h3><div id="topc"></div></div><div><h3>실습자료실에서 연 폴더</h3><div id="fold"></div></div></div></section>
+</div>
+<div class="how"><b>세는 방법</b><ul><li>‘방문’은 한 기기에서 8시간 안에 본 것을 하나로 묶어 셉니다. 다음 날 다시 오면 새 방문입니다.</li><li>누가 읽었는지, 나이나 직업, 같은 사람이 다시 왔는지는 알 수 없습니다. 광고 차단기를 쓰는 독자는 빠질 수 있습니다.</li><li>‘끝까지 읽음’은 절을 15초 넘게 열어 두고 맨 아래까지 내렸을 때 셉니다.</li><li>‘많이 멈추는 절’은 다음 절을 연 방문이 얼마나 적은지로 셉니다. 검색으로 한 절만 보고 간 독자도 들어갑니다.</li><li><span id="since"></span>부터 센 숫자입니다. 그 전 기록은 <a href="https://making-ai.goatcounter.com/">GoatCounter 관리 화면</a>에 있습니다.</li></ul><p><button type="button" id="forget">이 기기에서 열쇠 지우기</button></p></div>
+<div id="tip" hidden></div>
+</main>
+<main class="lock" id="lock"><h1>저자가 보는 페이지입니다</h1><p>책은 <a href="index.html">첫 화면</a>에서 읽을 수 있습니다.</p>
+<form class="box" id="kform"><label for="k">조회용 열쇠</label><input id="k" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="open">열기</button>
+<p class="kmsg" id="kmsg" role="alert"></p></form></main>
+</div>
+<script>(function(){
+var CONF={"code":"making-ai","since":"2026-12-26T07:00:00Z","base":"/making-ai/book/"};
+var BOOK=[["I. 직접 만들기 위한 준비",[["ch1/1","1. 컴퓨터 프로그래밍이란",0,0],["ch1/2","2. 컴퓨터 언어란",0,0],["ch1/3","3. 실습환경 구성",0,0],["ch1/4-1","4-1. 프로그래밍 언어, 파이썬",0,0],["ch1/4-2","4-2. 기본 입출력과 변수 다루기",1,1],["ch1/4-3","4-3. 데이터 처리와 기본 자료형",1,1],["ch1/4-4","4-4. 제어문으로 데이터 다루기",1,1],["ch1/4-5","4-5. 함수로 만드는 나만의 도구",1,1],["ch1/5-1","5-1. 라이브러리란",0,0],["ch1/5-2","5-2. NumPy 기초",1,1],["ch1/5-3","5-3. Pandas 기초",1,1],["ch1/5-4","5-4. 시각화로 데이터 읽기",1,1],["ch1/6","6. 생성형 AI로 프로그래밍하기",1,0]]],["II. 데이터와 인공지능",[["ch2/1","1. 유형별 실제 데이터 열어보기",0,0],["ch2/2","2. 데이터 분석·활용의 절차 체험해보기",0,0],["ch2/2-1","2-1. 데이터 활용 주제 정하기",0,0],["ch2/2-2","2-2. 필요 데이터 수집하기",0,0],["ch2/2-3","2-3. 데이터 정제하기",0,0],["ch2/2-4","2-4. 데이터 가공하기",0,0],["ch2/2-5","2-5. 모델 설계하기",0,0],["ch2/2-6","2-6. 모델 적용하기",0,0],["ch2/3","3. 머신러닝과 다차원 데이터",1,1]]],["III. 인공지능 프로그래밍 기초 - 머신러닝",[["ch3/1","1. 인공지능 프로그래밍의 개념",0,0],["ch3/2","2. 사과값 예측하기 - 선형회귀",1,1],["ch3/3","3. 고혈압 발병 예측하기 - 변수가 3개인 다중 선형회귀",1,1],["ch3/4","4. 고혈압 발병 예측하기 - 변수가 꽤 많은 다중 선형회귀",1,1],["ch3/5","5. 쇼핑몰 회원의 상품 구매 예측하기 - 이진분류",1,1],["ch3/6","6. 붓꽃 분류하기 - 다중분류",1,1],["ch3/7","7. MNIST 데이터셋 살펴보기",0,0],["ch3/8","8. MNIST 이미지 분류하기 - 다중분류",1,1],["ch3/9","9. 학습이 완료된 모델의 가중치 예시",0,0],["ch3/10","10. 모델 성능을 제대로 평가하기",1,1]]],["IV. 딥러닝 실습",[["ch4/1","1. 퍼셉트론 구현 - AND 연산, OR 연산",1,1],["ch4/2","2. 퍼셉트론의 한계 - XOR 연산",0,0],["ch4/3","3. 다층 퍼셉트론 구현하기",1,1],["ch4/4","4. DNN 모델로 MNIST 이미지 분류하기",1,1],["ch4/5","5. CNN 모델로 MNIST 이미지 분류하기",1,1],["ch4/6","6. RNN 모델로 다음 글자 예측하기",1,1],["ch4/end","기초편을 마무리하며",0,0]]],["V. 강화학습",[["ch5/1","1. Frozen Lake 게임 만들기 - 랜덤 액션",1,1],["ch5/2","2. Q-learning : Q-table이란",1,1],["ch5/3","3. Q-learning : 이용과 탐험의 조화(ε-greedy)",1,1],["ch5/4","4. Q-learning : 할인율(γ)과 학습률(α)",1,1],["ch5/5","5. DQN, 보상 설계",0,0]]],["VI. 대규모 언어모델",[["ch6/1","1. 자연어 처리의 첫 단계 - 텍스트 전처리",1,1],["ch6/2","2. 자연어 처리 예제 - 문서분류",1,1],["ch6/3","3. 워드 임베딩 만들어보기",1,1],["ch6/4","4. 전이학습 실습 - 동물 사진 분류 모델의 성능 비교",1,1],["ch6/5","5. 전이학습 실습 - 사전학습된 워드 임베딩의 활용",1,1],["ch6/6","6. 미니 언어모델 만들어보기",1,1],["ch6/7","7. 간단 인코더-디코더 모델 구현 실습",1,1],["ch6/8","8. 어텐션을 적용한 인코더-디코더 모델 체험",0,1],["ch6/9","9. 트랜스포머 기반 모델 체험",1,1],["ch6/10","10. 사전학습된 LLM - BERT 이용 실습",1,1],["ch6/11","11. 사전학습된 LLM - GPT 이용 실습",1,1],["ch6/12","12. 데이터가 중요하다 - 대규모 언어모델이 가진 강점",0,0],["ch6/13","13. 대규모 언어모델의 한계 - 할루시네이션",0,0]]],["VII. 생성형 AI",[["ch7/1","1. 생성형 AI란",1,1],["ch7/2","2. 인공지능이 그림을 그려요! 이미지 생성 AI - Diffusion 모델",1,1],["ch7/3","3. 작곡가 AI, 아나운서 AI - 음악/음성 생성 모델",1,1]]],["VIII. 멀티모달 AI",[["ch8/1","1. 멀티모달 AI란",0,0],["ch8/2","2. 그림을 보고 AI가 설명해요! : 시각-언어 모델",1,1],["ch8/3","3. 비디오 자막 생성기",1,1]]],["IX. 기술, 그리고 사람",[["ch9/1","1. 혁신의 꽃 - 데이터 임베딩과 트랜스포머",0,0],["ch9/2","2. AI 기술의 취약점 - 설명이 곤란해",0,0],["ch9/3","3. AI 기술의 취약점 - 데이터의 한계가 AI의 한계",1,1],["ch9/4","4. 지능 여부를 판단하는 기준",0,0],["ch9/5","5. AI의 능력, 어디까지 확장될까?",0,0]]]];
+/* 독자 현황 그리기(숫자를 가져오는 일은 live.js). draw(D)가 화면 전체를 그린다.
+   D = {days:[{d:Date,v}], prev:{visits,opens,ends,copy}|null, visits, opens, ends, vCopy, vLab, vFolder,
+        refs:[[이름,수]], loc:[[이름,수]], dev:[[이름,수]], folders:[코드,데이터],
+        secs:{'ch1/1':{open,end,copy,lab}}, period} */
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
+var n=function(x){return Math.round(x).toLocaleString('ko-KR')};
+var pct=function(a,b){return b?Math.round(a/b*100):0};
+var md=function(d){return (d.getMonth()+1)+'월 '+d.getDate()+'일'};
+var DOW='일월화수목금토', unit='day', cur=null;
+var ROM=function(ch){return ch[0].split('. ')[0]};
+var label=function(s){return s[1]};
+function nice(m){ if(m<=4) return 4; var p=Math.pow(10,Math.floor(Math.log10(m))),k=m/p; return (k<=1?1:k<=2?2:k<=4?4:k<=6?6:k<=8?8:10)*p; }
+function grid(top){ return [1,.5].map(function(f){return '<span class="g" style="bottom:'+f*100+'%"><i>'+n(top*f)+'</i></span>'}).join(''); }
+function hb(rows,sum,mx){ var m=mx||Math.max.apply(null,rows.map(function(r){return r[1]}).concat([1]));
+  return rows.map(function(r){return '<div class="hb"><span>'+esc(r[0])+(r[2]?' <small>'+esc(r[2])+'</small>':'')+'</span><b>'+n(r[1])+(sum?' <small>'+pct(r[1],sum)+'%</small>':'')+'</b><i style="--w:'+(r[1]/m*100)+'%"></i></div>'}).join('')||'<p class="sub">아직 없습니다.</p>'; }
+function diff(a,b,pt){ if(b==null) return '앞 기간 숫자 없음'; var x=pt?a-b:(b?Math.round((a-b)/b*100):0);
+  if(!pt&&!b) return '앞 기간 숫자 없음'; return '앞 기간보다 '+(x===0?'변화 없음':Math.abs(x)+(pt?'%p':'%')+(x>0?' 늘었어요':' 줄었어요')); }
+function trend(){
+  if(!cur) return; var L=cur.days.map(function(x){return {t:md(x.d)+' ('+DOW[x.d.getDay()]+')',s:md(x.d),v:x.v}});
+  if(unit==='week'){ var W=[]; for(var i=cur.days.length;i>0;i-=7){ var a=cur.days.slice(Math.max(0,i-7),i);
+      W.unshift({t:md(a[0].d)+'부터 '+md(a[a.length-1].d)+'까지'+(a.length<7?' ('+a.length+'일)':''),s:md(a[0].d),v:a.reduce(function(p,q){return p+q.v},0)}); } L=W; }
+  var mx=Math.max.apply(null,L.map(function(x){return x.v})),top=nice(mx),done=false;
+  $('plot').innerHTML=grid(top)+L.map(function(x){ var pk=x.v===mx&&mx>0&&!done; if(pk) done=true; var h=x.v/top*100;
+    return '<div class="c" tabindex="0" data-t="'+esc(x.t+'\n방문 '+n(x.v))+'"><u style="height:'+h+'%"></u>'+(pk?'<em style="bottom:calc('+h+'% + 6px)">'+n(x.v)+'</em>':'')+'</div>'}).join('');
+  var k=[0,Math.floor((L.length-1)/2),L.length-1].filter(function(v,i,a){return a.indexOf(v)===i});
+  $('px').innerHTML=k.map(function(i){return '<span>'+L[i].s+'</span>'}).join('');
+  [].forEach.call($('unit').children,function(b){b.setAttribute('aria-pressed',b.dataset.u===unit)});
 }
-function fmt(n){ return n.toLocaleString('ko-KR'); }
-function bar(el,n,max){ el.style.width=(max? Math.max(1,Math.round(n/max*100)):1)+'%'; }
-var failed=false;
-function fail(){ if(failed) return; failed=true;
-  document.getElementById('msg').innerHTML='<span class="err">숫자를 불러오지 못했습니다. GoatCounter 설정에서 \u2018Allow adding visitor counts on your website\u2019가 켜져 있는지, 광고 차단기가 goatcounter.com을 막고 있지 않은지 확인해 주세요.</span>'; }
-// 한꺼번에 너무 많이 묻지 않도록 네 개씩
-var q=[],run=0;
-function sched(p){ return new Promise(function(ok,no){ q.push([p,ok,no]); pump(); }); }
-function pump(){ while(run<4&&q.length){ var t=q.shift(); run++; get(t[0]).then(t[1],t[2]).finally(function(){run--;pump();}); } }
-
-sched('TOTAL').then(function(n){ document.getElementById('total').textContent=fmt(n); }, fail);
-sched('').then(function(n){ document.getElementById('home').textContent=fmt(n); }, fail);
-
-// 앞부분
-var fr=[].slice.call(document.querySelectorAll('.front li'));
-Promise.all(fr.map(function(li){ return sched(li.dataset.p); })).then(function(ns){
-  var max=Math.max.apply(null,ns.concat([1]));
-  fr.forEach(function(li,i){ li.querySelector('.n').textContent=fmt(ns[i]); bar(li.querySelector('.bar'),ns[i],max); });
-}, fail);
-
-// 장: 첫 절과 마지막 절
-var chs=[].slice.call(document.querySelectorAll('details.ch'));
-Promise.all(chs.map(function(d){ return Promise.all([sched(d.dataset.first),sched(d.dataset.last)]); })).then(function(rs){
-  var max=1; rs.forEach(function(r){ max=Math.max(max,r[0],r[1]); });
-  chs.forEach(function(d,i){ var a=rs[i][0], b=rs[i][1];
-    bar(d.querySelector('.bar'),a,max); bar(d.querySelector('.bar.end'),b,max);
-    d.querySelector('.num').textContent='첫 절 '+fmt(a)+'명 · 마지막 절 '+fmt(b)+'명'+(a? ' · 끝까지 '+Math.round(b/a*100)+'%':''); });
-  window.STATS_MAX=max;
-}, fail);
-
-// 장을 펼치면 절별 숫자
-chs.forEach(function(d){ d.addEventListener('toggle',function(){
-  if(!d.open||d.dataset.done) return; d.dataset.done='1';
-  var lis=[].slice.call(d.querySelectorAll('.secs li'));
-  Promise.all(lis.map(function(li){ return sched(li.dataset.p); })).then(function(ns){
-    var max=Math.max.apply(null,ns.concat([1]));
-    lis.forEach(function(li,i){ li.querySelector('.n').textContent=fmt(ns[i]); bar(li.querySelector('.bar'),ns[i],max); });
-  }, fail);
-}); });
+function cutsOf(D){ var r=[]; BOOK.forEach(function(ch){ ch[1].forEach(function(s,i){ var nx=ch[1][i+1]; if(!nx) return;
+    var a=D.secs[s[0]].open,b=D.secs[nx[0]].open; if(a>=10&&b<a) r.push({ch:ch,s:s,nx:nx,a:a,b:b,p:(a-b)/a}); }); });
+  return r.sort(function(x,y){return y.p-x.p}).slice(0,5); }
+function draw(D){ cur=D; var P=D.prev;
+  if(D.days.length<14) unit='day'; $('unit').hidden=D.days.length<14; if(D.days.length>60) unit='week';
+  $('say').textContent=!D.visits?D.period+' 아직 센 방문이 없습니다.':D.period+' '+n(D.visits)+'번 찾아왔고, 그중 '+n(D.vCopy)+'번은 코드를 복사해 갔어요.';
+  $('kpi').innerHTML=[['방문',n(D.visits),diff(D.visits,P&&P.visits)],
+    ['한 번에 읽은 절',(D.visits?D.opens/D.visits:0).toFixed(1)+'절',P&&P.visits?'앞 기간에는 '+(P.opens/P.visits).toFixed(1)+'절':'앞 기간 숫자 없음'],
+    ['끝까지 읽은 비율',pct(D.ends,D.opens)+'%',diff(pct(D.ends,D.opens),P&&pct(P.ends,P.opens),1)],
+    ['코드를 복사한 방문',pct(D.vCopy,D.visits)+'%',diff(pct(D.vCopy,D.visits),P&&pct(P.vCopy,P.visits),1)]]
+    .map(function(k){return '<div><span>'+k[0]+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>'}).join('');
+  trend();
+  $('refs').innerHTML=hb(D.refs,D.visits); $('loc').innerHTML=hb(D.loc,D.visits); $('dev').innerHTML=hb(D.dev,D.visits);
+  // 읽기: 책 전체를 한 줄로
+  var cuts=cutsOf(D),cutKey={}; cuts.forEach(function(c){cutKey[c.s[0]]=1});
+  var mx=0; BOOK.forEach(function(ch){ch[1].forEach(function(s){mx=Math.max(mx,D.secs[s[0]].open)})}); var top=nice(mx);
+  $('book').innerHTML=grid(top)+BOOK.map(function(ch){ return '<div class="ch" style="flex:'+ch[1].length+' 1 0">'+ch[1].map(function(s){ var q=D.secs[s[0]];
+      return '<div class="c'+(cutKey[s[0]]?' cut':'')+'" tabindex="0" data-t="'+esc(ROM(ch)+'-'+label(s)+'\n연 방문 '+n(q.open)+' · 끝까지 '+n(q.end)+' ('+pct(q.end,q.open)+'%)')+'">'
+        +'<u class="s" style="bottom:'+q.end/top*100+'%;height:'+(q.open-q.end)/top*100+'%"></u><u style="height:'+q.end/top*100+'%"></u></div>'}).join('')+'</div>'}).join('');
+  $('roman').innerHTML=BOOK.map(function(ch,i){return '<span style="flex:'+ch[1].length+' 1 0"><b>'+ROM(ch)+'</b><s>'+(i+1)+'</s></span>'}).join('');
+  $('cuts').innerHTML=cuts.map(function(c){return '<li><span>'+esc(ROM(c.ch)+'-'+label(c.s))+'</span><b>'+Math.round(c.p*100)+'% 줄어듦</b><small>'+n(c.a)+'번 열렸고, 다음 절은 '+n(c.b)+'번</small></li>'}).join('')||'<li>아직 판단할 만큼 모이지 않았습니다.</li>';
+  $('chs').innerHTML=hb(BOOK.map(function(ch){ var f=D.secs[ch[1][0][0]].open,l=D.secs[ch[1][ch[1].length-1][0]].open; return [ch[0],f?Math.min(100,pct(l,f)):0]; }),0,100).replace(/<\/b>/g,'%</b>');
+  $('tbl').innerHTML='<table><thead><tr><th>절</th><th>연 방문</th><th>끝까지</th><th>코드 복사</th><th>자료실로</th></tr></thead><tbody>'+BOOK.map(function(ch){
+    return '<tr class="chr"><td colspan="5">'+esc(ch[0])+'</td></tr>'+ch[1].map(function(s){var q=D.secs[s[0]];
+      return '<tr><td>'+esc(label(s))+'</td><td>'+n(q.open)+'</td><td>'+pct(q.end,q.open)+'%</td><td>'+(s[2]?n(q.copy):'')+'</td><td>'+(s[3]?n(q.lab):'')+'</td></tr>'}).join('')}).join('')+'</tbody></table>';
+  // 실습
+  $('steps').innerHTML=[['웹판 방문',D.visits],['코드를 복사한 방문',D.vCopy],['실습자료실로 간 방문',D.vLab],['실습 폴더를 연 방문',D.vFolder]]
+    .map(function(k,i){return '<div style="--w:'+Math.min(100,pct(k[1],D.visits))+'%"><b>'+n(k[1])+'</b><span>'+k[0]+'</span>'+(i===3?'<small>자료실로 바로 온 독자 포함</small>':i?'<small>방문의 '+pct(k[1],D.visits)+'%</small>':'')+'</div>'}).join('');
+  var all=[]; BOOK.forEach(function(ch){ch[1].forEach(function(s){all.push([ROM(ch)+'-'+label(s),D.secs[s[0]]])})});
+  $('topc').innerHTML=hb(all.map(function(a){return [a[0],a[1].copy]}).sort(function(a,b){return b[1]-a[1]}).slice(0,6).filter(function(a){return a[1]>0}));
+  $('fold').innerHTML=hb([['실습코드 폴더',D.folders[0]],['실습데이터 폴더',D.folders[1]]]);
+}
+/* 말풍선: 마우스를 올리거나, 누르거나, 탭으로 옮기면 */
+(function(){ var t=$('tip');
+  function show(e){ var c=e.target.closest&&e.target.closest('[data-t]'); if(!c){t.hidden=true;return}
+    t.textContent=c.dataset.t; t.hidden=false; var r=c.getBoundingClientRect(),w=t.offsetWidth,h=t.offsetHeight;
+    var x=e.clientX||r.left+r.width/2, y=e.clientY||r.top+r.height/2;
+    t.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+'px'; t.style.top=Math.max(8,y-h-14)+'px'; }
+  ['pointermove','pointerdown','focusin'].forEach(function(k){document.addEventListener(k,show)});
+  document.addEventListener('scroll',function(){t.hidden=true},true);
+  $('unit').onclick=function(e){ if(e.target.dataset.u){unit=e.target.dataset.u;trend()} };
 })();
-</script>
+
+/* GoatCounter에서 숫자를 가져온다. 열쇠(API 키)는 이 기기의 브라우저에만 두고, 통계를 읽을 때 GoatCounter로만 보낸다. */
+var API='https://'+CONF.code+'.goatcounter.com/api/v0/stats/', KEY='gc-read-key', SINCE=new Date(CONF.since), cache={}, turn=0, want=30;
+function getKey(){ try{return localStorage.getItem(KEY)||''}catch(e){return ''} }
+function setKey(v){ try{ v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY); return true }catch(e){ return false } }
+var key=getKey(), last=0;
+function wait(ms){ return new Promise(function(ok){setTimeout(ok,ms)}); }
+/* 1초에 네 번까지만 받아 준다. 브라우저의 사전 확인도 한 번으로 세므로 0.55초씩 띄운다. */
+var line=Promise.resolve();
+function api(path,q){
+  var p=line.then(function(){ return one(path,q,0); });
+  line=p.catch(function(){});
+  return p;
+}
+async function one(path,q,n){
+  await wait(Math.max(0,last+550-Date.now())); last=Date.now();
+  var u=API+path+'?'+Object.keys(q).map(function(k){return k+'='+encodeURIComponent(q[k])}).join('&'), r;
+  try{ r=await fetch(u,{headers:{Authorization:'Bearer '+key},cache:'no-store',referrerPolicy:'no-referrer'}); }
+  catch(e){ if(n<1){ await wait(1200); return one(path,q,n+1); } throw {kind:'net'}; }
+  if((r.status===429||r.status>=500)&&n<4){ await wait(1500*(n+1)); return one(path,q,n+1); }
+  if(r.status===401||r.status===403) throw {kind:'key'};
+  if(!r.ok) throw {kind:'http',status:r.status};
+  return r.json();
+}
+/* 한 번에 100개까지라서, 받은 것을 빼 가며 끝까지 받는다. */
+async function hits(a,b){
+  var all={}, ids=[];
+  for(var i=0;i<12;i++){
+    var q={start:a.toISOString(),end:b.toISOString(),limit:100}; if(ids.length) q.exclude_paths=ids.join(',');
+    var j=await api('hits',q), before=ids.length;
+    (j.hits||[]).forEach(function(h){ if(ids.indexOf(h.path_id)<0){ ids.push(h.path_id); all[h.path]=h; } });
+    if(!j.more) return all;
+    if(ids.length===before) break;
+  }
+  throw {kind:'page'};
+}
+function cnt(H,p){ return H[p]?H[p].count||0:0; }
+function sum(H){
+  var S={},O=0,E=0; BOOK.forEach(function(ch){ch[1].forEach(function(s){ var o=cnt(H,CONF.base+s[0]+'.html'),e=Math.min(o,cnt(H,'end/'+s[0]));
+    S[s[0]]={open:o,end:e,copy:cnt(H,'copy/'+s[0]),lab:cnt(H,'lab/'+s[0])}; O+=o;E+=e; })});
+  return {secs:S,opens:O,ends:E,visits:cnt(H,'visit'),vCopy:cnt(H,'copy'),vLab:cnt(H,'lab'),vFolder:cnt(H,'folder'),folders:[cnt(H,'folder/code'),cnt(H,'folder/data')]};
+}
+function group(list,name,max){
+  var o={}; (list||[]).forEach(function(x){ var k=name(x); o[k]=(o[k]||0)+x.count; });
+  var r=Object.keys(o).map(function(k){return [k,o[k]]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]});
+  if(r.length>max){ var rest=r.slice(max-1).reduce(function(p,x){return p+x[1]},0); r=r.slice(0,max-1).concat([['그 밖',rest]]); }
+  return r;
+}
+var REF=[[/^$/,'주소 직접 입력, 앱'],[/^lab-page$/,'실습자료실'],[/^ai-structure$/,'구조 원리 자료 안내'],[/^inside-book$/,'책을 열어 둔 채 다시 읽음'],
+  [/^(https?:\/\/)?(m\.)?(blog|cafe)\.naver\./i,'네이버 블로그와 카페'],[/search\.naver\./i,'네이버 검색'],[/^(https?:\/\/)?([\w-]+\.)*naver\./i,'네이버'],[/^google$|(^|\.|\/)google\./i,'구글 검색'],
+  [/search\.daum\.|^(https?:\/\/)?(www\.|m\.)?daum\./i,'다음 검색'],[/(^|\.|\/)bing\.com/i,'빙 검색'],[/brunch\.co\.kr/i,'브런치'],[/yes24\.com/i,'예스24'],[/chatgpt\.com|chat\.openai\.com/i,'챗GPT'],[/claude\.ai/i,'클로드']];
+function refName(x){ var s=(x.name||'').trim(); if(/^\((unknown|no data|direct)\)$/i.test(s)) s=''; for(var i=0;i<REF.length;i++) if(REF[i][0].test(s)) return REF[i][1]; return s.replace(/^https?:\/\//,''); }
+function locName(x){ var c=String(x.id||'').slice(0,2).toUpperCase(); try{ if(/^[A-Z]{2}$/.test(c)) return new Intl.DisplayNames(['ko'],{type:'region'}).of(c) }catch(e){} return x.name&&!/unknown/i.test(x.name)?x.name:'알 수 없음'; }
+function devName(x){ var s=(x.id||'')+' '+(x.name||''); return /tablet/i.test(s)?'태블릿':/phone/i.test(s)?'휴대전화':/desktop|computer|laptop|monitor/i.test(s)?'컴퓨터':'알 수 없음'; }
+function iso(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
+async function load(days){
+  var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate()), end=new Date(Math.ceil(now/36e5)*36e5);
+  var a=days?new Date(today.getFullYear(),today.getMonth(),today.getDate()-days+1):SINCE, cut=a<SINCE; if(cut) a=SINCE;
+  if(end<=a) end=new Date(+a+36e5);
+  var H=await hits(a,end), D=sum(H), v=H.visit, by={};
+  (v&&v.stats||[]).forEach(function(s){ by[s.day]=(by[s.day]||0)+(s.daily||0); });
+  D.days=[]; for(var d=new Date(a.getFullYear(),a.getMonth(),a.getDate());d<=today;d.setDate(d.getDate()+1)) D.days.push({d:new Date(d),v:by[iso(d)]||0});
+  D.period=days&&!cut?'지난 '+days+'일 동안':md(SINCE)+'부터';
+  D.refs=[];D.loc=[];D.dev=[];D.prev=null;
+  if(v){ var q={start:a.toISOString(),end:end.toISOString(),limit:100,include_paths:v.path_id};
+    D.refs=group((await api('toprefs',q)).stats,refName,7); D.loc=group((await api('locations',q)).stats,locName,5); D.dev=group((await api('sizes',q)).stats,devName,4); }
+  if(days&&!cut){ var b=new Date(a.getFullYear(),a.getMonth(),a.getDate()-days); if(b>=SINCE) D.prev=sum(await hits(b,new Date(a-36e5))); }
+  D.at=now; return D;
+}
+var MSG={key:'열쇠가 맞지 않거나 통계를 읽을 권한이 없습니다. GoatCounter에서 ‘Read statistics’를 켠 API 키인지 확인해 주세요.',
+  net:'GoatCounter에 연결하지 못했습니다. 인터넷 연결을 확인하고, 광고 차단기를 쓰신다면 이 페이지에서는 꺼 주세요.'};
+function lock(msg){ $('st').hidden=true; $('lock').hidden=false; $('kmsg').textContent=msg||''; $('open').disabled=false; $('open').textContent='열기'; }
+async function show(days){
+  want=days; var my=++turn;
+  [].forEach.call($('per').children,function(b){b.setAttribute('aria-pressed',+b.dataset.p===days)});
+  var c=cache[days]; if(c&&Date.now()-c.at<3e5){ unit='day'; draw(c); done(c); return true; }
+  $('when').textContent='숫자를 불러오는 중입니다. 몇 초 걸립니다.'; $('all').setAttribute('aria-busy','true');
+  try{ var D=await load(days); cache[days]=D; if(my!==turn) return true; unit='day'; draw(D); done(D); return true; }
+  catch(e){ if(my!==turn) return false; $('all').removeAttribute('aria-busy');
+    if(e&&e.kind==='key'){ setKey(''); key=''; lock(MSG.key); return false; }
+    if(!(e&&e.kind)) console.error(e);
+    var m=MSG[e&&e.kind]||'숫자를 불러오지 못했습니다. 잠시 뒤에 다시 열어 주세요.'; $('when').textContent=m; if(!$('lock').hidden) lock(m); return false; }
+}
+function done(D){ $('lock').hidden=true; $('st').hidden=false; $('all').hidden=false; $('all').removeAttribute('aria-busy');
+  $('when').textContent=D.at.getHours()+'시 '+('0'+D.at.getMinutes()).slice(-2)+'분에 불러온 숫자입니다.'; }
+$('per').onclick=function(e){ if(e.target.dataset.p) show(+e.target.dataset.p) };
+$('since').textContent=SINCE.getFullYear()+'년 '+md(SINCE);
+$('kform').onsubmit=async function(e){ e.preventDefault(); var v=$('k').value.trim(); if(!v) return;
+  key=v; cache={}; $('kmsg').textContent=''; $('open').disabled=true; $('open').textContent='확인하는 중';
+  if(await show(want)){ $('k').value=''; if(!setKey(v)) $('when').textContent+=' 이 브라우저는 열쇠를 기억하지 못해 다음에 다시 넣어야 합니다.'; } };
+$('forget').onclick=function(){ setKey(''); key=''; cache={}; turn++; ['say','kpi','plot','px','refs','loc','dev','book','roman','cuts','chs','tbl','stp','topc','fold'].forEach(function(i){if($(i))$(i).textContent=''}); $('steps').textContent=''; lock('이 기기에서 열쇠를 지웠습니다.'); };
+if(key){ $('lock').hidden=true; $('st').hidden=false; $('all').hidden=true; show(30); }
+
+})();</script>
 <footer class="foot"><div class="in"><span>본문 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" rel="license">CC BY-NC-ND 4.0</a> · 코드 MIT</span><span>© 송경빈</span><a href="front/info.html">책 정보</a></div></footer>
 <script src="assets/book.js" defer></script>
 <script>(function(){var d=document.getElementById('tocd');if(!d)return;var n=d.parentNode.querySelector('nav');var m=matchMedia('(max-width:860px)');function f(){if(m.matches){d.appendChild(n)}else{d.parentNode.appendChild(n)}}f();m.addEventListener('change',f)})();</script>
