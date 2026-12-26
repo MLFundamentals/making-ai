@@ -17,6 +17,8 @@ SERIES = '『인공지능 구조 원리 교과서』 실습편'
 TITLE = '손으로 배우는 인공지능'
 # 독자 현황: GoatCounter 사이트 코드(https://<코드>.goatcounter.com 의 <코드>). 비워 두면 세지 않고 현황 페이지도 만들지 않는다.
 GC_CODE = 'making-ai'
+# 방문·끝까지 읽음·실습(assets/reader.js의 사건)을 세기 시작한 때. 현황은 이때부터의 숫자만 보여 준다.
+GC_SINCE = '2026-12-26T07:00:00Z'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900'
@@ -566,11 +568,12 @@ def toc_html(pages, current):
     return (f'<div class="toc"><p class="ch">{e(chname())}</p><details id="tocd"><summary>{r}장 차례</summary></details>'
             f'<nav aria-label="{r}장 차례"><ol>' + ''.join(items) + '</ol></nav></div>')
 
-def gc_tag():
+def gc_tag(up=''):
     """GoatCounter 세는 코드. 주소 끝의 index.html은 떼어 같은 페이지가 두 번 잡히지 않게 한다."""
     if not GC_CODE: return ''
     return ('<script>window.goatcounter={path:function(){return location.pathname.replace(/index\\.html$/,\'\')}}</script>\n'
-            f'<script data-goatcounter="https://{GC_CODE}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n')
+            f'<script data-goatcounter="https://{GC_CODE}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n'
+            f'<script src="{up}assets/reader.js" defer></script>\n')
 
 def shell(title, body, depth=1, desc='', count=True, head='', path='', index=True):
     up = '../' * depth
@@ -611,7 +614,7 @@ def shell(title, body, depth=1, desc='', count=True, head='', path='', index=Tru
 {body}
 <footer class="foot"><div class="in"><span>본문 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko" rel="license">CC BY-NC-ND 4.0</a> · 코드 MIT</span><span>© 송경빈</span><a href="{up}front/info.html">책 정보</a></div></footer>
 <script src="{up}assets/book.js" defer></script>
-{gc_tag() if count else ''}<script>(function(){{var d=document.getElementById('tocd');if(!d)return;var n=d.parentNode.querySelector('nav');var m=matchMedia('(max-width:860px)');function f(){{if(m.matches){{d.appendChild(n)}}else{{d.parentNode.appendChild(n)}}}}f();m.addEventListener('change',f)}})();</script>
+{gc_tag(up) if count else ''}<script>(function(){{var d=document.getElementById('tocd');if(!d)return;var n=d.parentNode.querySelector('nav');var m=matchMedia('(max-width:860px)');function f(){{if(m.matches){{d.appendChild(n)}}else{{d.parentNode.appendChild(n)}}}}f();m.addEventListener('change',f)}})();</script>
 </body>
 </html>
 '''
@@ -832,118 +835,24 @@ def write_pdf(chap, lead, pages):
     weasyprint.HTML(string=html, base_url=OUT + '/').write_pdf(os.path.join(ROOT, 'build', 'pdf-internal', pdfname()), optimize_images=True)
 
 # ── 독자 현황 페이지 (stats.html) ───────────────────────────────
-# GoatCounter의 공개 카운터(설정 'Allow adding visitor counts on your website')에서
-# 페이지별 방문자 수를 읽어 장별로 보여 준다. 메뉴에는 걸지 않고, 검색에도 안 잡히게 한다.
-STATS_CSS = '''<style>
-.stats h1{font-family:var(--serif);margin:0 0 6px}
-.stats .lead{color:var(--sub);margin:0 0 24px}
-.stats .big{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px}
-.stats .big div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;min-width:150px}
-.stats .big b{display:block;font-size:30px;font-family:var(--serif);line-height:1.3}
-.stats .big span{color:var(--sub);font-size:14px}
-.stats h2{font-family:var(--serif);font-size:20px;margin:30px 0 8px}
-.stats .key{font-size:14px;color:var(--sub);margin:0 0 10px}
-.stats .key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
-.stats details{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin:0 0 8px;padding:10px 14px}
-.stats summary{cursor:pointer;list-style:none}
-.stats summary::-webkit-details-marker{display:none}
-.stats .row{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:4px 14px;align-items:center}
-.stats .nm{font-weight:500}
-.stats .bars{display:grid;gap:3px}
-.stats .bar{height:10px;border-radius:2px;background:#2F6E6A;min-width:2px}
-.stats .bar.end{background:#E9876F}
-.stats .bar.one{background:#9DBFE6}
-.stats .num{font-size:14px;color:var(--sub);grid-column:1/-1}
-.stats .secs{margin:10px 0 2px;padding:0;list-style:none;border-top:1px dashed var(--line)}
-.stats .secs li{display:grid;grid-template-columns:minmax(0,1fr) 220px 60px;gap:10px;align-items:center;font-size:15px;padding:4px 0}
-.stats .secs .n{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
-.stats .front li{grid-template-columns:minmax(0,1fr) 220px 60px}
-.stats .note{font-size:14px;color:var(--sub);margin-top:28px}
-.stats .err{color:var(--acc)}
-@media(max-width:620px){.stats .row{grid-template-columns:1fr}.stats .secs li{grid-template-columns:minmax(0,1fr) 90px 50px}}
-</style>'''
-
-STATS_JS = r'''<script>
-(function(){
-var CODE=document.getElementById('stats').dataset.code;
-var BASE=location.pathname.replace(/stats\.html$/,'');
-var cache={};
-function get(p){ // p: BASE 뒤의 경로. 'TOTAL'은 사이트 전체
-  if(cache[p]) return cache[p];
-  var path = p==='TOTAL' ? 'TOTAL' : BASE+p;
-  cache[p]=fetch('https://'+CODE+'.goatcounter.com/counter/'+encodeURIComponent(path)+'.json')
-    .then(function(r){ if(r.status===404) return 0; if(!r.ok) throw new Error(r.status);
-      return r.json().then(function(j){ return parseInt(String(j.count).replace(/[^0-9]/g,''),10)||0; }); })
-    // 아직 아무도 안 본 페이지는 GoatCounter가 CORS 머리글 없이 404를 돌려줘 브라우저가 요청을 막는다 → 0으로 본다.
-    // 사이트 전체(TOTAL)가 막히면 설정이 꺼졌거나 차단된 것이니 안내를 띄운다.
-    .catch(function(err){ if(p==='TOTAL') throw err; return 0; });
-  return cache[p];
-}
-function fmt(n){ return n.toLocaleString('ko-KR'); }
-function bar(el,n,max){ el.style.width=(max? Math.max(1,Math.round(n/max*100)):1)+'%'; }
-var failed=false;
-function fail(){ if(failed) return; failed=true;
-  document.getElementById('msg').innerHTML='<span class="err">숫자를 불러오지 못했습니다. GoatCounter 설정에서 \u2018Allow adding visitor counts on your website\u2019가 켜져 있는지, 광고 차단기가 goatcounter.com을 막고 있지 않은지 확인해 주세요.</span>'; }
-// 한꺼번에 너무 많이 묻지 않도록 네 개씩
-var q=[],run=0;
-function sched(p){ return new Promise(function(ok,no){ q.push([p,ok,no]); pump(); }); }
-function pump(){ while(run<4&&q.length){ var t=q.shift(); run++; get(t[0]).then(t[1],t[2]).finally(function(){run--;pump();}); } }
-
-sched('TOTAL').then(function(n){ document.getElementById('total').textContent=fmt(n); }, fail);
-sched('').then(function(n){ document.getElementById('home').textContent=fmt(n); }, fail);
-
-// 앞부분
-var fr=[].slice.call(document.querySelectorAll('.front li'));
-Promise.all(fr.map(function(li){ return sched(li.dataset.p); })).then(function(ns){
-  var max=Math.max.apply(null,ns.concat([1]));
-  fr.forEach(function(li,i){ li.querySelector('.n').textContent=fmt(ns[i]); bar(li.querySelector('.bar'),ns[i],max); });
-}, fail);
-
-// 장: 첫 절과 마지막 절
-var chs=[].slice.call(document.querySelectorAll('details.ch'));
-Promise.all(chs.map(function(d){ return Promise.all([sched(d.dataset.first),sched(d.dataset.last)]); })).then(function(rs){
-  var max=1; rs.forEach(function(r){ max=Math.max(max,r[0],r[1]); });
-  chs.forEach(function(d,i){ var a=rs[i][0], b=rs[i][1];
-    bar(d.querySelector('.bar'),a,max); bar(d.querySelector('.bar.end'),b,max);
-    d.querySelector('.num').textContent='첫 절 '+fmt(a)+'명 · 마지막 절 '+fmt(b)+'명'+(a? ' · 끝까지 '+Math.round(b/a*100)+'%':''); });
-  window.STATS_MAX=max;
-}, fail);
-
-// 장을 펼치면 절별 숫자
-chs.forEach(function(d){ d.addEventListener('toggle',function(){
-  if(!d.open||d.dataset.done) return; d.dataset.done='1';
-  var lis=[].slice.call(d.querySelectorAll('.secs li'));
-  Promise.all(lis.map(function(li){ return sched(li.dataset.p); })).then(function(ns){
-    var max=Math.max.apply(null,ns.concat([1]));
-    lis.forEach(function(li,i){ li.querySelector('.n').textContent=fmt(ns[i]); bar(li.querySelector('.bar'),ns[i],max); });
-  }, fail);
-}); });
-})();
-</script>'''
-
+# 저자만 보는 페이지. 화면은 tools/stats/ 의 네 파일(body.html, stats.css, view.js 그리기, live.js 가져오기)로 만든다.
+# 이 페이지에는 숫자도 열쇠도 들어 있지 않다. 저자가 자기 기기에 GoatCounter의 조회용 열쇠(API 키, 'Read statistics'만)를
+# 한 번 넣으면 그 기기의 브라우저가 GoatCounter에서 직접 가져온다. 열쇠를 저장소나 소스에 적지 말 것.
 def write_stats(pages_by_ch):
     if not GC_CODE: return
-    front = [('', '첫 화면')] + [(f'front/{k}.html', t) for k, t, _ in FRONT] + [('front/part2.html', '2부를 열며'), ('front/info.html', '책 정보')]
-    front_lis = ''.join(f'<li data-p="{ea(p)}"><span>{e(t)}</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li>' for p, t in front[1:])
-    chs = []
-    for cid in ORDER:
-        ps = pages_by_ch[cid]; C = CHAPTERS[cid]
-        secs = ''.join(f'<li data-p="{cid}/{p.no}.html"><span>{"" if p.no == "end" else e(p.no) + ". "}{e(p.title)}</span><span class="bars"><span class="bar one"></span></span><span class="n">…</span></li>' for p in ps)
-        chs.append(f'<details class="ch" data-first="{cid}/{ps[0].no}.html" data-last="{cid}/{ps[-1].no}.html"><summary><div class="row">'
-                   f'<span class="nm">{C["roman"]}. {e(C["title"])}</span><span class="bars"><span class="bar"></span><span class="bar end"></span></span>'
-                   f'<span class="num">…</span></div></summary><ul class="secs">{secs}</ul></details>')
-    body = (f'<main id="main" class="stats" style="max-width:860px;margin:0 auto;padding:32px 24px 60px"><div id="stats" data-code="{ea(GC_CODE)}">'
-            f'<h1>독자 현황</h1><p class="lead">이 웹북을 몇 명이 어디까지 읽었는지 보여 줍니다. 숫자는 GoatCounter가 세고, 최대 4시간마다 새로 반영됩니다.</p>'
-            f'<p id="msg"></p>'
-            f'<div class="big"><div><b id="total">…</b><span>웹북 전체 방문자</span></div><div><b id="home">…</b><span>첫 화면 방문자</span></div></div>'
-            f'<h2>장별 읽기</h2><p class="key"><i style="background:#2F6E6A"></i>첫 절<i style="background:#E9876F"></i>마지막 절 · 장을 누르면 절별 숫자가 보입니다.</p>'
-            + ''.join(chs) +
-            f'<h2>앞부분</h2><ul class="secs front" style="border-top:0">{front_lis}</ul>'
-            f'<p class="note">날짜별 추이, 어디서 들어왔는지, 나라와 기기는 <a href="https://{ea(GC_CODE)}.goatcounter.com/">GoatCounter 관리 화면</a>에서 볼 수 있습니다.</p>'
-            f'</div></main>' + STATS_JS)
+    rd = lambda f: open(os.path.join(ROOT, 'tools', 'stats', f), encoding='utf-8').read()
+    book = [[f'{CHAPTERS[c]["roman"]}. {CHAPTERS[c]["title"]}',
+             [[f'{c}/{p.no}', p.title if p.no == 'end' else f'{p.no}. {p.title}', int('class="copy"' in p.body), int(bool(p.notebook))] for p in pages_by_ch[c]]]
+            for c in ORDER]
+    conf = dict(code=GC_CODE, since=GC_SINCE, base=re.sub(r'^https?://[^/]+', '', SITE_URL))
+    js = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+    body = (rd('body.html').replace('{{NSEC}}', str(sum(len(x[1]) for x in book))).replace('{{CODE}}', GC_CODE)
+            + f'<script>(function(){{\nvar CONF={js(conf)};\nvar BOOK={js(book)};\n{rd("view.js")}\n{rd("live.js")}\n}})();</script>')
+    csp = ("default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+           f"font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://{GC_CODE}.goatcounter.com; base-uri 'none'; form-action 'none'")
     open(os.path.join(OUT, 'stats.html'), 'w').write(
         shell(f'독자 현황 · {TITLE}', body, 0, f'{TITLE} 독자 현황', count=False, path='stats.html', index=False,
-              head='<meta name="robots" content="noindex">\n' + STATS_CSS + '\n'))
+              head=f'<meta http-equiv="Content-Security-Policy" content="{ea(csp)}">\n<meta name="robots" content="noindex">\n<style>\n{rd("stats.css")}</style>\n'))
 
 def write_sitemap():
     """사이트 지도: 실습자료실 첫 화면과 웹판의 쪽들(독자 현황 제외). 결과 폴더 바로 위(저장소 맨 위)에 둔다.

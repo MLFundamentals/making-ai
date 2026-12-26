@@ -379,12 +379,12 @@ footer p{margin:.4rem 0}
     <p class="lede">아래 폴더를 열면 구글 드라이브의 ‘공유 문서함’에 등록됩니다. 다음부터는 드라이브에서 바로 찾아갈 수 있습니다.</p>
 
     <div class="folders">
-      <a class="folder" href="https://drive.google.com/drive/folders/1kImMkEVKgCcu7n7dU8-guOGb7MkqWREb">
+      <a class="folder" data-folder="code" href="https://drive.google.com/drive/folders/1kImMkEVKgCcu7n7dU8-guOGb7MkqWREb">
         <span class="n">FOLDER 01</span>
         <strong>실습코드</strong>
         <span class="desc">책에서 실습하는 파이썬 코드 파일(.ipynb)이 들어 있습니다.</span>
       </a>
-      <a class="folder" href="https://drive.google.com/drive/folders/1ybMKV8sAiXjQA8hbHaFp-qF7Rg5vlpV4">
+      <a class="folder" data-folder="data" href="https://drive.google.com/drive/folders/1ybMKV8sAiXjQA8hbHaFp-qF7Rg5vlpV4">
         <span class="n">FOLDER 02</span>
         <strong>실습데이터</strong>
         <span class="desc">데이터 시트와 실습에 쓰이는 영상·이미지·음성 자료가 들어 있습니다.</span>
@@ -393,7 +393,7 @@ footer p{margin:.4rem 0}
 
     <p class="folder-parent">
       두 폴더를 함께 담고 있는 상위 폴더는
-      <a href="https://drive.google.com/drive/folders/1dXEvlmi16QCpLlKDdsKSlX5uVrRyvy9j">여기</a>에서 열 수 있습니다.
+      <a data-folder="all" href="https://drive.google.com/drive/folders/1dXEvlmi16QCpLlKDdsKSlX5uVrRyvy9j">여기</a>에서 열 수 있습니다.
     </p>
   </div>
 </section>
@@ -618,6 +618,10 @@ footer p{margin:.4rem 0}
   });
 })();
 </script>
+<!-- 실습 폴더를 연 횟수만 센다(book/assets/reader.js). 이 페이지를 본 횟수는 세지 않는다. -->
+<script>window.goatcounter={no_onload:true}</script>
+<script data-goatcounter="https://making-ai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="book/assets/reader.js" defer></script>
 
 </body>
 </html>
