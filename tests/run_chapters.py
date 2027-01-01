@@ -109,7 +109,7 @@ CASES = [
               "하한 9.5는 값의 흔들림이 아니라 학습이 발산해 버린 경우를 잡기 위한 것이다"),
     dict(chapter=3, section="III-3", file="Multiple Linear Regression_Hypertension_3paras.ipynb",
          marker="%입니다.", mode="complete",
-         note="가중치 초기화가 난수라 값이 흔들린다"),
+         note="가중치를 0에서 시작해 결정적이다(54.08%)"),
     dict(chapter=3, section="III-4", file="Multiple Linear Regression_Hypertension_8paras.ipynb",
          marker="예측된 고혈압 발병 확률", mode="complete",
          note="SGD에 난수가 섞인다"),
